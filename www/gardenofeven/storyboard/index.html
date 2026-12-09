@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The complete three-book master storyboard for Garden of Even, a fictional speculative-fiction series.">
-  <meta name="author" content="WINTERSTEIN IP">
+  <meta name="description" content="The complete master storyboard for Garden of Even, a fictional three-book speculative fiction series by S.M. Winterstein.">
+  <meta name="author" content="S.M. Winterstein">
   <meta name="theme-color" content="#111923">
   <title>Garden of Even — Master Storyboard</title>
 
@@ -51,7 +51,8 @@
     }
 
     a { color: #315a79; }
-    a:focus-visible, button:focus-visible {
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
       outline: 3px solid var(--gold);
       outline-offset: 3px;
     }
@@ -114,6 +115,7 @@
     }
 
     .book-nav { margin-left: auto; }
+
     .bar-label {
       flex: 0 0 auto;
       color: rgba(255,255,255,.66);
@@ -150,9 +152,7 @@
       border-top: 1px solid rgba(255,255,255,.12);
     }
 
-    .character-nav {
-      flex: 1;
-    }
+    .character-nav { flex: 1; }
 
     .character-nav .nav-button {
       padding: 6px 10px;
@@ -210,11 +210,21 @@
       letter-spacing: -.07em;
     }
 
+    .author-line {
+      position: relative;
+      z-index: 1;
+      margin: 13px 0 0;
+      color: var(--gold);
+      font-size: .88rem;
+      font-weight: 850;
+      letter-spacing: .1em;
+    }
+
     .hero-copy {
       position: relative;
       z-index: 1;
       max-width: 760px;
-      margin: 22px 0 0;
+      margin: 18px 0 0;
       color: rgba(255,255,255,.9);
       font-size: clamp(1rem, 2vw, 1.18rem);
     }
@@ -248,7 +258,7 @@
     }
 
     .panel, .book-card, .thread-card, .scene-card, .character-card,
-    .w-card, .image-card {
+    .w-card, .image-card, .market-card {
       border: 1px solid var(--line);
       border-radius: 17px;
       background: rgba(255,253,247,.96);
@@ -257,8 +267,9 @@
 
     .panel { padding: clamp(19px, 4vw, 29px); }
     .panel p:last-child { margin-bottom: 0; }
+
     .panel p, .book-card p, .thread-card p, .scene-card p,
-    .character-card p, .w-card p { color: var(--muted); }
+    .character-card p, .w-card p, .market-card p { color: var(--muted); }
 
     .section-heading {
       display: flex;
@@ -329,7 +340,7 @@
       text-transform: uppercase;
     }
 
-    .book-top h3 { margin: 0; font-size: 1.35rem; }
+    .book-top h3 { margin: 0; font-size: 1.3rem; }
     .book-body { padding: 17px 19px; }
     .book-body p { margin: 0 0 11px; font-size: .89rem; }
 
@@ -406,6 +417,31 @@
     .thread-card h3, .character-card h3 { margin: 0 0 7px; font-size: 1.05rem; }
     .thread-card p, .character-card p { margin: 0; font-size: .86rem; }
 
+    .character-card { scroll-margin-top: calc(var(--top-height) + 14px); }
+    .character-card.is-relevant {
+      outline: 3px solid rgba(237,202,118,.75);
+      background: #fff9e8;
+    }
+
+    .role-label {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--leaf);
+      font-size: .67rem;
+      font-weight: 900;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .sibling-note {
+      margin: 14px 0 0;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--leaf-soft);
+      color: #33473a;
+      font-size: .86rem;
+    }
+
     .faction-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -425,21 +461,195 @@
     .faction-card h3 { margin: 0 0 7px; }
     .faction-card p { margin: 0; color: var(--muted); font-size: .86rem; }
 
-    .role-label {
-      display: inline-block;
-      margin-bottom: 8px;
-      color: var(--leaf);
+    .corporation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .corporation-panel {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .corporation-header {
+      min-height: 142px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 22px;
+      color: white;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(230,157,232,.32), transparent 10rem),
+        linear-gradient(135deg, #311b43, #5d3473 58%, #234452);
+    }
+
+    .corporation-panel.southnorthstone .corporation-header {
+      background:
+        radial-gradient(circle at 82% 12%, rgba(237,202,118,.27), transparent 10rem),
+        linear-gradient(135deg, #182b3c, #344e62 58%, #4e5b51);
+    }
+
+    .corporation-header .corp-label {
+      margin: 0 0 4px;
+      color: var(--gold);
       font-size: .67rem;
       font-weight: 900;
-      letter-spacing: .09em;
+      letter-spacing: .13em;
       text-transform: uppercase;
     }
 
-    .character-card { scroll-margin-top: calc(var(--top-height) + 14px); }
-    .character-card[data-relevance] { transition: outline-color .2s, background .2s; }
-    .character-card.is-relevant {
-      outline: 3px solid rgba(237,202,118,.75);
-      background: #fff9e8;
+    .corporation-header h3 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: .06em;
+    }
+
+    .corporation-header p {
+      margin: 5px 0 0;
+      color: rgba(255,255,255,.82);
+      font-size: .8rem;
+    }
+
+    .corporation-content { padding: 18px; }
+
+    .corp-assets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 9px;
+      margin: 12px 0 17px;
+    }
+
+    .corp-assets figure {
+      overflow: hidden;
+      margin: 0;
+      border: 1px solid rgba(29,42,54,.12);
+      border-radius: 11px;
+      background: #f0ede4;
+    }
+
+    .corp-assets img {
+      display: block;
+      width: 100%;
+      height: 112px;
+      object-fit: contain;
+      background: #f5f2ea;
+    }
+
+    .corp-assets figcaption {
+      padding: 7px 8px;
+      color: var(--muted);
+      font-size: .68rem;
+      overflow-wrap: anywhere;
+    }
+
+    .asset-placeholder {
+      display: grid;
+      min-height: 112px;
+      place-items: center;
+      padding: 12px;
+      color: #435366;
+      text-align: center;
+      background:
+        repeating-linear-gradient(-45deg, rgba(83,107,128,.07) 0 8px, transparent 8px 16px),
+        #f2f0e8;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .market-heading {
+      margin: 14px 0 8px;
+      color: var(--ink);
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .market-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .market-card {
+      padding: 12px;
+      box-shadow: none;
+    }
+
+    .market-card h4 { margin: 0 0 4px; font-size: .91rem; }
+    .market-card p { margin: 0; font-size: .79rem; line-height: 1.45; }
+
+    .market-pair {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+      gap: 8px;
+      margin: 10px 0 0;
+    }
+
+    .market-side {
+      padding: 10px;
+      border-radius: 10px;
+      background: #f3eff4;
+      font-size: .76rem;
+    }
+
+    .southnorthstone .market-side { background: #edf1f2; }
+
+    .market-side strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .market-arrow {
+      align-self: center;
+      color: var(--rose);
+      font-weight: 950;
+      font-size: 1.1rem;
+    }
+
+    .market-note {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      color: #4f4a3e;
+      background: #fbf5e5;
+      font-size: .78rem;
+    }
+
+    .future-industries {
+      margin-top: 17px;
+      padding: 16px;
+      border: 1px dashed rgba(29,42,54,.25);
+      border-radius: 14px;
+      background: rgba(255,253,247,.7);
+    }
+
+    .future-industries h3 { margin: 0 0 6px; font-size: .95rem; }
+    .future-industries p { margin: 0; color: var(--muted); font-size: .82rem; }
+
+    .industry-slots {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .industry-slot {
+      padding: 10px;
+      border: 1px dashed rgba(29,42,54,.22);
+      border-radius: 10px;
+      color: var(--muted);
+      background: white;
+      text-align: center;
+      font-size: .72rem;
+      font-weight: 800;
     }
 
     .scene-tools {
@@ -484,7 +694,6 @@
     .scene-card[data-book="1"] { border-top-color: #52789c; }
     .scene-card[data-book="2"] { border-top-color: #9b6bb0; }
     .scene-card[data-book="3"] { border-top-color: #5e8567; }
-
     .scene-card[hidden] { display: none; }
 
     .scene-meta {
@@ -501,35 +710,6 @@
 
     .scene-card h3 { margin: 0 0 5px; font-size: 1rem; }
     .scene-card p { margin: 0; font-size: .85rem; }
-
-    .asset-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .asset-tile {
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 13px;
-      background: rgba(255,255,255,.08);
-    }
-
-    .asset-tile img {
-      display: block;
-      width: 100%;
-      height: 145px;
-      object-fit: contain;
-      background: rgba(255,255,255,.08);
-    }
-
-    .asset-tile figcaption {
-      padding: 8px 10px;
-      color: white;
-      font-size: .72rem;
-      font-weight: 800;
-    }
 
     .gallery-grid { margin-top: 14px; }
 
@@ -597,9 +777,11 @@
     }
 
     @media (max-width: 900px) {
-      .book-grid, .thread-grid, .faction-grid, .character-grid {
+      .book-grid, .thread-grid, .character-grid, .faction-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .corporation-grid { grid-template-columns: 1fr; }
 
       .w-grid {
         grid-template-columns: repeat(5, minmax(145px, 1fr));
@@ -631,10 +813,13 @@
       .character-nav .nav-button { font-size: .68rem; }
       .page { width: min(100% - 20px, 1180px); }
       .hero { margin-top: 10px; border-radius: 20px; }
-      .book-grid, .thread-grid, .faction-grid, .character-grid,
+      .book-grid, .thread-grid, .character-grid, .faction-grid,
       .scene-grid, .open-questions { grid-template-columns: 1fr; }
       .section-heading { align-items: flex-start; flex-direction: column; }
       .w-card:nth-child(even) { transform: none; }
+      .market-pair { grid-template-columns: 1fr; }
+      .market-arrow { justify-self: center; transform: rotate(90deg); }
+      .industry-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -657,22 +842,22 @@
     <nav class="book-nav" aria-label="Book focus navigation">
       <span class="bar-label">Story focus</span>
       <button class="nav-button book-focus-button" type="button" data-focus="all" aria-pressed="true">Full trilogy</button>
-      <button class="nav-button book-focus-button" type="button" data-focus="1" aria-pressed="false">Book One</button>
-      <button class="nav-button book-focus-button" type="button" data-focus="2" aria-pressed="false">Book Two</button>
-      <button class="nav-button book-focus-button" type="button" data-focus="3" aria-pressed="false">Book Three</button>
+      <button class="nav-button book-focus-button" type="button" data-focus="1" aria-pressed="false">WORLD WAR SEXES</button>
+      <button class="nav-button book-focus-button" type="button" data-focus="2" aria-pressed="false">WO[MAN] v WO[MEN]</button>
+      <button class="nav-button book-focus-button" type="button" data-focus="3" aria-pressed="false">AETHER TIME AETHER GARDEN</button>
     </nav>
   </header>
 
   <main class="page">
     <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">Three-book master storyboard · speculative fiction/fictional reality</p>
+      <p class="eyebrow">Three-book master storyboard · speculative fiction / fictional reality</p>
       <h1 id="page-title">GARDEN OF EVEN</h1>
-      <p><b>BY: S.M. WINTERSTEIN</b></p>
+      <p class="author-line">BY: S.M. WINTERSTEIN</p>
       <p class="hero-copy">
         In a borderless future, rival feminine and masculine blocs compete to shape
         what comes next. When scientist Charitie’s discovery threatens to change
-        who is born, the fight over its meaning draws Virelle, separate militant
-        groups, and a cross-bloc civic network into the same story.
+        who is born, the fight over its meaning draws Virelle, SouthNorthStone,
+        separate militant groups, and a cross-bloc civic network into the same story.
       </p>
       <div class="pills" aria-label="Series details">
         <span class="pill">Book One: WORLD WAR SEXES</span>
@@ -683,125 +868,132 @@
     </section>
 
     <aside class="fiction-notice" role="note">
-      <strong>This is fiction.</strong> Garden of Even, Virelle Biosciences, FE[MALE] BC,
-      Charitie’s enzyme discovery, the blocs, Roseguard, Ironwake, No Quarter, and
-      AETHER are invented story elements—not real products, organizations, medical
-      developments, or news.
+      <strong>This is fiction.</strong> Garden of Even, Virelle Biosciences,
+      SouthNorthStone, FE[MALE] BC, Charitie’s enzyme discovery, the blocs,
+      Roseguard, Ironwake, No Quarter, and AETHER are invented story elements—not
+      real companies, products, medical developments, or news.
     </aside>
 
     <section id="book-focus" class="focus-panel" aria-live="polite">
       <h2 id="focus-title">Full trilogy focus</h2>
       <p id="focus-copy">
-        All three book outlines, storylines, and character profiles are included on this
-        master index. Choose a book above to focus the scene board without removing the
-        other books or characters from the page.
+        All three book outlines, storylines, and character profiles remain in this
+        master index. Choosing a book focuses the scene board and highlights relevant
+        characters without removing the rest of the series.
       </p>
     </section>
 
     <section class="panel" aria-labelledby="premise-title">
       <p class="eyebrow">Series premise</p>
-      <h2 id="premise-title">One discovery, a world of consequences</h2>
+      <h2 id="premise-title">One discovery. Two rival biotech markets.</h2>
       <p>
         Charitie works at Virelle Biosciences and continues research in her home lab.
         During testing, she discovers a fictional enzyme that, in this story’s world,
         results in female births in every observed case when administered before the
-        eighth week of fetal development. Virelle may claim ownership of the work; the
-        masculine bloc fears what the discovery could mean for its future.
+        eighth week of fetal development. Virelle may claim ownership of the work;
+        the masculine bloc fears what the discovery could mean for its future.
       </p>
       <p>
         The discovery becomes entangled with FE[MALE] BC, a fictional birth-control
-        project, and later with a DNA-matching infrastructure that can match people
-        and help design children around desired traits. Meanwhile, Roseguard and
-        Ironwake—separate, non-allied militant organizations—try to advance their
-        own causes. No Quarter, a positive cross-bloc civic network, protects people
-        and verifies information.
+        project, and later with DNA-matching infrastructure that can match people
+        and design children around desired traits. SouthNorthStone is the masculine
+        biotech counterpart to Virelle. As each company makes a consequential
+        discovery, the competing market pressures the other to answer, imitate, or
+        develop a counterpart.
       </p>
       <p>
-        The panoramic narrator can move across places and eras, occasionally drawing
-        close to a character. In Book Three, the narrator is revealed as AETHER, a
-        future AI that sent the books back through a fictional time-transmission
-        discovery.
+        Roseguard and Ironwake are separate, non-allied militant organizations.
+        No Quarter is the positive cross-bloc civic network that protects people
+        and verifies information. Its leaders, Damien and Bradly, are Charitie’s
+        brothers. The panoramic narrator can move across places and eras before
+        Book Three reveals it as AETHER, a future AI that sent the books back
+        through a fictional time-transmission discovery.
+      </p>
+      <p class="sibling-note">
+        <strong>Family anchor:</strong> Damien, Charitie, and Bradly are siblings.
+        Damien and Bradly co-lead No Quarter; Charitie’s scientific choices pull
+        the family into the central conflict from different directions.
       </p>
     </section>
 
     <section id="books" aria-labelledby="books-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">The complete series outline</p>
+          <p class="eyebrow">Complete series outline</p>
           <h2 id="books-title">All three books</h2>
         </div>
-        <p>The master index keeps every book outline available.</p>
+        <p>The master index always retains the full trilogy.</p>
       </div>
 
       <div class="book-grid">
         <article class="book-card" id="book-one" data-book-card="1">
           <div class="book-top">
-            <div class="book-number">Book One · confirmed title</div>
+            <div class="book-number">Book One · title supplied</div>
             <h3>WORLD WAR SEXES</h3>
           </div>
           <div class="book-body">
-            <span class="status">Charitie · Virelle · first public clashes</span>
+            <span class="status">Charitie · Virelle · SouthNorthStone · first clashes</span>
             <p>
-              Charitie finds a result that could change the future, first through
-              testing connected to Virelle and then in the records of her home lab.
-              The company’s ownership claim collides with the masculine bloc’s fear
-              of what the enzyme could mean. Public clashes grow as Roseguard and
-              Ironwake independently exploit the crisis, while No Quarter works to
-              protect people and verify what happened.
+              Charitie’s work at Virelle and her home lab leads to a discovery that
+              neither the company nor the rival bloc can ignore. Virelle and
+              SouthNorthStone respond to each other’s advances as competing markets
+              take shape. Damien and Bradly lead No Quarter as the network tries
+              to protect people and establish what is true.
             </p>
             <ol class="beat-list">
-              <li><strong>Opening rise:</strong> Charitie notices the unexpected pattern and sees a chance to understand what her research has uncovered.</li>
-              <li><strong>First fall:</strong> Virelle asserts an ownership claim, while the discovery becomes a political threat in the eyes of the masculine bloc.</li>
-              <li><strong>Recovery:</strong> Charitie and No Quarter seek a clearer account as people on both sides test what they have been told.</li>
-              <li><strong>Deeper fall:</strong> a leak or manipulated account makes the discovery a public flashpoint before Charitie can control its meaning.</li>
-              <li><strong>Final turn / cliffhanger:</strong> evidence from Charitie’s home lab reaches someone else, forcing a choice that carries the conflict into Book Two.</li>
+              <li><strong>Opening rise:</strong> Charitie notices a pattern in her research that could change the future.</li>
+              <li><strong>First fall:</strong> Virelle asserts an ownership claim; the masculine bloc sees a political threat.</li>
+              <li><strong>Recovery:</strong> Damien and Bradly coordinate No Quarter’s response while Charitie tries to establish what her discovery means.</li>
+              <li><strong>Deeper fall:</strong> Roseguard and Ironwake separately exploit public fear; a leak drives the companies into a sharper contest.</li>
+              <li><strong>Final turn / cliffhanger:</strong> evidence from Charitie’s home lab reaches someone outside her circle, forcing a choice that carries into Book Two.</li>
             </ol>
           </div>
         </article>
 
         <article class="book-card" id="book-two" data-book-card="2">
-         <div class="book-top">
-            <div class="book-number">BOOK TWO · confirmed title</div>
+          <div class="book-top">
+            <div class="book-number">Book Two · title supplied</div>
             <h3>WO[MAN] v WO[MEN]</h3>
           </div>
           <div class="book-body">
-            <span class="status">DNA infrastructure · market · narrator mystery</span>
+            <span class="status">DNA infrastructure · mirrored industries · narrator mystery</span>
             <p>
-              The DNA-matching infrastructure becomes a new source of influence.
-              People seek compatibility and desired traits; powerful interests
-              negotiate over access, information, and the future children might have.
-              The identity of the bloc or organization that developed the system
-              remains undecided in this draft.
+              DNA-matching infrastructure becomes a new source of influence and
+              market power. Virelle and SouthNorthStone answer each other’s
+              discoveries, expanding into matched competing markets. The companies’
+              rivalry reaches into personal choices about compatibility and
+              desired traits, while the sibling leaders of No Quarter struggle
+              to keep people from becoming pieces in a corporate or bloc contest.
             </p>
             <ol class="beat-list">
-              <li><strong>Opening rise:</strong> the matching system promises people choices they could not previously make.</li>
-              <li><strong>First fall:</strong> the growing market reveals that access and influence are not shared evenly.</li>
-              <li><strong>Recovery:</strong> No Quarter helps people compare claims and protect those caught in the market’s expanding reach.</li>
-              <li><strong>Deeper fall:</strong> Charitie’s discovery and the matching system become linked in ways that divide allies and expose competing loyalties.</li>
-              <li><strong>Final turn / cliffhanger:</strong> a detail in the narrator’s account appears to come from the future, raising the question of what—or who—the narrator is.</li>
+              <li><strong>Opening rise:</strong> the matching system offers new choices and a new marketplace.</li>
+              <li><strong>First fall:</strong> access, influence, and competing claims over development reshape the contest.</li>
+              <li><strong>Recovery:</strong> No Quarter brings people together to verify claims and protect their choices.</li>
+              <li><strong>Deeper fall:</strong> each company’s response to the other creates consequences neither can neatly control.</li>
+              <li><strong>Final turn / cliffhanger:</strong> an impossible detail appears in the narrator’s record, raising the question of who is telling the story.</li>
             </ol>
           </div>
         </article>
 
         <article class="book-card" id="book-three" data-book-card="3">
           <div class="book-top">
-            <div class="book-number">BOOK THREE · confirmed title</div>
+            <div class="book-number">Book Three · title supplied</div>
             <h3>AETHER TIME AETHER GARDEN</h3>
           </div>
           <div class="book-body">
-            <span class="status">Convergence · AETHER reveal · series payoff</span>
+            <span class="status">Convergence · family choices · AETHER reveal</span>
             <p>
-              Charitie’s discovery, the DNA market, the bloc rivalry, the debt-era
-              innovator, and No Quarter’s character arcs converge. The people at the
-              center of the conflict must decide what kind of future they will create
-              together, rather than letting either side claim the future outright.
+              Charitie’s discovery, the mirrored biotech markets, the DNA
+              infrastructure, the debt-era innovator, and the bloc rivalry converge.
+              Damien, Bradly, and Charitie face what their separate roles have
+              made possible—and what the future will ask of them as siblings.
             </p>
             <ol class="beat-list">
-              <li><strong>Opening rise:</strong> the main characters bring the separated evidence and storylines together.</li>
-              <li><strong>First fall:</strong> their alliances are tested as each bloc presses for control of the outcome.</li>
-              <li><strong>Recovery:</strong> No Quarter’s network and cross-bloc characters find a way to act on verified information.</li>
-              <li><strong>Deeper fall:</strong> the history of the old order and the consequences of the new technologies converge in a final crisis.</li>
-              <li><strong>Final turn:</strong> the narrator reveals itself as AETHER, a future AI that sent the books back through the story’s fictional time-travel system.</li>
+              <li><strong>Opening rise:</strong> the family and No Quarter bring the separated evidence and plotlines together.</li>
+              <li><strong>First fall:</strong> the rival blocs and companies press for control of the outcome.</li>
+              <li><strong>Recovery:</strong> verified information and cross-bloc cooperation create another path.</li>
+              <li><strong>Deeper fall:</strong> the biotech and historical threads collide in a final crisis.</li>
+              <li><strong>Final turn:</strong> the narrator reveals itself as AETHER, a future AI that sent the books back through the fictional time-transmission system.</li>
             </ol>
           </div>
         </article>
@@ -812,15 +1004,15 @@
       <p class="eyebrow">Structure across the series</p>
       <h2 id="wplot-title">The W-Plot: five turning points per book</h2>
       <p>
-        Each book gets its own emotional rise and falls. The trilogy’s larger movement
-        goes from Charitie’s private discovery, to a public contest over matching and
-        influence, to the reveal of who has been telling the story.
+        Each book has its own emotional rise and falls. The trilogy’s larger movement
+        goes from Charitie’s private discovery, to a public contest over mirrored
+        industries and influence, to the reveal of the narrator.
       </p>
 
       <div class="w-grid">
         <article class="w-card">
           <strong>1 · Opening rise</strong>
-          <p>A discovery, opportunity, or goal makes a better future seem within reach.</p>
+          <p>A discovery, opportunity, or goal makes a better future seem possible.</p>
         </article>
         <article class="w-card">
           <strong>2 · First fall</strong>
@@ -828,17 +1020,204 @@
         </article>
         <article class="w-card">
           <strong>3 · Recovery</strong>
-          <p>New evidence, allies, or a different approach restores possibility.</p>
+          <p>Evidence, allies, or a new approach restores hope.</p>
         </article>
         <article class="w-card">
           <strong>4 · Deeper fall</strong>
-          <p>A more costly reversal tests loyalties and puts the goal in danger.</p>
+          <p>A costly reversal tests loyalties and puts the goal in danger.</p>
         </article>
         <article class="w-card">
           <strong>5 · Final turn</strong>
-          <p>A decisive choice resolves one book and opens the next story question.</p>
+          <p>A decisive choice resolves one book and opens the next question.</p>
         </article>
       </div>
+    </section>
+
+    <section id="companies" aria-labelledby="companies-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Competing biotech markets</p>
+          <h2 id="companies-title">Virelle and SouthNorthStone</h2>
+        </div>
+        <p>Parallel panels show how each market answers the other.</p>
+      </div>
+
+      <p class="panel">
+        The companies compete in matched markets. When one makes a discovery or
+        launches a product, the other has to respond with a counterpart, a challenge,
+        or a competing offer. Their rivalry can expand into additional industries
+        across the trilogy. The panels below provide parallel spaces for each
+        company’s story assets and market developments.
+      </p>
+
+      <div class="corporation-grid">
+        <article class="corporation-panel virelle" aria-labelledby="virelle-title">
+          <header class="corporation-header">
+            <p class="corp-label">Feminine-bloc biotech · fictional corporation</p>
+            <h3 id="virelle-title">VIRELLE</h3>
+            <p>Charitie’s workplace · FE[MALE] BC · enzyme discovery thread</p>
+          </header>
+
+          <div class="corporation-content">
+            <p>
+              Virelle’s story follows Charitie’s work, the company’s ownership
+              claims, and its place in the competing markets. Its decisions create
+              pressure for SouthNorthStone to answer.
+            </p>
+
+            <div class="corp-assets" aria-label="Virelle story assets">
+              <figure>
+                <img src="images/VIRELLE.jpeg" alt="Supplied VIRELLE storyboard asset" loading="lazy">
+                <figcaption>VIRELLE · corporation asset</figcaption>
+              </figure>
+              <figure>
+                <img src="images/VIRELLE.APP.jpeg" alt="Supplied VIRELLE.APP storyboard asset" loading="lazy">
+                <figcaption>VIRELLE.APP · fictional interface asset</figcaption>
+              </figure>
+              <figure>
+                <img src="images/VIRELLE.FE%5BMAL%5D.BC.jpeg" alt="Supplied VIRELLE FE[MALE] BC storyboard asset" loading="lazy">
+                <figcaption>VIRELLE.FE[MALE].BC · fictional project asset</figcaption>
+              </figure>
+            </div>
+
+            <h4 class="market-heading">Matched market board</h4>
+            <div class="market-list">
+              <article class="market-card">
+                <h4>Reproductive health and birth-control projects</h4>
+                <p>
+                  Virelle’s FE[MALE] BC work is the established story anchor.
+                  SouthNorthStone’s exact counterpart product name remains open.
+                </p>
+                <div class="market-pair">
+                  <div class="market-side"><strong>Virelle</strong>FE[MALE] BC project</div>
+                  <span class="market-arrow" aria-hidden="true">⇄</span>
+                  <div class="market-side"><strong>SouthNorthStone</strong>Competing response · name TBD</div>
+                </div>
+              </article>
+
+              <article class="market-card">
+                <h4>Enzyme discovery and response</h4>
+                <p>
+                  Charitie’s fictional enzyme discovery creates the central
+                  competitive pressure. The counterpart storyline will show
+                  SouthNorthStone’s response without presuming a real-world
+                  medical technology.
+                </p>
+                <div class="market-pair">
+                  <div class="market-side"><strong>Virelle / Charitie</strong>Discovery and ownership dispute</div>
+                  <span class="market-arrow" aria-hidden="true">⇄</span>
+                  <div class="market-side"><strong>SouthNorthStone</strong>Counter-discovery or market response · to develop</div>
+                </div>
+              </article>
+
+              <article class="market-card">
+                <h4>DNA matching and designed-trait market</h4>
+                <p>
+                  Book Two centers on a matching infrastructure that creates a
+                  market and a source of influence. Which organization developed
+                  it remains an open story decision.
+                </p>
+                <div class="market-pair">
+                  <div class="market-side"><strong>Virelle</strong>Matching-market position · TBD</div>
+                  <span class="market-arrow" aria-hidden="true">⇄</span>
+                  <div class="market-side"><strong>SouthNorthStone</strong>Matching-market position · TBD</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </article>
+
+        <article class="corporation-panel southnorthstone" aria-labelledby="southnorthstone-title">
+          <header class="corporation-header">
+            <p class="corp-label">Masculine-bloc biotech · fictional corporation</p>
+            <h3 id="southnorthstone-title">SOUTHNORTHSTONE</h3>
+            <p>Virelle’s competitor · mirrored-market storyline</p>
+          </header>
+
+          <div class="corporation-content">
+            <p>
+              SouthNorthStone is the masculine biotech counterpart to Virelle.
+              The companies’ markets mirror one another: each discovery changes
+              the competitive landscape and pressures the other company to imitate,
+              counter, or make its own move.
+            </p>
+
+            <div class="corp-assets" aria-label="SouthNorthStone storyboard assets">
+              <figure>
+                <div class="asset-placeholder">SouthNorthStone brand image slot</div>
+                <figcaption>SouthNorthStone corporation asset · awaiting supplied image</figcaption>
+              </figure>
+              <figure>
+                <div class="asset-placeholder">App / interface image slot</div>
+                <figcaption>SouthNorthStone app asset · awaiting supplied image</figcaption>
+              </figure>
+              <figure>
+                <div class="asset-placeholder">Product / campaign image slot</div>
+                <figcaption>SouthNorthStone project asset · awaiting supplied image</figcaption>
+              </figure>
+            </div>
+
+            <h4 class="market-heading">Matched market board</h4>
+            <div class="market-list">
+              <article class="market-card">
+                <h4>Reproductive health and birth-control projects</h4>
+                <p>
+                  SouthNorthStone’s market is paired with Virelle’s FE[MALE] BC
+                  storyline. The company response and product name are still
+                  to be defined.
+                </p>
+                <div class="market-pair">
+                  <div class="market-side"><strong>Virelle</strong>FE[MALE] BC project</div>
+                  <span class="market-arrow" aria-hidden="true">⇄</span>
+                  <div class="market-side"><strong>SouthNorthStone</strong>Competing response · name TBD</div>
+                </div>
+              </article>
+
+              <article class="market-card">
+                <h4>Enzyme discovery and response</h4>
+                <p>
+                  Charitie’s finding forces a response in the rival market. The
+                  story can show corporate mimicry and competition through actions,
+                  announcements, and consequences.
+                </p>
+                <div class="market-pair">
+                  <div class="market-side"><strong>Virelle / Charitie</strong>Discovery and ownership dispute</div>
+                  <span class="market-arrow" aria-hidden="true">⇄</span>
+                  <div class="market-side"><strong>SouthNorthStone</strong>Counter-discovery or market response · to develop</div>
+                </div>
+              </article>
+
+              <article class="market-card">
+                <h4>DNA matching and designed-trait market</h4>
+                <p>
+                  The Book Two system drives a new market for matching people and
+                  designing children around desired traits. Its developer and
+                  corporate ownership are not yet locked.
+                </p>
+                <div class="market-pair">
+                  <div class="market-side"><strong>Virelle</strong>Matching-market position · TBD</div>
+                  <span class="market-arrow" aria-hidden="true">⇄</span>
+                  <div class="market-side"><strong>SouthNorthStone</strong>Matching-market position · TBD</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <section class="future-industries" aria-labelledby="future-industries-title">
+        <h3 id="future-industries-title">Expandable competing industries</h3>
+        <p>
+          These slots let the mirrored corporate rivalry grow beyond biotech.
+          Add an industry to both sides when its story thread is established.
+        </p>
+        <div class="industry-slots">
+          <div class="industry-slot">Future industry 1<br>To define</div>
+          <div class="industry-slot">Future industry 2<br>To define</div>
+          <div class="industry-slot">Future industry 3<br>To define</div>
+          <div class="industry-slot">Future industry 4<br>To define</div>
+        </div>
+      </section>
     </section>
 
     <section id="threads" aria-labelledby="threads-title">
@@ -853,55 +1232,53 @@
         <article class="thread-card">
           <h3>Charitie, Virelle, and FE[MALE] BC</h3>
           <p>
-            Charitie’s scientific work and home-lab observations set the central
-            conflict in motion. Virelle’s ownership claim and the political stakes
-            press her to decide how the discovery should be handled.
+            Charitie’s research and home-lab observations set the central conflict
+            in motion. Virelle’s ownership claim and the political stakes press her
+            to decide what should happen to her discovery.
           </p>
         </article>
 
         <article class="thread-card">
-          <h3>The enzyme and the blocs</h3>
+          <h3>SouthNorthStone and mirrored markets</h3>
           <p>
-            The fictional enzyme’s effect becomes a political flashpoint because
-            people fear that it could change who is born and who shapes the future.
-            The story follows individual responses rather than treating an entire
-            bloc as one character.
+            SouthNorthStone competes with Virelle. The companies’ discoveries and
+            market moves prompt reciprocal responses, building a larger corporate
+            rivalry across multiple industries.
           </p>
         </article>
 
         <article class="thread-card">
-          <h3>DNA matching and its market</h3>
+          <h3>The sibling leaders of No Quarter</h3>
           <p>
-            A system for matching people and designing children around traits becomes
-            a market and a new source of power. Its developer remains provisional
-            until established in the project notes.
+            Damien and Bradly lead the cross-bloc civic network. Their sister,
+            Charitie, is at the center of the discovery that puts the network and
+            the family under pressure.
           </p>
         </article>
 
         <article class="thread-card">
-          <h3>No Quarter and the civic story</h3>
+          <h3>The blocs and the militants</h3>
           <p>
-            No Quarter protects people affected by the conflict and verifies
-            information. Its members have different loyalties, skills, and
-            character arcs, all woven into the main plot.
+            Roseguard and Ironwake separately claim to defend their respective
+            blocs. They are not allied, and neither group represents everyone
+            on its side.
           </p>
         </article>
 
         <article class="thread-card">
           <h3>The debt-era innovator</h3>
           <p>
-            Time-jumps reveal an innovator who used a vast financial operation to
-            disrupt the old order of wealth. The historical thread shows how the
-            present world came to be without turning the book into a history lecture.
+            Time-jumps reveal an innovator whose financial campaign disrupted the
+            old order of wealth. Each return adds context to the society Charitie
+            and her brothers inhabit.
           </p>
         </article>
 
         <article class="thread-card">
-          <h3>AETHER and the story’s frame</h3>
+          <h3>AETHER and the narrator’s frame</h3>
           <p>
-            The narrator sees across places and time. Small clues accumulate through
-            the trilogy until Book Three reveals AETHER as the future AI narrator
-            that sent the books back in time.
+            The panoramic narrator moves across time and place. Its impossible
+            knowledge becomes a trail of clues before Book Three reveals AETHER.
           </p>
         </article>
       </div>
@@ -916,16 +1293,16 @@
       </div>
 
       <div class="faction-grid">
-        <article class="faction-card rose">
+        <article class="faction-card" style="border-top-color:var(--rose)">
           <span class="role-label">Fictional militant organization</span>
           <h3>Roseguard</h3>
           <p>
             Claims to defend feminine interests. Roseguard is a distinct
-            organization—not the feminine bloc as a whole.
+            organization, not the feminine bloc as a whole.
           </p>
         </article>
 
-        <article class="faction-card iron">
+        <article class="faction-card" style="border-top-color:var(--iron)">
           <span class="role-label">Fictional militant organization</span>
           <h3>Ironwake</h3>
           <p>
@@ -938,8 +1315,9 @@
           <span class="role-label">Positive cross-bloc civic network</span>
           <h3>No Quarter</h3>
           <p>
-            Protects people, checks information, and works across the divide.
-            Its members’ personal arcs are part of the main storyline.
+            Protects people, verifies information, and works across the divide.
+            Damien and Bradly are its leaders; their sister Charitie is central
+            to the main conflict.
           </p>
         </article>
       </div>
@@ -949,46 +1327,57 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Master cast index</p>
-          <h2 id="characters-title">All established characters and working roles</h2>
+          <h2 id="characters-title">All characters and working roles</h2>
         </div>
-        <p>Charitie is named; other names remain placeholders until supplied or approved.</p>
+        <p>Character profiles remain on this master index for every book.</p>
       </div>
 
       <div class="character-grid">
+        <article class="character-card" id="char-damien" data-relevance="1 2 3">
+          <span class="role-label">No Quarter co-leader · sibling</span>
+          <h3>Damien</h3>
+          <p>
+            Charitie and Bradly’s brother. He co-leads No Quarter with Bradly,
+            helping the network protect people and verify information across
+            the bloc divide.
+          </p>
+        </article>
+
         <article class="character-card" id="char-charitie" data-relevance="1 2 3">
-          <span class="role-label">Named protagonist · all books</span>
+          <span class="role-label">Scientist · protagonist · sibling</span>
           <h3>Charitie</h3>
           <p>
-            A scientist at Virelle Biosciences who also works in her home lab.
-            She discovers the fictional enzyme during testing and faces Virelle’s
-            ownership claim and the political consequences of her findings.
+            Damien and Bradly’s sister. She works at Virelle Biosciences and in
+            her home lab, where testing leads her to the fictional enzyme
+            discovery that drives the trilogy’s central conflict.
           </p>
         </article>
 
-        <article class="character-card" id="char-virelle" data-relevance="1 3">
-          <span class="role-label">Corporate role · placeholder</span>
+        <article class="character-card" id="char-bradly" data-relevance="1 2 3">
+          <span class="role-label">No Quarter co-leader · sibling</span>
+          <h3>Bradly</h3>
+          <p>
+            Charitie and Damien’s brother. He co-leads No Quarter with Damien.
+            His leadership and family ties put him between the network’s mission
+            and the consequences of Charitie’s discovery.
+          </p>
+        </article>
+
+        <article class="character-card" id="char-virelle-lead" data-relevance="1 2 3">
+          <span class="role-label">Virelle · role placeholder</span>
           <h3>Virelle research lead</h3>
           <p>
-            A senior figure who argues for the corporation’s claim to Charitie’s
-            work. Their personal motives and relationship with Charitie are open.
+            A senior corporate figure who argues for Virelle’s claim to the work.
+            Name, history, and relationship to Charitie remain to be developed.
           </p>
         </article>
 
-        <article class="character-card" id="char-no-quarter-coordinator" data-relevance="1 2 3">
-          <span class="role-label">No Quarter · placeholder</span>
-          <h3>Cross-bloc coordinator</h3>
+        <article class="character-card" id="char-southnorthstone-lead" data-relevance="1 2 3">
+          <span class="role-label">SouthNorthStone · role placeholder</span>
+          <h3>SouthNorthStone research lead</h3>
           <p>
-            Organizes protection and information-checking. Their arc tests how the
-            network can remain constructive under pressure.
-          </p>
-        </article>
-
-        <article class="character-card" id="char-no-quarter-investigator" data-relevance="1 2 3">
-          <span class="role-label">No Quarter · placeholder</span>
-          <h3>Evidence verifier</h3>
-          <p>
-            Helps establish which claims are supported and which are being used to
-            inflame the conflict. Their loyalties and methods remain to be developed.
+            A senior figure in Virelle’s competing corporation. This character
+            represents a corporate perspective, not the whole masculine bloc.
           </p>
         </article>
 
@@ -997,7 +1386,7 @@
           <h3>Feminine-bloc leader</h3>
           <p>
             A political figure navigating public expectations and the consequences
-            of Charitie’s discovery. Individual history, goals, and flaws are open.
+            of Charitie’s discovery. Individual goals, history, and flaws remain open.
           </p>
         </article>
 
@@ -1006,7 +1395,7 @@
           <h3>Masculine-bloc delegate</h3>
           <p>
             A representative concerned about the future and the effects of the
-            discovery. The character should be more than a spokesperson for a bloc.
+            discovery. The character will have an individual viewpoint and arc.
           </p>
         </article>
 
@@ -1014,8 +1403,8 @@
           <span class="role-label">Roseguard · character placeholder</span>
           <h3>Roseguard organizer</h3>
           <p>
-            An individual member of the militant organization. Their choices and
-            responsibility belong to them, not to the entire feminine bloc.
+            An individual member of Roseguard. Their choices belong to them and
+            do not define the feminine bloc.
           </p>
         </article>
 
@@ -1023,8 +1412,8 @@
           <span class="role-label">Ironwake · character placeholder</span>
           <h3>Ironwake organizer</h3>
           <p>
-            An individual member of the separate militant organization. Ironwake
-            and Roseguard remain non-allied groups.
+            An individual member of Ironwake. The organization is separate from
+            Roseguard and is not allied with it.
           </p>
         </article>
 
@@ -1032,8 +1421,8 @@
           <span class="role-label">DNA infrastructure · placeholder</span>
           <h3>DNA-match system developer</h3>
           <p>
-            The individual or team behind the DNA-matching infrastructure. Which
-            bloc developed it remains an open continuity decision.
+            The person or team behind the matching infrastructure. Which company
+            or bloc developed it remains undecided.
           </p>
         </article>
 
@@ -1041,27 +1430,26 @@
           <span class="role-label">Historical thread · placeholder</span>
           <h3>Debt-era innovator</h3>
           <p>
-            A historical figure whose financial campaign disrupts the old order
-            of wealth. The story returns to this person through non-linear
-            historical scenes.
-          </p>
-        </article>
-
-        <article class="character-card" id="char-aether" data-relevance="2 3">
-          <span class="role-label">Narrator · reveal in Book Three</span>
-          <h3>AETHER</h3>
-          <p>
-            The panoramic narrator, ultimately revealed as a future AI that sent
-            the books back in time within the fictional world.
+            A historical figure whose financial campaign disrupted the old order
+            of wealth. The story returns to this person through time-jumps.
           </p>
         </article>
 
         <article class="character-card" id="char-cross-bloc" data-relevance="1 2 3">
-          <span class="role-label">Cross-bloc relationship · placeholder</span>
+          <span class="role-label">No Quarter / cross-bloc · placeholder</span>
           <h3>Cross-bloc ally</h3>
           <p>
-            A character whose loyalties or relationships cross the divide and
-            create personal stakes within the larger political conflict.
+            A character whose loyalties or relationships cross the divide, bringing
+            personal stakes into the broader political contest.
+          </p>
+        </article>
+
+        <article class="character-card" id="char-aether" data-relevance="2 3">
+          <span class="role-label">Panoramic narrator · reveal in Book Three</span>
+          <h3>AETHER</h3>
+          <p>
+            The narrator, ultimately revealed as a future AI that sent the books
+            back through the fictional time-transmission system.
           </p>
         </article>
       </div>
@@ -1071,9 +1459,9 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Storyboard scene index</p>
-          <h2 id="scene-board-title">Key story beats across all three books</h2>
+          <h2 id="scene-board-title">Key moments across all three books</h2>
         </div>
-        <p>Choose a book above or use the filters below.</p>
+        <p>Choose a book above or filter scenes below.</p>
       </div>
 
       <div class="scene-tools" role="search">
@@ -1090,7 +1478,7 @@
           <div class="scene-meta"><span>Book One</span><span>Opening rise</span><span>Charitie</span></div>
           <h3>The home-lab pattern</h3>
           <p>
-            After testing connected to Virelle, Charitie compares the result with
+            After testing connected to Virelle, Charitie compares the results with
             records in her home lab. The pattern holds—and changes what she thought
             the project was about.
           </p>
@@ -1106,21 +1494,30 @@
         </article>
 
         <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>Recovery</span><span>No Quarter</span></div>
-          <h3>Separate the evidence from the noise</h3>
+          <div class="scene-meta"><span>Book One</span><span>Corporate rivalry</span><span>SouthNorthStone</span></div>
+          <h3>The rival answers</h3>
           <p>
-            No Quarter protects people caught in the dispute and verifies competing
-            accounts. Its members do not agree on every next step.
+            SouthNorthStone responds to Virelle’s move. The companies’ competition
+            begins a pattern: a discovery on one side prompts a counter, imitation,
+            or new offer from the other.
           </p>
         </article>
 
         <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>Deeper fall</span><span>Militant groups</span></div>
-          <h3>Two groups claim to speak for their sides</h3>
+          <div class="scene-meta"><span>Book One</span><span>Recovery</span><span>No Quarter</span></div>
+          <h3>The siblings organize</h3>
           <p>
-            Roseguard and Ironwake separately use the crisis to pursue their own
-            aims. Their actions drive the public conflict without making either
-            group a stand-in for everyone in its bloc.
+            Damien and Bradly coordinate No Quarter’s protection and information
+            work as Charitie seeks to understand what the public has been told.
+          </p>
+        </article>
+
+        <article class="scene-card" data-book="1">
+          <div class="scene-meta"><span>Book One</span><span>Deeper fall</span><span>Roseguard / Ironwake</span></div>
+          <h3>Two groups exploit the crisis</h3>
+          <p>
+            Roseguard and Ironwake independently use the public conflict for their
+            own causes. They are separate organizations, not allied factions.
           </p>
         </article>
 
@@ -1130,7 +1527,7 @@
           <p>
             A record from Charitie’s home lab reaches someone outside her circle.
             The book ends with a choice about whether revealing the evidence will
-            protect people or place them at risk.
+            protect people or put them at risk.
           </p>
         </article>
 
@@ -1138,24 +1535,23 @@
           <div class="scene-meta"><span>Book Two</span><span>Opening rise</span><span>DNA matching</span></div>
           <h3>The market for a match</h3>
           <p>
-            The matching infrastructure becomes a new center of influence. A
-            negotiation shows what it means for people whose future choices are
-            being matched, ranked, or priced.
+            DNA-matching infrastructure becomes a new center of influence. A
+            negotiation shows what it means for people whose choices are being
+            matched, marketed, or shaped.
           </p>
         </article>
 
         <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>First fall</span><span>Power</span></div>
-          <h3>Who built the system?</h3>
+          <div class="scene-meta"><span>Book Two</span><span>Corporate rivalry</span><span>Mirrored markets</span></div>
+          <h3>Every discovery gets an answer</h3>
           <p>
-            Characters follow the infrastructure to its developer. The answer
-            complicates the bloc rivalry and remains a provisional plot point
-            until that developer is chosen.
+            Virelle and SouthNorthStone compete across the matched market board.
+            New industries can be added as the rivalry and story expand.
           </p>
         </article>
 
         <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>Recovery</span><span>History</span></div>
+          <div class="scene-meta"><span>Book Two</span><span>History thread</span><span>Time-jump</span></div>
           <h3>A fragment from the debt era</h3>
           <p>
             A time-jump returns to the innovator’s campaign and reveals another
@@ -1164,62 +1560,54 @@
         </article>
 
         <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>Deeper fall</span><span>Narrator clue</span></div>
-          <h3>The archive knows too much</h3>
+          <div class="scene-meta"><span>Book Two</span><span>Deeper fall</span><span>No Quarter</span></div>
+          <h3>The leaders disagree</h3>
           <p>
-            A detail appears in the account before the characters have recorded
-            it. It is easy to dismiss—and hard to forget.
+            Damien and Bradly face a hard decision about how No Quarter should
+            respond to information that could help the network but harm people
+            close to their family.
           </p>
         </article>
 
         <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>Cliffhanger</span><span>Narrator mystery</span></div>
-          <h3>A question the record cannot answer</h3>
+          <div class="scene-meta"><span>Book Two</span><span>Cliffhanger</span><span>Narrator clue</span></div>
+          <h3>The record knows too much</h3>
           <p>
-            A clue makes the narrator’s nature impossible to ignore, but the book
-            ends before revealing that the voice is AETHER.
+            An impossible detail appears in the narrator’s account. The reader
+            can suspect a connection to the future, but the identity is withheld.
           </p>
         </article>
 
         <article class="scene-card" data-book="3">
-          <div class="scene-meta"><span>Book Three</span><span>Opening rise</span><span>Convergence</span></div>
-          <h3>The threads meet</h3>
+          <div class="scene-meta"><span>Book Three</span><span>Convergence</span><span>The siblings</span></div>
+          <h3>The family threads meet</h3>
           <p>
-            Charitie, No Quarter, and the other central characters bring the
-            biotech, matching system, and historical story into one conflict.
+            Charitie, Damien, and Bradly bring their scientific, civic, and
+            leadership choices into one final conflict.
           </p>
         </article>
 
         <article class="scene-card" data-book="3">
-          <div class="scene-meta"><span>Book Three</span><span>First fall</span><span>Cross-bloc ties</span></div>
-          <h3>Loyalties are tested</h3>
+          <div class="scene-meta"><span>Book Three</span><span>Corporate payoff</span><span>Virelle / SouthNorthStone</span></div>
+          <h3>The market rivalry reaches its limit</h3>
           <p>
-            The blocs demand clear allegiance. Characters with ties across the
-            divide have to decide what they will protect and what they are willing
-            to risk.
+            The mirrored industries converge around the consequences of the
+            discoveries. Each company’s response has shaped the choices now
+            facing the characters.
           </p>
         </article>
 
         <article class="scene-card" data-book="3">
-          <div class="scene-meta"><span>Book Three</span><span>Recovery</span><span>No Quarter</span></div>
-          <h3>The network holds</h3>
+          <div class="scene-meta"><span>Book Three</span><span>Final turn</span><span>No Quarter</span></div>
+          <h3>The network chooses its future</h3>
           <p>
-            No Quarter’s members act on verified information and protect people
-            from being reduced to symbols in someone else’s argument.
+            Damien and Bradly lead No Quarter through the final choice while
+            Charitie confronts what the discoveries mean for the people affected.
           </p>
         </article>
 
         <article class="scene-card" data-book="3">
-          <div class="scene-meta"><span>Book Three</span><span>Deeper fall</span><span>Final crisis</span></div>
-          <h3>The future cannot be claimed by one side</h3>
-          <p>
-            The central characters face the consequences of Charitie’s discovery
-            and the DNA market. The old debt-era history returns with a final cost.
-          </p>
-        </article>
-
-        <article class="scene-card" data-book="3">
-          <div class="scene-meta"><span>Book Three</span><span>Final turn</span><span>AETHER</span></div>
+          <div class="scene-meta"><span>Book Three</span><span>Reveal</span><span>AETHER</span></div>
           <h3>The observer gives its name</h3>
           <p>
             The narrator reveals itself as AETHER, the future AI that sent the
@@ -1231,40 +1619,14 @@
       <p id="empty-search" class="empty-search" hidden>No matching storyboard scenes.</p>
     </section>
 
-    <section id="virelle" class="panel" aria-labelledby="virelle-title">
-      <p class="eyebrow">Visual placement · Virelle and Charitie</p>
-      <h2 id="virelle-title">Virelle story assets</h2>
-      <p>
-        These supplied Virelle-branded images are placed with Charitie’s corporate
-        and FE[MALE] BC storyline. They are presented as fictional in-world story
-        assets.
-      </p>
-
-      <div class="asset-row">
-        <figure class="asset-tile">
-          <img src="images/VIRELLE.jpeg" alt="Supplied VIRELLE storyboard asset" loading="lazy">
-          <figcaption>VIRELLE · corporation / setting asset</figcaption>
-        </figure>
-        <figure class="asset-tile">
-          <img src="images/VIRELLE.APP.jpeg" alt="Supplied VIRELLE.APP storyboard asset" loading="lazy">
-          <figcaption>VIRELLE.APP · fictional interface asset</figcaption>
-        </figure>
-        <figure class="asset-tile">
-          <img src="images/VIRELLE.FE%5BMAL%5D.BC.jpeg" alt="Supplied VIRELLE FE[MALE] BC storyboard asset" loading="lazy">
-          <figcaption>VIRELLE.FE[MALE].BC · fictional project asset</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section id="gallery" aria-labelledby="gallery-title">
       <div class="section-heading">
         <div>
           <p class="eyebrow">Storyboard image library</p>
           <h2 id="gallery-title">All supplied images</h2>
         </div>
-        <p>Open an image in a new tab by selecting it.</p>
+        <p>Select an image to open it in a new tab.</p>
       </div>
-
       <div class="gallery-grid" id="gallery-grid"></div>
     </section>
 
@@ -1272,38 +1634,38 @@
       <p class="eyebrow">Continuity notes</p>
       <h2 id="world-notes-title">Open story decisions</h2>
       <p>
-        These details remain provisional in the master storyboard. The page keeps
-        them visible so they can be settled without losing the rest of the trilogy
-        outline.
+        These remain visible in the master storyboard so the series outline can
+        grow without silently treating undecided details as settled.
       </p>
 
       <div class="open-questions">
         <article class="question-card">
           <strong>XXYX classification</strong>
-          <span>The source notes mention XXYX categories, but the definitions need confirmation before they are added as canon.</span>
+          <span>The source notes mention XXYX categories; their exact definitions need confirmation.</span>
         </article>
         <article class="question-card">
           <strong>DNA infrastructure developer</strong>
-          <span>The bloc, organization, or individual that developed the DNA-matching system has not yet been selected.</span>
+          <span>The company, bloc, or team that developed the matching system remains undecided.</span>
         </article>
         <article class="question-card">
           <strong>Enzyme and FE[MALE] BC connection</strong>
-          <span>Charitie’s enzyme discovery is established; whether it arose within FE[MALE] BC research or as a separate home-lab project remains open.</span>
+          <span>Confirm whether Charitie’s enzyme discovery arose within FE[MALE] BC research or as a separate home-lab discovery.</span>
         </article>
         <article class="question-card">
-          <strong>Book Two and Book Three final titles</strong>
-          <span>The Matchmakers and AETHER: The Garden Beyond are working titles.</span>
+          <strong>SouthNorthStone assets and product names</strong>
+          <span>SouthNorthStone is established as Virelle’s competitor; its brand images and specific counterpart product names are still needed.</span>
+        </article>
+        <article class="question-card">
+          <strong>Additional competing industries</strong>
+          <span>Four expansion slots are provided for industries to add as their storylines are established.</span>
         </article>
       </div>
     </section>
 
     <footer class="footer-note">
       <p><strong>GARDEN OF EVEN · MASTER STORYBOARD</strong></p>
-      <p>
-        Development document for WINTERSTEIN IP. Names shown as roles are placeholders.
-        This project and all in-world organizations, products, technologies, and events
-        are fictional.
-      </p>
+      <p>By S.M. Winterstein. Names shown as roles are placeholders unless identified as established characters.</p>
+      <p>This is fiction. All in-world companies, technologies, organizations, markets, and events are invented story elements.</p>
     </footer>
   </main>
 
@@ -1311,16 +1673,17 @@
     <span class="bar-label">Characters</span>
     <div class="character-nav">
       <a class="nav-button" href="#characters">All characters</a>
+      <a class="nav-button" href="#char-damien">Damien</a>
       <a class="nav-button" href="#char-charitie">Charitie</a>
-      <a class="nav-button" href="#char-virelle">Virelle lead</a>
-      <a class="nav-button" href="#char-no-quarter-coordinator">No Quarter coordinator</a>
-      <a class="nav-button" href="#char-no-quarter-investigator">Evidence verifier</a>
-      <a class="nav-button" href="#char-feminine-leader">Feminine-bloc leader</a>
+      <a class="nav-button" href="#char-bradly">Bradly</a>
+      <a class="nav-button" href="#char-virelle-lead">Virelle lead</a>
+      <a class="nav-button" href="#char-southnorthstone-lead">SouthNorthStone lead</a>
+      <a class="nav-button" href="#char-feminine-leader">Feminine leader</a>
       <a class="nav-button" href="#char-masculine-delegate">Masculine delegate</a>
       <a class="nav-button" href="#char-roseguard">Roseguard</a>
       <a class="nav-button" href="#char-ironwake">Ironwake</a>
       <a class="nav-button" href="#char-matchmaker">DNA developer</a>
-      <a class="nav-button" href="#char-innovator">Debt-era innovator</a>
+      <a class="nav-button" href="#char-innovator">Innovator</a>
       <a class="nav-button" href="#char-cross-bloc">Cross-bloc ally</a>
       <a class="nav-button" href="#char-aether">AETHER</a>
     </div>
@@ -1368,23 +1731,24 @@
       const figure = document.createElement("figure");
       figure.className = "image-card";
 
+      const encodedFile = encodeURIComponent(file);
       const link = document.createElement("a");
-      link.href = "images/" + encodeURIComponent(file);
+      link.href = "images/" + encodedFile;
       link.target = "_blank";
       link.rel = "noopener";
       link.setAttribute("aria-label", "Open image " + file);
 
       const image = document.createElement("img");
-      image.src = "images/" + encodeURIComponent(file);
-      image.alt = "Supplied Garden of Even storyboard image: " + file;
+      image.src = "images/" + encodedFile;
+      image.alt = "Garden of Even storyboard image: " + file;
       image.loading = "lazy";
 
       const caption = document.createElement("figcaption");
       caption.textContent = file;
 
       image.addEventListener("error", () => {
+        caption.textContent = file + " · check that this file exists in the images folder";
         image.alt = "Image file not found: " + file;
-        caption.textContent = file + " · file not found; check its name and folder";
       });
 
       link.append(image, caption);
@@ -1395,19 +1759,19 @@
     const focusContent = {
       all: {
         title: "Full trilogy focus",
-        copy: "All three book outlines, storylines, and character profiles are included on this master index. Choose a book above to focus the scene board without removing the other books or characters from the page."
+        copy: "All three book outlines, storylines, and character profiles remain in this master index. Choosing a book focuses the scene board and highlights relevant characters without removing the rest of the series."
       },
-      1: {
-        title: "Book One focus · World War Sexes",
-        copy: "Focus: Charitie’s Virelle and home-lab discoveries, Virelle’s ownership claim, the blocs’ first public clashes, the separate militant groups, No Quarter’s protection and verification work, and the cliffhanger."
+      "1": {
+        title: "Book One focus · WORLD WAR SEXES",
+        copy: "Focus: Charitie’s Virelle and home-lab discovery, Virelle’s claim, SouthNorthStone’s competing response, the first public clashes, and Damien and Bradly leading No Quarter."
       },
-      2: {
-        title: "Book Two focus · The Matchmakers",
-        copy: "Focus: the DNA-matching infrastructure and its market, the provisional question of who developed it, the debt-era innovator’s history, No Quarter’s character arcs, and the cliffhanger about the narrator."
+      "2": {
+        title: "Book Two focus · WO[MAN] v WO[MEN]",
+        copy: "Focus: DNA matching, the mirrored corporate markets, the expanding industry rivalry, the debt-era innovator, No Quarter’s character arcs, and the narrator mystery."
       },
-      3: {
-        title: "Book Three focus · AETHER: The Garden Beyond",
-        copy: "Focus: convergence of Charitie’s discovery, the DNA-market thread, the factions, No Quarter, and the debt-era history—ending with the reveal that AETHER is the future AI narrator."
+      "3": {
+        title: "Book Three focus · AETHER TIME AETHER GARDEN",
+        copy: "Focus: the convergence of Charitie’s discovery, Virelle and SouthNorthStone, the sibling leaders of No Quarter, the factions, and the reveal of AETHER."
       }
     };
 
@@ -1429,7 +1793,7 @@
       document.getElementById("empty-search").hidden = visible !== 0;
     }
 
-    function setBookFocus(value) {
+    function setBookFocus(value, shouldScroll) {
       activeFilter = value;
       const focus = focusContent[value];
 
@@ -1452,7 +1816,7 @@
 
       updateSceneFilter();
 
-      if (value !== "all") {
+      if (shouldScroll && value !== "all") {
         document.getElementById("scene-board").scrollIntoView({
           behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
           block: "start"
@@ -1461,11 +1825,11 @@
     }
 
     document.querySelectorAll(".book-focus-button").forEach((button) => {
-      button.addEventListener("click", () => setBookFocus(button.dataset.focus));
+      button.addEventListener("click", () => setBookFocus(button.dataset.focus, true));
     });
 
     document.querySelectorAll(".filter-button").forEach((button) => {
-      button.addEventListener("click", () => setBookFocus(button.dataset.filter));
+      button.addEventListener("click", () => setBookFocus(button.dataset.filter, false));
     });
 
     document.getElementById("scene-search").addEventListener("input", updateSceneFilter);
