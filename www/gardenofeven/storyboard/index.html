@@ -1693,8 +1693,8 @@
     "use strict";
 
     const imageFiles = [
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg",
+      "images/10000001.jpeg",
+      "images/10000002.jpeg",
       "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg",
       "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000004.jpeg",
       "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000005.jpeg",
@@ -1711,18 +1711,7 @@
       "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000016.jpeg",
       "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000017.jpeg",
       "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000018.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000019.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000020.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000021.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000022.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000023.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000024.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000025.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000026.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000027.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000028.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000029.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000030.jpeg"
+      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000019.jpeg"
     ];
 
     const gallery = document.getElementById("gallery-grid");
@@ -1733,13 +1722,13 @@
 
       const encodedFile = encodeURIComponent(file);
       const link = document.createElement("a");
-      link.href = "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" + encodedFile;
+      link.href = "https://aisteins.github.io/www/gardenofeven/storyboard" + encodedFile;
       link.target = "_blank";
       link.rel = "noopener";
       link.setAttribute("aria-label", "Open image " + file);
 
       const image = document.createElement("img");
-      image.src = "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" + encodedFile;
+      image.src = "https://aisteins.github.io/www/gardenofeven/storyboard" + encodedFile;
       image.alt = "Garden of Even storyboard image: " + file;
       image.loading = "lazy";
 
