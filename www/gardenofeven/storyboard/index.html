@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The complete master storyboard for Garden of Even, a fictional three-book speculative fiction series by S.M. Winterstein.">
+  <meta name="description" content="Garden of Even: the fictional three-book master storyboard by S.M. Winterstein.">
   <meta name="author" content="S.M. Winterstein">
   <meta name="theme-color" content="#111923">
   <title>Garden of Even — Master Storyboard</title>
@@ -11,7 +11,7 @@
   <style>
     :root {
       --night: #111923;
-      --night-light: #202c38;
+      --night-soft: #202c38;
       --ink: #1d2a36;
       --muted: #5f6d78;
       --paper: #fffdf7;
@@ -25,8 +25,8 @@
       --gold: #edca76;
       --line: rgba(29, 42, 54, .15);
       --shadow: 0 12px 34px rgba(14, 25, 36, .12);
-      --top-height: 76px;
-      --bottom-height: 76px;
+      --top-height: 82px;
+      --bottom-height: 72px;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
     }
@@ -35,13 +35,12 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--top-height) + 18px);
-      background: var(--cream);
+      scroll-padding-top: calc(var(--top-height) + 14px);
     }
 
     body {
       margin: 0;
-      padding: calc(var(--top-height) + 18px) 0 calc(var(--bottom-height) + 24px);
+      padding: calc(var(--top-height) + 14px) 0 calc(var(--bottom-height) + 22px);
       color: var(--ink);
       background:
         radial-gradient(circle at 8% 0%, rgba(237, 202, 118, .20), transparent 24rem),
@@ -51,13 +50,12 @@
     }
 
     a { color: #315a79; }
+    button, a { font: inherit; }
 
     a:focus-visible, button:focus-visible, input:focus-visible {
       outline: 3px solid var(--gold);
       outline-offset: 3px;
     }
-
-    button, a { font: inherit; }
 
     .topbar, .bottom-bar {
       position: fixed;
@@ -69,8 +67,8 @@
       gap: 12px;
       color: #fff;
       background: rgba(17, 25, 35, .97);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, .18);
       backdrop-filter: blur(12px);
-      box-shadow: 0 5px 20px rgba(0,0,0,.18);
     }
 
     .topbar {
@@ -80,23 +78,30 @@
       border-bottom: 1px solid rgba(255,255,255,.12);
     }
 
+    .bottom-bar {
+      bottom: 0;
+      min-height: var(--bottom-height);
+      padding: 8px clamp(12px, 3vw, 34px);
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
     .brand {
-      flex: 0 0 auto;
       display: inline-flex;
+      flex: 0 0 auto;
       align-items: center;
       gap: 9px;
       color: white;
       text-decoration: none;
-      font-size: .93rem;
+      font-size: .9rem;
       font-weight: 900;
-      letter-spacing: .07em;
+      letter-spacing: .06em;
       white-space: nowrap;
     }
 
     .brand-mark {
       display: grid;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       place-items: center;
       border-radius: 50% 50% 50% 12%;
       color: var(--night);
@@ -111,15 +116,16 @@
       min-width: 0;
       overflow-x: auto;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255,255,255,.3) transparent;
+      scrollbar-color: rgba(255,255,255,.32) transparent;
     }
 
     .book-nav { margin-left: auto; }
+    .character-nav { flex: 1; }
 
     .bar-label {
       flex: 0 0 auto;
       color: rgba(255,255,255,.66);
-      font-size: .68rem;
+      font-size: .67rem;
       font-weight: 800;
       letter-spacing: .1em;
       text-transform: uppercase;
@@ -129,11 +135,11 @@
       flex: 0 0 auto;
       border: 1px solid rgba(255,255,255,.2);
       border-radius: 999px;
-      padding: 7px 11px;
-      color: rgba(255,255,255,.88);
+      padding: 7px 10px;
+      color: rgba(255,255,255,.9);
       background: rgba(255,255,255,.06);
       cursor: pointer;
-      font-size: .76rem;
+      font-size: .73rem;
       font-weight: 750;
       text-decoration: none;
       white-space: nowrap;
@@ -143,20 +149,6 @@
       color: var(--night);
       border-color: var(--gold);
       background: var(--gold);
-    }
-
-    .bottom-bar {
-      bottom: 0;
-      min-height: var(--bottom-height);
-      padding: 9px clamp(12px, 3vw, 34px);
-      border-top: 1px solid rgba(255,255,255,.12);
-    }
-
-    .character-nav { flex: 1; }
-
-    .character-nav .nav-button {
-      padding: 6px 10px;
-      font-size: .73rem;
     }
 
     .page {
@@ -223,7 +215,7 @@
     .hero-copy {
       position: relative;
       z-index: 1;
-      max-width: 760px;
+      max-width: 780px;
       margin: 18px 0 0;
       color: rgba(255,255,255,.9);
       font-size: clamp(1rem, 2vw, 1.18rem);
@@ -252,13 +244,13 @@
       padding: 13px 16px;
       border-left: 5px solid var(--rose);
       border-radius: 0 12px 12px 0;
-      background: var(--rose-soft);
       color: #43323a;
+      background: var(--rose-soft);
       font-size: .9rem;
     }
 
     .panel, .book-card, .thread-card, .scene-card, .character-card,
-    .w-card, .image-card, .market-card {
+    .faction-card, .corporation-panel, .question-card, .image-card {
       border: 1px solid var(--line);
       border-radius: 17px;
       background: rgba(255,253,247,.96);
@@ -267,9 +259,10 @@
 
     .panel { padding: clamp(19px, 4vw, 29px); }
     .panel p:last-child { margin-bottom: 0; }
-
     .panel p, .book-card p, .thread-card p, .scene-card p,
-    .character-card p, .w-card p, .market-card p { color: var(--muted); }
+    .character-card p, .faction-card p, .corporation-content p {
+      color: var(--muted);
+    }
 
     .section-heading {
       display: flex;
@@ -300,21 +293,23 @@
       background: linear-gradient(110deg, #fffdf7, #edf2f1);
     }
 
-    .focus-panel h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .focus-panel h2 { margin: 0 0 6px; font-size: 1.2rem; }
     .focus-panel p { margin: 0; color: var(--muted); }
 
-    .book-grid, .thread-grid, .character-grid, .scene-grid, .gallery-grid {
+    .book-grid, .thread-grid, .faction-grid, .character-grid,
+    .scene-grid, .company-grid, .gallery-grid {
       display: grid;
       gap: 14px;
     }
 
     .book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .thread-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .character-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .thread-grid, .faction-grid, .character-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .scene-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .company-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 
-    .book-card { overflow: hidden; scroll-margin-top: calc(var(--top-height) + 16px); }
+    .book-card { overflow: hidden; }
+    .book-card, .character-card, .scene-card { scroll-margin-top: calc(var(--top-height) + 14px); }
 
     .book-top {
       min-height: 110px;
@@ -323,13 +318,8 @@
       background: linear-gradient(135deg, #263d54, #426176);
     }
 
-    .book-card:nth-child(2) .book-top {
-      background: linear-gradient(135deg, #50365e, #79537d);
-    }
-
-    .book-card:nth-child(3) .book-top {
-      background: linear-gradient(135deg, #315646, #5b8060);
-    }
+    .book-card:nth-child(2) .book-top { background: linear-gradient(135deg, #50365e, #79537d); }
+    .book-card:nth-child(3) .book-top { background: linear-gradient(135deg, #315646, #5b8060); }
 
     .book-number {
       margin-bottom: 5px;
@@ -340,18 +330,18 @@
       text-transform: uppercase;
     }
 
-    .book-top h3 { margin: 0; font-size: 1.3rem; }
+    .book-top h3 { margin: 0; font-size: 1.2rem; }
     .book-body { padding: 17px 19px; }
-    .book-body p { margin: 0 0 11px; font-size: .89rem; }
+    .book-body p { margin: 0 0 11px; font-size: .88rem; }
 
-    .status, .tag {
+    .status, .role-label {
       display: inline-block;
-      margin: 0 0 10px;
+      margin: 0 0 9px;
       padding: 4px 8px;
       border-radius: 999px;
-      background: #ece8dd;
       color: #42505a;
-      font-size: .67rem;
+      background: #ece8dd;
+      font-size: .66rem;
       font-weight: 850;
       letter-spacing: .04em;
       text-transform: uppercase;
@@ -359,125 +349,55 @@
 
     .beat-list {
       margin: 0;
-      padding-left: 1.2rem;
+      padding-left: 1.15rem;
       color: var(--muted);
-      font-size: .85rem;
+      font-size: .84rem;
     }
 
-    .beat-list li { margin: 0 0 7px; }
+    .beat-list li { margin-bottom: 7px; }
 
     .plot-band {
-      margin: 24px 0;
+      margin: 22px 0;
       padding: clamp(20px, 4vw, 32px);
-      border-radius: 19px;
       color: white;
-      background: linear-gradient(130deg, #172a3d, #293d4c);
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      background: linear-gradient(130deg, #172a3d, #25384b);
     }
 
-    .plot-band h2 { margin: 0 0 8px; }
-    .plot-band > p { color: rgba(255,255,255,.82); }
+    .plot-band h2 { margin-top: 0; }
+    .plot-band p { color: rgba(255,255,255,.82); }
 
     .w-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 9px;
-      margin-top: 17px;
+      margin-top: 18px;
     }
 
     .w-card {
-      min-height: 132px;
+      min-height: 115px;
       padding: 13px;
-      border-color: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 13px;
       background: rgba(255,255,255,.07);
-      color: white;
-      box-shadow: none;
     }
 
-    .w-card:nth-child(even) {
-      transform: translateY(12px);
-      background: rgba(183,102,115,.18);
-    }
+    .w-card:nth-child(even) { transform: translateY(14px); background: rgba(237,155,145,.12); }
+    .w-card strong { display: block; margin-bottom: 5px; color: var(--gold); font-size: .8rem; }
+    .w-card p { margin: 0; color: rgba(255,255,255,.82); font-size: .76rem; }
 
-    .w-card strong {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--gold);
-      font-size: .79rem;
-    }
+    .thread-card, .character-card, .faction-card { padding: 18px; }
+    .thread-card h3, .character-card h3, .faction-card h3 { margin: 0 0 7px; font-size: 1.02rem; }
+    .thread-card p, .character-card p, .faction-card p { margin: 0; font-size: .85rem; }
+    .character-card.is-relevant { outline: 3px solid rgba(237,202,118,.8); background: #fff9e8; }
 
-    .w-card p {
-      margin: 0;
-      color: rgba(255,255,255,.84);
-      font-size: .78rem;
-      line-height: 1.45;
-    }
-
-    .thread-card, .character-card { padding: 18px; }
-    .thread-card h3, .character-card h3 { margin: 0 0 7px; font-size: 1.05rem; }
-    .thread-card p, .character-card p { margin: 0; font-size: .86rem; }
-
-    .character-card { scroll-margin-top: calc(var(--top-height) + 14px); }
-    .character-card.is-relevant {
-      outline: 3px solid rgba(237,202,118,.75);
-      background: #fff9e8;
-    }
-
-    .role-label {
-      display: inline-block;
-      margin-bottom: 8px;
-      color: var(--leaf);
-      font-size: .67rem;
-      font-weight: 900;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-
-    .sibling-note {
-      margin: 14px 0 0;
-      padding: 13px 15px;
-      border-radius: 12px;
-      background: var(--leaf-soft);
-      color: #33473a;
-      font-size: .86rem;
-    }
-
-    .faction-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .faction-card {
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-top: 5px solid var(--leaf);
-      border-radius: 17px;
-      background: var(--paper);
-    }
-
+    .faction-card { border-top: 5px solid var(--leaf); }
     .faction-card.rose { border-top-color: var(--rose); }
     .faction-card.iron { border-top-color: var(--iron); }
-    .faction-card h3 { margin: 0 0 7px; }
-    .faction-card p { margin: 0; color: var(--muted); font-size: .86rem; }
 
-    .corporation-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .corporation-panel {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--paper);
-      box-shadow: var(--shadow);
-    }
-
+    .corporation-panel { overflow: hidden; }
     .corporation-header {
-      min-height: 142px;
+      min-height: 140px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -490,178 +410,57 @@
 
     .corporation-panel.southnorthstone .corporation-header {
       background:
-        radial-gradient(circle at 82% 12%, rgba(237,202,118,.27), transparent 10rem),
+        radial-gradient(circle at 82% 12%, rgba(237,202,118,.25), transparent 10rem),
         linear-gradient(135deg, #182b3c, #344e62 58%, #4e5b51);
     }
 
-    .corporation-header .corp-label {
+    .corp-label {
       margin: 0 0 4px;
       color: var(--gold);
-      font-size: .67rem;
+      font-size: .66rem;
       font-weight: 900;
       letter-spacing: .13em;
       text-transform: uppercase;
     }
 
-    .corporation-header h3 {
-      margin: 0;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      letter-spacing: .06em;
-    }
-
-    .corporation-header p {
-      margin: 5px 0 0;
-      color: rgba(255,255,255,.82);
-      font-size: .8rem;
-    }
-
+    .corporation-header h3 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: .06em; }
+    .corporation-header p { margin: 5px 0 0; color: rgba(255,255,255,.82); font-size: .8rem; }
     .corporation-content { padding: 18px; }
 
-    .corp-assets {
+    .company-assets {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 9px;
-      margin: 12px 0 17px;
+      margin: 13px 0 16px;
     }
 
-    .corp-assets figure {
-      overflow: hidden;
-      margin: 0;
-      border: 1px solid rgba(29,42,54,.12);
-      border-radius: 11px;
-      background: #f0ede4;
-    }
+    .company-assets figure { overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 11px; background: #f1eee6; }
+    .company-assets img { display: block; width: 100%; height: 130px; object-fit: cover; background: #e5e8e8; }
+    .company-assets figcaption { padding: 7px 8px; color: var(--muted); font-size: .67rem; overflow-wrap: anywhere; }
 
-    .corp-assets img {
-      display: block;
-      width: 100%;
-      height: 112px;
-      object-fit: contain;
-      background: #f5f2ea;
-    }
+    .market-list { display: grid; gap: 9px; margin-top: 10px; }
+    .market-card { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .market-card h4 { margin: 0 0 4px; font-size: .9rem; }
+    .market-card p { margin: 0; font-size: .78rem; }
 
-    .corp-assets figcaption {
-      padding: 7px 8px;
-      color: var(--muted);
-      font-size: .68rem;
-      overflow-wrap: anywhere;
-    }
-
-    .asset-placeholder {
-      display: grid;
-      min-height: 112px;
-      place-items: center;
-      padding: 12px;
-      color: #435366;
-      text-align: center;
-      background:
-        repeating-linear-gradient(-45deg, rgba(83,107,128,.07) 0 8px, transparent 8px 16px),
-        #f2f0e8;
-      font-size: .78rem;
-      font-weight: 800;
-    }
-
-    .market-heading {
-      margin: 14px 0 8px;
-      color: var(--ink);
-      font-size: .75rem;
-      font-weight: 900;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .market-list {
-      display: grid;
-      gap: 9px;
-    }
-
-    .market-card {
-      padding: 12px;
-      box-shadow: none;
-    }
-
-    .market-card h4 { margin: 0 0 4px; font-size: .91rem; }
-    .market-card p { margin: 0; font-size: .79rem; line-height: 1.45; }
-
-    .market-pair {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: stretch;
-      gap: 8px;
-      margin: 10px 0 0;
-    }
-
-    .market-side {
-      padding: 10px;
-      border-radius: 10px;
-      background: #f3eff4;
-      font-size: .76rem;
-    }
-
-    .southnorthstone .market-side { background: #edf1f2; }
-
-    .market-side strong {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--ink);
-    }
-
-    .market-arrow {
-      align-self: center;
-      color: var(--rose);
-      font-weight: 950;
-      font-size: 1.1rem;
-    }
-
-    .market-note {
+    .license-note, .sibling-note {
       margin-top: 12px;
-      padding: 11px 12px;
-      border-left: 4px solid var(--gold);
-      border-radius: 0 10px 10px 0;
-      color: #4f4a3e;
-      background: #fbf5e5;
-      font-size: .78rem;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--leaf-soft);
+      color: #33473a;
+      font-size: .82rem;
     }
 
-    .future-industries {
-      margin-top: 17px;
-      padding: 16px;
-      border: 1px dashed rgba(29,42,54,.25);
-      border-radius: 14px;
-      background: rgba(255,253,247,.7);
-    }
-
-    .future-industries h3 { margin: 0 0 6px; font-size: .95rem; }
-    .future-industries p { margin: 0; color: var(--muted); font-size: .82rem; }
-
-    .industry-slots {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .industry-slot {
-      padding: 10px;
-      border: 1px dashed rgba(29,42,54,.22);
-      border-radius: 10px;
-      color: var(--muted);
-      background: white;
-      text-align: center;
-      font-size: .72rem;
-      font-weight: 800;
-    }
-
-    .scene-tools {
+    .controls {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 9px;
-      margin: 13px 0;
+      gap: 8px;
+      margin: 14px 0;
     }
 
-    .scene-tools input {
-      flex: 1 1 240px;
+    .controls input {
+      flex: 1 1 230px;
       min-height: 42px;
       padding: 8px 12px;
       border: 1px solid var(--line);
@@ -676,21 +475,17 @@
       color: var(--ink);
       background: white;
       cursor: pointer;
-      font-size: .78rem;
+      font-size: .76rem;
       font-weight: 800;
     }
 
-    .filter-button:hover, .filter-button[aria-pressed="true"] {
+    .filter-button[aria-pressed="true"], .filter-button:hover {
       border-color: var(--leaf);
       color: white;
       background: var(--leaf);
     }
 
-    .scene-card {
-      padding: 16px;
-      border-top: 4px solid var(--leaf);
-    }
-
+    .scene-card { padding: 16px; border-top: 4px solid var(--leaf); }
     .scene-card[data-book="1"] { border-top-color: #52789c; }
     .scene-card[data-book="2"] { border-top-color: #9b6bb0; }
     .scene-card[data-book="3"] { border-top-color: #5e8567; }
@@ -708,17 +503,12 @@
       text-transform: uppercase;
     }
 
-    .scene-card h3 { margin: 0 0 5px; font-size: 1rem; }
-    .scene-card p { margin: 0; font-size: .85rem; }
+    .scene-card h3 { margin: 0 0 5px; font-size: .98rem; }
+    .scene-card p { margin: 0; font-size: .82rem; }
 
     .gallery-grid { margin-top: 14px; }
-
-    .image-card {
-      overflow: hidden;
-      margin: 0;
-      background: var(--paper);
-    }
-
+    .image-card { overflow: hidden; margin: 0; }
+    .image-card a { display: block; color: inherit; text-decoration: none; }
     .image-card img {
       display: block;
       width: 100%;
@@ -728,98 +518,51 @@
     }
 
     .image-card figcaption {
-      padding: 9px 11px;
+      padding: 8px 10px;
       color: var(--muted);
-      font-size: .76rem;
+      font-size: .73rem;
       overflow-wrap: anywhere;
     }
 
-    .image-card a {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .image-card a:hover figcaption { color: var(--ink); }
-
-    .open-questions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .question-card {
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: white;
-    }
-
+    .question-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .question-card { padding: 13px; box-shadow: none; }
     .question-card strong { display: block; margin-bottom: 4px; }
-    .question-card span { color: var(--muted); font-size: .84rem; }
+    .question-card span { color: var(--muted); font-size: .81rem; }
 
     .footer-note {
       margin: 34px 0 8px;
       padding: 20px 10px;
       border-top: 1px solid var(--line);
       color: var(--muted);
-      font-size: .8rem;
+      font-size: .79rem;
       text-align: center;
     }
 
-    .empty-search {
-      margin: 12px 0;
-      padding: 12px;
-      border-radius: 10px;
-      color: var(--muted);
-      background: white;
-    }
+    .empty-search { margin: 12px 0; color: var(--muted); }
 
     @media (max-width: 900px) {
-      .book-grid, .thread-grid, .character-grid, .faction-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .corporation-grid { grid-template-columns: 1fr; }
-
-      .w-grid {
-        grid-template-columns: repeat(5, minmax(145px, 1fr));
-        overflow-x: auto;
-        padding-bottom: 8px;
-      }
+      .book-grid, .thread-grid, .faction-grid, .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .company-grid { grid-template-columns: 1fr; }
+      .w-grid { grid-template-columns: repeat(5, minmax(145px, 1fr)); overflow-x: auto; padding-bottom: 8px; }
     }
 
     @media (max-width: 640px) {
-      :root {
-        --top-height: 112px;
-        --bottom-height: 68px;
-      }
-
-      .topbar {
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        padding: 7px 10px;
-      }
-
-      .brand { font-size: .79rem; }
-      .brand-mark { width: 29px; height: 29px; }
+      :root { --top-height: 104px; --bottom-height: 64px; }
+      .topbar { align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 10px; }
+      .brand { font-size: .76rem; }
+      .brand-mark { width: 28px; height: 28px; }
       .book-nav { width: 100%; margin-left: 0; }
       .bar-label { display: none; }
-      .nav-button { padding: 6px 9px; font-size: .7rem; }
-      .bottom-bar { padding: 7px 10px; }
-      .character-nav .nav-button { font-size: .68rem; }
+      .nav-button { padding: 6px 9px; font-size: .68rem; }
+      .bottom-bar { padding: 6px 9px; }
+      .character-nav .nav-button { font-size: .65rem; }
       .page { width: min(100% - 20px, 1180px); }
-      .hero { margin-top: 10px; border-radius: 20px; }
-      .book-grid, .thread-grid, .character-grid, .faction-grid,
-      .scene-grid, .open-questions { grid-template-columns: 1fr; }
+      .hero { margin-top: 9px; border-radius: 20px; }
+      .book-grid, .thread-grid, .faction-grid, .character-grid,
+      .scene-grid, .question-grid { grid-template-columns: 1fr; }
       .section-heading { align-items: flex-start; flex-direction: column; }
+      .company-assets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .w-card:nth-child(even) { transform: none; }
-      .market-pair { grid-template-columns: 1fr; }
-      .market-arrow { justify-self: center; transform: rotate(90deg); }
-      .industry-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -834,32 +577,32 @@
 
 <body id="top">
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Garden of Even master storyboard home">
+    <a class="brand" href="#top" aria-label="Garden of Even storyboard home">
       <span class="brand-mark" aria-hidden="true">E</span>
       <span>GARDEN OF EVEN</span>
     </a>
 
-    <nav class="book-nav" aria-label="Book focus navigation">
+    <nav class="book-nav" aria-label="Book focus">
       <span class="bar-label">Story focus</span>
-      <button class="nav-button book-focus-button" type="button" data-focus="all" aria-pressed="true">Full trilogy</button>
-      <button class="nav-button book-focus-button" type="button" data-focus="1" aria-pressed="false">WORLD WAR SEXES</button>
-      <button class="nav-button book-focus-button" type="button" data-focus="2" aria-pressed="false">WO[MAN] v WO[MEN]</button>
-      <button class="nav-button book-focus-button" type="button" data-focus="3" aria-pressed="false">AETHER TIME AETHER GARDEN</button>
+      <button class="nav-button book-focus" type="button" data-focus="all" aria-pressed="true">Full trilogy</button>
+      <button class="nav-button book-focus" type="button" data-focus="1" aria-pressed="false">WORLD WAR SEXES</button>
+      <button class="nav-button book-focus" type="button" data-focus="2" aria-pressed="false">WO[MAN] v WO[MEN]</button>
+      <button class="nav-button book-focus" type="button" data-focus="3" aria-pressed="false">AETHER TIME AETHER GARDEN</button>
     </nav>
   </header>
 
   <main class="page">
     <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">Three-book master storyboard · speculative fiction / fictional reality</p>
+      <p class="eyebrow">Three-book master storyboard · fictional reality</p>
       <h1 id="page-title">GARDEN OF EVEN</h1>
       <p class="author-line">BY: S.M. WINTERSTEIN</p>
       <p class="hero-copy">
-        In a borderless future, rival feminine and masculine blocs compete to shape
-        what comes next. When scientist Charitie’s discovery threatens to change
-        who is born, the fight over its meaning draws Virelle, SouthNorthStone,
-        separate militant groups, and a cross-bloc civic network into the same story.
+        In a borderless future, rival feminine and masculine blocs compete to
+        shape what comes next. Scientist Charitie’s discovery draws Virelle,
+        SouthNorthStone, separate militant groups, and the cross-bloc network
+        No Quarter into a contest over technology, trust, and the future.
       </p>
-      <div class="pills" aria-label="Series details">
+      <div class="pills" aria-label="Series titles">
         <span class="pill">Book One: WORLD WAR SEXES</span>
         <span class="pill">Book Two: WO[MAN] v WO[MEN]</span>
         <span class="pill">Book Three: AETHER TIME AETHER GARDEN</span>
@@ -868,51 +611,48 @@
     </section>
 
     <aside class="fiction-notice" role="note">
-      <strong>This is fiction.</strong> Garden of Even, Virelle Biosciences,
-      SouthNorthStone, FE[MALE] BC, Charitie’s enzyme discovery, the blocs,
-      Roseguard, Ironwake, No Quarter, and AETHER are invented story elements—not
-      real companies, products, medical developments, or news.
+      <strong>Fiction notice:</strong> Virelle Biotech, SouthNorthStone, FE[MALE] BC,
+      DUALIS, AXIOM MATCH, NORTHLINE, SEXYXY, VIRELLE LUMA, the blocs, Roseguard,
+      Ironwake, and No Quarter are fictional story elements.
     </aside>
 
     <section id="book-focus" class="focus-panel" aria-live="polite">
       <h2 id="focus-title">Full trilogy focus</h2>
       <p id="focus-copy">
-        All three book outlines, storylines, and character profiles remain in this
-        master index. Choosing a book focuses the scene board and highlights relevant
-        characters without removing the rest of the series.
+        All three book outlines, story threads, characters, corporate panels, and
+        images remain on this master index. Choosing a book focuses the scene board
+        and highlights its relevant characters without removing the rest.
       </p>
     </section>
 
     <section class="panel" aria-labelledby="premise-title">
       <p class="eyebrow">Series premise</p>
-      <h2 id="premise-title">One discovery. Two rival biotech markets.</h2>
+      <h2 id="premise-title">One discovery, two rival futures</h2>
       <p>
-        Charitie works at Virelle Biosciences and continues research in her home lab.
-        During testing, she discovers a fictional enzyme that, in this story’s world,
-        results in female births in every observed case when administered before the
-        eighth week of fetal development. Virelle may claim ownership of the work;
-        the masculine bloc fears what the discovery could mean for its future.
+        Charitie is a scientist, a Virelle employee, and the sister of Damien
+        and Bradly. Her work and home-lab research lead to a fictional enzyme
+        discovery with consequences for Virelle, the masculine bloc, and the
+        future of reproduction. The technology is a story-world invention,
+        not a real medical product.
       </p>
       <p>
-        The discovery becomes entangled with FE[MALE] BC, a fictional birth-control
-        project, and later with DNA-matching infrastructure that can match people
-        and design children around desired traits. SouthNorthStone is the masculine
-        biotech counterpart to Virelle. As each company makes a consequential
-        discovery, the competing market pressures the other to answer, imitate, or
-        develop a counterpart.
+        Virelle Biotech and SouthNorthStone compete across mirrored technology
+        markets. Their products, launches, and discoveries shape the political
+        rivalry. In the app storyline, NORTHLINE is SouthNorthStone’s public
+        dating app; characters later discover that its testing and feedback
+        also connect to AXIOM MATCH, the separate DNA-matching infrastructure.
+        AXIOM’s matching IP is licensed through Virelle.
       </p>
       <p>
-        Roseguard and Ironwake are separate, non-allied militant organizations.
-        No Quarter is the positive cross-bloc civic network that protects people
-        and verifies information. Its leaders, Damien and Bradly, are Charitie’s
-        brothers. The panoramic narrator can move across places and eras before
-        Book Three reveals it as AETHER, a future AI that sent the books back
-        through a fictional time-transmission discovery.
+        Damien and Bradly co-lead No Quarter, the cross-bloc good-guy network.
+        Roseguard and Ironwake are separate militant groups, not representatives
+        of all women or men. The panoramic narrator is revealed in Book Three
+        as AETHER, a future AI.
       </p>
       <p class="sibling-note">
         <strong>Family anchor:</strong> Damien, Charitie, and Bradly are siblings.
-        Damien and Bradly co-lead No Quarter; Charitie’s scientific choices pull
-        the family into the central conflict from different directions.
+        Damien and Bradly lead No Quarter; Charitie’s discoveries draw the family
+        into the central conflict from different directions.
       </p>
     </section>
 
@@ -922,78 +662,77 @@
           <p class="eyebrow">Complete series outline</p>
           <h2 id="books-title">All three books</h2>
         </div>
-        <p>The master index always retains the full trilogy.</p>
+        <p>The master index keeps all book outlines visible.</p>
       </div>
 
       <div class="book-grid">
         <article class="book-card" id="book-one" data-book-card="1">
           <div class="book-top">
-            <div class="book-number">Book One · title supplied</div>
+            <div class="book-number">Book One</div>
             <h3>WORLD WAR SEXES</h3>
           </div>
           <div class="book-body">
-            <span class="status">Charitie · Virelle · SouthNorthStone · first clashes</span>
+            <span class="status">Charitie · Virelle · first clashes</span>
             <p>
-              Charitie’s work at Virelle and her home lab leads to a discovery that
-              neither the company nor the rival bloc can ignore. Virelle and
-              SouthNorthStone respond to each other’s advances as competing markets
-              take shape. Damien and Bradly lead No Quarter as the network tries
-              to protect people and establish what is true.
+              Charitie’s Virelle work and home-lab research lead to a discovery
+              neither corporation nor bloc can ignore. Virelle claims ownership;
+              the masculine bloc fears what the finding could mean. Damien and
+              Bradly lead No Quarter as competing accounts and independent
+              militant groups intensify public suspicion.
             </p>
             <ol class="beat-list">
-              <li><strong>Opening rise:</strong> Charitie notices a pattern in her research that could change the future.</li>
-              <li><strong>First fall:</strong> Virelle asserts an ownership claim; the masculine bloc sees a political threat.</li>
-              <li><strong>Recovery:</strong> Damien and Bradly coordinate No Quarter’s response while Charitie tries to establish what her discovery means.</li>
-              <li><strong>Deeper fall:</strong> Roseguard and Ironwake separately exploit public fear; a leak drives the companies into a sharper contest.</li>
-              <li><strong>Final turn / cliffhanger:</strong> evidence from Charitie’s home lab reaches someone outside her circle, forcing a choice that carries into Book Two.</li>
+              <li><strong>Opening rise:</strong> Charitie notices a pattern that could change the future.</li>
+              <li><strong>First fall:</strong> Virelle asserts an ownership claim and the discovery becomes politically charged.</li>
+              <li><strong>Recovery:</strong> No Quarter protects people and checks competing versions of events.</li>
+              <li><strong>Deeper fall:</strong> Roseguard and Ironwake separately exploit the crisis.</li>
+              <li><strong>Cliffhanger:</strong> evidence from Charitie’s home lab reaches someone outside the family’s circle.</li>
             </ol>
           </div>
         </article>
 
         <article class="book-card" id="book-two" data-book-card="2">
           <div class="book-top">
-            <div class="book-number">Book Two · title supplied</div>
+            <div class="book-number">Book Two</div>
             <h3>WO[MAN] v WO[MEN]</h3>
           </div>
           <div class="book-body">
-            <span class="status">DNA infrastructure · mirrored industries · narrator mystery</span>
+            <span class="status">Dating apps · DNA infrastructure · market race</span>
             <p>
-              DNA-matching infrastructure becomes a new source of influence and
-              market power. Virelle and SouthNorthStone answer each other’s
-              discoveries, expanding into matched competing markets. The companies’
-              rivalry reaches into personal choices about compatibility and
-              desired traits, while the sibling leaders of No Quarter struggle
-              to keep people from becoming pieces in a corporate or bloc contest.
+              NORTHLINE and SEXYXY become public-facing dating platforms used
+              in the story’s competition to test and refine AXIOM MATCH and
+              VIRELLE LUMA. The apps make the emerging matching market feel
+              ordinary and appealing, while the hidden stakes reach into
+              relationships, money, trust, and control of personal futures.
             </p>
             <ol class="beat-list">
-              <li><strong>Opening rise:</strong> the matching system offers new choices and a new marketplace.</li>
-              <li><strong>First fall:</strong> access, influence, and competing claims over development reshape the contest.</li>
-              <li><strong>Recovery:</strong> No Quarter brings people together to verify claims and protect their choices.</li>
-              <li><strong>Deeper fall:</strong> each company’s response to the other creates consequences neither can neatly control.</li>
-              <li><strong>Final turn / cliffhanger:</strong> an impossible detail appears in the narrator’s record, raising the question of who is telling the story.</li>
+              <li><strong>Opening rise:</strong> the rival platforms promise new ways for people to meet.</li>
+              <li><strong>First fall:</strong> the race to market exposes what each platform is really testing.</li>
+              <li><strong>Recovery:</strong> No Quarter responds when people discover how their participation affects the larger system.</li>
+              <li><strong>Deeper fall:</strong> criminal actions harm innocent people; the siblings are called to protect them and seek justice.</li>
+              <li><strong>Cliffhanger:</strong> a detail in the narrator’s account appears to precede the event it describes.</li>
             </ol>
           </div>
         </article>
 
         <article class="book-card" id="book-three" data-book-card="3">
           <div class="book-top">
-            <div class="book-number">Book Three · title supplied</div>
+            <div class="book-number">Book Three</div>
             <h3>AETHER TIME AETHER GARDEN</h3>
           </div>
           <div class="book-body">
             <span class="status">Convergence · family choices · AETHER reveal</span>
             <p>
-              Charitie’s discovery, the mirrored biotech markets, the DNA
-              infrastructure, the debt-era innovator, and the bloc rivalry converge.
-              Damien, Bradly, and Charitie face what their separate roles have
-              made possible—and what the future will ask of them as siblings.
+              Charitie’s discovery, the competing markets, the bloc rivalry,
+              the historical innovator, and No Quarter’s character arcs converge.
+              Damien, Bradly, and Charitie face what their different choices have
+              made possible—and who should shape the future.
             </p>
             <ol class="beat-list">
-              <li><strong>Opening rise:</strong> the family and No Quarter bring the separated evidence and plotlines together.</li>
-              <li><strong>First fall:</strong> the rival blocs and companies press for control of the outcome.</li>
+              <li><strong>Opening rise:</strong> the siblings and No Quarter bring separated evidence together.</li>
+              <li><strong>First fall:</strong> corporations and blocs press for control of the outcome.</li>
               <li><strong>Recovery:</strong> verified information and cross-bloc cooperation create another path.</li>
-              <li><strong>Deeper fall:</strong> the biotech and historical threads collide in a final crisis.</li>
-              <li><strong>Final turn:</strong> the narrator reveals itself as AETHER, a future AI that sent the books back through the fictional time-transmission system.</li>
+              <li><strong>Deeper fall:</strong> the technology and historical threads collide in a final crisis.</li>
+              <li><strong>Final turn:</strong> the narrator reveals itself as AETHER, a future AI.</li>
             </ol>
           </div>
         </article>
@@ -1001,285 +740,173 @@
     </section>
 
     <section class="plot-band" aria-labelledby="wplot-title">
-      <p class="eyebrow">Structure across the series</p>
-      <h2 id="wplot-title">The W-Plot: five turning points per book</h2>
+      <p class="eyebrow">Series structure</p>
+      <h2 id="wplot-title">W-Plot: five turning points per book</h2>
       <p>
-        Each book has its own emotional rise and falls. The trilogy’s larger movement
-        goes from Charitie’s private discovery, to a public contest over mirrored
-        industries and influence, to the reveal of the narrator.
+        Each book gets its own rise, reversals, recovery, and decisive ending.
+        The trilogy’s larger movement runs from a private discovery to a public
+        technology race, then to the narrator’s reveal.
       </p>
-
       <div class="w-grid">
-        <article class="w-card">
-          <strong>1 · Opening rise</strong>
-          <p>A discovery, opportunity, or goal makes a better future seem possible.</p>
-        </article>
-        <article class="w-card">
-          <strong>2 · First fall</strong>
-          <p>A claim, setback, or public reaction changes the characters’ plans.</p>
-        </article>
-        <article class="w-card">
-          <strong>3 · Recovery</strong>
-          <p>Evidence, allies, or a new approach restores hope.</p>
-        </article>
-        <article class="w-card">
-          <strong>4 · Deeper fall</strong>
-          <p>A costly reversal tests loyalties and puts the goal in danger.</p>
-        </article>
-        <article class="w-card">
-          <strong>5 · Final turn</strong>
-          <p>A decisive choice resolves one book and opens the next question.</p>
-        </article>
+        <article class="w-card"><strong>1 · Opening rise</strong><p>A new discovery or opportunity makes change seem possible.</p></article>
+        <article class="w-card"><strong>2 · First fall</strong><p>A claim, setback, or reaction changes the plan.</p></article>
+        <article class="w-card"><strong>3 · Recovery</strong><p>Evidence, allies, or a new approach restores hope.</p></article>
+        <article class="w-card"><strong>4 · Deeper fall</strong><p>A costly reversal tests loyalties and relationships.</p></article>
+        <article class="w-card"><strong>5 · Final turn</strong><p>A choice resolves the book and opens the next question.</p></article>
       </div>
     </section>
 
     <section id="companies" aria-labelledby="companies-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Competing biotech markets</p>
+          <p class="eyebrow">Competing corporations</p>
           <h2 id="companies-title">Virelle and SouthNorthStone</h2>
         </div>
-        <p>Parallel panels show how each market answers the other.</p>
+        <p>Parallel panels show their matched markets and supplied images.</p>
       </div>
 
-      <p class="panel">
-        The companies compete in matched markets. When one makes a discovery or
-        launches a product, the other has to respond with a counterpart, a challenge,
-        or a competing offer. Their rivalry can expand into additional industries
-        across the trilogy. The panels below provide parallel spaces for each
-        company’s story assets and market developments.
-      </p>
-
-      <div class="corporation-grid">
-        <article class="corporation-panel virelle" aria-labelledby="virelle-title">
+      <div class="company-grid">
+        <article class="corporation-panel" aria-labelledby="virelle-title">
           <header class="corporation-header">
-            <p class="corp-label">Feminine-bloc biotech · fictional corporation</p>
-            <h3 id="virelle-title">VIRELLE</h3>
-            <p>Charitie’s workplace · FE[MALE] BC · enzyme discovery thread</p>
+            <p class="corp-label">Fictional biotech corporation</p>
+            <h3 id="virelle-title">VIRELLE BIOTECH</h3>
+            <p>Charitie’s workplace · FE[MALE] BC · VIRELLE LUMA</p>
           </header>
-
           <div class="corporation-content">
             <p>
-              Virelle’s story follows Charitie’s work, the company’s ownership
-              claims, and its place in the competing markets. Its decisions create
-              pressure for SouthNorthStone to answer.
+              Virelle’s story follows Charitie’s research, the company’s
+              ownership claims, and its competing technology markets.
+              Its established brand colors are indigo <code>#120467</code>
+              and magenta <code>#FF00FF</code>.
             </p>
 
-            <div class="corp-assets" aria-label="Virelle story assets">
+            <div class="company-assets" aria-label="Virelle image assets">
               <figure>
-                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" alt="Supplied VIRELLE storyboard asset" loading="lazy">
-                <figcaption>VIRELLE · Corporation Headquarters</figcaption>
+                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/VIRELLE.jpeg"
+                     alt="Virelle Biotech fictional corporate storyboard image" loading="lazy">
+                <figcaption>VIRELLE · corporation asset</figcaption>
               </figure>
               <figure>
-                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" alt="Supplied VIRELLE.APP storyboard asset" loading="lazy">
-                <figcaption>VIRELLE.FE[MALE].BC Male/Fe[male] Birthe Control Pill</figcaption>
+                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/VIRELLE.APP.jpeg"
+                     alt="Virelle fictional app storyboard image" loading="lazy">
+                <figcaption>VIRELLE.APP · app asset</figcaption>
               </figure>
               <figure>
-                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" alt="Supplied VIRELLE FE[MALE] BC storyboard asset" loading="lazy">
-                <figcaption>SEXYXY DATING APP · Used to test anddebug the DNA Match</figcaption>
+                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/VIRELLE.FE%5BMAL%5D.BC.jpeg"
+                     alt="Virelle fictional FE[MALE] BC storyboard image" loading="lazy">
+                <figcaption>FE[MALE] BC · project asset</figcaption>
               </figure>
             </div>
 
-            <h4 class="market-heading">Matched market board</h4>
             <div class="market-list">
               <article class="market-card">
-                <h4>Reproductive health and birth-control projects</h4>
-                <p>
-                  Virelle’s FE[MALE] BC work is the established story anchor.
-                  SouthNorthStone’s exact counterpart product name remains open.
-                </p>
-                <div class="market-pair">
-                  <div class="market-side"><strong>Virelle</strong>FE[MALE] BC project</div>
-                  <span class="market-arrow" aria-hidden="true">⇄</span>
-                  <div class="market-side"><strong>SouthNorthStone</strong>Competing response · name TBD</div>
-                </div>
+                <h4>FE[MALE] BC and the enzyme discovery</h4>
+                <p>Charitie’s research drives the corporate ownership conflict and the political story.</p>
               </article>
-
               <article class="market-card">
-                <h4>Enzyme discovery and response</h4>
-                <p>
-                  Charitie’s fictional enzyme discovery creates the central
-                  competitive pressure. The counterpart storyline will show
-                  SouthNorthStone’s response without presuming a real-world
-                  medical technology.
-                </p>
-                <div class="market-pair">
-                  <div class="market-side"><strong>Virelle / Charitie</strong>Discovery and ownership dispute</div>
-                  <span class="market-arrow" aria-hidden="true">⇄</span>
-                  <div class="market-side"><strong>SouthNorthStone</strong>Counter-discovery or market response · to develop</div>
-                </div>
+                <h4>VIRELLE LUMA</h4>
+                <p>Virelle’s fictional DNA-matching platform and one side of the emerging market race.</p>
               </article>
-
               <article class="market-card">
-                <h4>DNA matching and designed-trait market</h4>
-                <p>
-                  Book Two centers on a matching infrastructure that creates a
-                  market and a source of influence. Which organization developed
-                  it remains an open story decision.
-                </p>
-                <div class="market-pair">
-                  <div class="market-side"><strong>Virelle</strong>Matching-market position · TBD</div>
-                  <span class="market-arrow" aria-hidden="true">⇄</span>
-                  <div class="market-side"><strong>SouthNorthStone</strong>Matching-market position · TBD</div>
-                </div>
+                <h4>SEXYXY</h4>
+                <p>A fictional dating-app storyline connected to testing and feedback for matching systems.</p>
               </article>
             </div>
           </div>
         </article>
 
-        <article class="corporation-panel southnorthstone" aria-labelledby="southnorthstone-title">
+        <article class="corporation-panel southnorthstone" aria-labelledby="sns-title">
           <header class="corporation-header">
-            <p class="corp-label">Masculine-bloc biotech · fictional corporation</p>
-            <h3 id="southnorthstone-title">SOUTHNORTHSTONE</h3>
-            <p>Virelle’s competitor · mirrored-market storyline</p>
+            <p class="corp-label">Fictional masculine-bloc biotech corporation</p>
+            <h3 id="sns-title">SOUTHNORTHSTONE</h3>
+            <p>Virelle competitor · mirrored-market storyline</p>
           </header>
-
           <div class="corporation-content">
             <p>
-              SouthNorthStone is the masculine biotech counterpart to Virelle.
-              The companies’ markets mirror one another: each discovery changes
-              the competitive landscape and pressures the other company to imitate,
-              counter, or make its own move.
+              SouthNorthStone answers Virelle’s advances across competing
+              markets. Its public dating app is NORTHLINE; AXIOM MATCH is
+              the separate DNA-matching infrastructure. In the story,
+              AXIOM MATCH uses matching IP licensed through Virelle.
             </p>
 
-            <div class="corp-assets" aria-label="SouthNorthStone storyboard assets">
+            <div class="company-assets" aria-label="SouthNorthStone storyboard images">
               <figure>
-                <div class="asset-placeholder">SouthNorthStone brand image slot</div>
-                <figcaption>SouthNorthStone corporation asset · awaiting supplied image</figcaption>
+                <img
+                  src="https://aisteins.github.io/www/gardenofeven/storyboard/images/1000006.jpeg"
+                  alt="SouthNorthStone storyboard image asset 1000006"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg';">
+                <figcaption>SouthNorthStone asset · 1000006</figcaption>
               </figure>
               <figure>
-                <div class="asset-placeholder">App / interface image slot</div>
-                <figcaption>SouthNorthStone app asset · awaiting supplied image</figcaption>
+                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg"
+                     alt="SouthNorthStone storyboard image asset 10000007" loading="lazy">
+                <figcaption>SouthNorthStone asset · 10000007</figcaption>
               </figure>
               <figure>
-                <div class="asset-placeholder">Product / campaign image slot</div>
-                <figcaption>SouthNorthStone project asset · awaiting supplied image</figcaption>
+                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg"
+                     alt="SouthNorthStone storyboard image asset 10000008" loading="lazy">
+                <figcaption>SouthNorthStone asset · 10000008</figcaption>
               </figure>
             </div>
 
-            <h4 class="market-heading">Matched market board</h4>
             <div class="market-list">
               <article class="market-card">
-                <h4>Reproductive health and birth-control projects</h4>
-                <p>
-                  SouthNorthStone’s market is paired with Virelle’s FE[MALE] BC
-                  storyline. The company response and product name are still
-                  to be defined.
-                </p>
-                <div class="market-pair">
-                  <div class="market-side"><strong>Virelle</strong>FE[MALE] BC project</div>
-                  <span class="market-arrow" aria-hidden="true">⇄</span>
-                  <div class="market-side"><strong>SouthNorthStone</strong>Competing response · name TBD</div>
-                </div>
+                <h4>NORTHLINE · public dating app</h4>
+                <p>SouthNorthStone’s fictional dating app and public-facing platform in the AXIOM MATCH storyline.</p>
               </article>
-
               <article class="market-card">
-                <h4>Enzyme discovery and response</h4>
-                <p>
-                  Charitie’s finding forces a response in the rival market. The
-                  story can show corporate mimicry and competition through actions,
-                  announcements, and consequences.
-                </p>
-                <div class="market-pair">
-                  <div class="market-side"><strong>Virelle / Charitie</strong>Discovery and ownership dispute</div>
-                  <span class="market-arrow" aria-hidden="true">⇄</span>
-                  <div class="market-side"><strong>SouthNorthStone</strong>Counter-discovery or market response · to develop</div>
-                </div>
+                <h4>AXIOM MATCH · DNA infrastructure</h4>
+                <p>The separate fictional matching system being tested and debugged as the corporations race toward market dominance.</p>
               </article>
-
               <article class="market-card">
-                <h4>DNA matching and designed-trait market</h4>
-                <p>
-                  The Book Two system drives a new market for matching people and
-                  designing children around desired traits. Its developer and
-                  corporate ownership are not yet locked.
-                </p>
-                <div class="market-pair">
-                  <div class="market-side"><strong>Virelle</strong>Matching-market position · TBD</div>
-                  <span class="market-arrow" aria-hidden="true">⇄</span>
-                  <div class="market-side"><strong>SouthNorthStone</strong>Matching-market position · TBD</div>
-                </div>
+                <h4>DUALIS · birth-control project</h4>
+                <p>SouthNorthStone’s fictional male/female birth-control brand; its IP is licensed through Virelle Biotech.</p>
               </article>
             </div>
+
+            <p class="license-note">
+              <strong>Story licensing note:</strong> AXIOM MATCH and DUALIS are
+              fictional projects. Their Virelle licensing relationship is part
+              of the fictional world.
+            </p>
           </div>
         </article>
       </div>
-
-      <section class="future-industries" aria-labelledby="future-industries-title">
-        <h3 id="future-industries-title">Expandable competing industries</h3>
-        <p>
-          These slots let the mirrored corporate rivalry grow beyond biotech.
-          Add an industry to both sides when its story thread is established.
-        </p>
-        <div class="industry-slots">
-          <div class="industry-slot">Future industry 1<br>To define</div>
-          <div class="industry-slot">Future industry 2<br>To define</div>
-          <div class="industry-slot">Future industry 3<br>To define</div>
-          <div class="industry-slot">Future industry 4<br>To define</div>
-        </div>
-      </section>
     </section>
 
     <section id="threads" aria-labelledby="threads-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Main storylines</p>
-          <h2 id="threads-title">The threads that braid the trilogy</h2>
+          <p class="eyebrow">Main story threads</p>
+          <h2 id="threads-title">The strands braided through the trilogy</h2>
         </div>
       </div>
 
       <div class="thread-grid">
         <article class="thread-card">
-          <h3>Charitie, Virelle, and FE[MALE] BC</h3>
-          <p>
-            Charitie’s research and home-lab observations set the central conflict
-            in motion. Virelle’s ownership claim and the political stakes press her
-            to decide what should happen to her discovery.
-          </p>
+          <h3>Charitie and Virelle</h3>
+          <p>Charitie’s research, home lab, and ownership conflict set the central plot in motion.</p>
         </article>
-
         <article class="thread-card">
           <h3>SouthNorthStone and mirrored markets</h3>
-          <p>
-            SouthNorthStone competes with Virelle. The companies’ discoveries and
-            market moves prompt reciprocal responses, building a larger corporate
-            rivalry across multiple industries.
-          </p>
+          <p>Competing launches and licensed technologies create reciprocal pressure across several industries.</p>
         </article>
-
         <article class="thread-card">
-          <h3>The sibling leaders of No Quarter</h3>
-          <p>
-            Damien and Bradly lead the cross-bloc civic network. Their sister,
-            Charitie, is at the center of the discovery that puts the network and
-            the family under pressure.
-          </p>
+          <h3>NORTHLINE, SEXYXY, AXIOM MATCH, and LUMA</h3>
+          <p>Dating apps provide the public-facing setting for the rival matching-infrastructure race.</p>
         </article>
-
         <article class="thread-card">
-          <h3>The blocs and the militants</h3>
-          <p>
-            Roseguard and Ironwake separately claim to defend their respective
-            blocs. They are not allied, and neither group represents everyone
-            on its side.
-          </p>
+          <h3>Damien, Bradly, and No Quarter</h3>
+          <p>The siblings’ civic network protects innocent people and works to bring criminals to justice.</p>
         </article>
-
         <article class="thread-card">
-          <h3>The debt-era innovator</h3>
-          <p>
-            Time-jumps reveal an innovator whose financial campaign disrupted the
-            old order of wealth. Each return adds context to the society Charitie
-            and her brothers inhabit.
-          </p>
+          <h3>Independent militant groups</h3>
+          <p>Roseguard and Ironwake act separately and claim to defend their respective blocs.</p>
         </article>
-
         <article class="thread-card">
-          <h3>AETHER and the narrator’s frame</h3>
-          <p>
-            The panoramic narrator moves across time and place. Its impossible
-            knowledge becomes a trail of clues before Book Three reveals AETHER.
-          </p>
+          <h3>AETHER and the time-spanning narrator</h3>
+          <p>Clues accumulate through the trilogy until Book Three reveals the future narrator.</p>
         </article>
       </div>
     </section>
@@ -1288,37 +915,25 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Factions</p>
-          <h2 id="factions-title">Separate groups, distinct purposes</h2>
+          <h2 id="factions-title">Separate groups, distinct roles</h2>
         </div>
       </div>
 
       <div class="faction-grid">
-        <article class="faction-card" style="border-top-color:var(--rose)">
+        <article class="faction-card rose">
           <span class="role-label">Fictional militant organization</span>
           <h3>Roseguard</h3>
-          <p>
-            Claims to defend feminine interests. Roseguard is a distinct
-            organization, not the feminine bloc as a whole.
-          </p>
+          <p>Claims to defend feminine interests; it does not represent the feminine bloc as a whole.</p>
         </article>
-
-        <article class="faction-card" style="border-top-color:var(--iron)">
+        <article class="faction-card iron">
           <span class="role-label">Fictional militant organization</span>
           <h3>Ironwake</h3>
-          <p>
-            Claims to defend masculine interests. Ironwake is separate from
-            Roseguard and is not allied with it.
-          </p>
+          <p>Claims to defend masculine interests; it is separate from Roseguard and not allied with it.</p>
         </article>
-
         <article class="faction-card">
-          <span class="role-label">Positive cross-bloc civic network</span>
+          <span class="role-label">Cross-bloc civic network</span>
           <h3>No Quarter</h3>
-          <p>
-            Protects people, verifies information, and works across the divide.
-            Damien and Bradly are its leaders; their sister Charitie is central
-            to the main conflict.
-          </p>
+          <p>Damien and Bradly lead the network as it protects people and pursues justice across the divide.</p>
         </article>
       </div>
     </section>
@@ -1327,146 +942,72 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Master cast index</p>
-          <h2 id="characters-title">All characters and working roles</h2>
+          <h2 id="characters-title">Characters and working roles</h2>
         </div>
-        <p>Character profiles remain on this master index for every book.</p>
+        <p>Only named characters are presented as established.</p>
       </div>
 
       <div class="character-grid">
         <article class="character-card" id="char-damien" data-relevance="1 2 3">
-          <span class="role-label">No Quarter co-leader · sibling</span>
+          <span class="role-label">No Quarter leader · sibling</span>
           <h3>Damien</h3>
-          <p>
-            Charitie and Bradly’s brother. He co-leads No Quarter with Bradly,
-            helping the network protect people and verify information across
-            the bloc divide.
-          </p>
+          <p>Charitie and Bradly’s brother. Co-leads No Quarter with Bradly.</p>
         </article>
-
         <article class="character-card" id="char-charitie" data-relevance="1 2 3">
-          <span class="role-label">Scientist · protagonist · sibling</span>
+          <span class="role-label">Scientist · sibling</span>
           <h3>Charitie</h3>
-          <p>
-            Damien and Bradly’s sister. She works at Virelle Biosciences and in
-            her home lab, where testing leads her to the fictional enzyme
-            discovery that drives the trilogy’s central conflict.
-          </p>
+          <p>Damien and Bradly’s sister. Works at Virelle and in her home lab.</p>
         </article>
-
         <article class="character-card" id="char-bradly" data-relevance="1 2 3">
-          <span class="role-label">No Quarter co-leader · sibling</span>
+          <span class="role-label">No Quarter leader · sibling</span>
           <h3>Bradly</h3>
-          <p>
-            Charitie and Damien’s brother. He co-leads No Quarter with Damien.
-            His leadership and family ties put him between the network’s mission
-            and the consequences of Charitie’s discovery.
-          </p>
+          <p>Charitie and Damien’s brother. Co-leads No Quarter with Damien.</p>
         </article>
-
-        <article class="character-card" id="char-virelle-lead" data-relevance="1 2 3">
-          <span class="role-label">Virelle · role placeholder</span>
+        <article class="character-card" id="char-virelle" data-relevance="1 2 3">
+          <span class="role-label">Virelle · placeholder</span>
           <h3>Virelle research lead</h3>
-          <p>
-            A senior corporate figure who argues for Virelle’s claim to the work.
-            Name, history, and relationship to Charitie remain to be developed.
-          </p>
+          <p>A corporate figure connected to Virelle’s ownership claim and technology markets.</p>
         </article>
-
-        <article class="character-card" id="char-southnorthstone-lead" data-relevance="1 2 3">
-          <span class="role-label">SouthNorthStone · role placeholder</span>
+        <article class="character-card" id="char-sns" data-relevance="1 2 3">
+          <span class="role-label">SouthNorthStone · placeholder</span>
           <h3>SouthNorthStone research lead</h3>
-          <p>
-            A senior figure in Virelle’s competing corporation. This character
-            represents a corporate perspective, not the whole masculine bloc.
-          </p>
+          <p>A corporate figure navigating the competition with Virelle.</p>
         </article>
-
-        <article class="character-card" id="char-feminine-leader" data-relevance="1 2 3">
-          <span class="role-label">Political role · placeholder</span>
-          <h3>Feminine-bloc leader</h3>
-          <p>
-            A political figure navigating public expectations and the consequences
-            of Charitie’s discovery. Individual goals, history, and flaws remain open.
-          </p>
-        </article>
-
-        <article class="character-card" id="char-masculine-delegate" data-relevance="1 2 3">
-          <span class="role-label">Political role · placeholder</span>
-          <h3>Masculine-bloc delegate</h3>
-          <p>
-            A representative concerned about the future and the effects of the
-            discovery. The character will have an individual viewpoint and arc.
-          </p>
-        </article>
-
         <article class="character-card" id="char-roseguard" data-relevance="1 2 3">
-          <span class="role-label">Roseguard · character placeholder</span>
+          <span class="role-label">Roseguard · placeholder</span>
           <h3>Roseguard organizer</h3>
-          <p>
-            An individual member of Roseguard. Their choices belong to them and
-            do not define the feminine bloc.
-          </p>
+          <p>An individual character whose choices do not define the feminine bloc.</p>
         </article>
-
         <article class="character-card" id="char-ironwake" data-relevance="1 2 3">
-          <span class="role-label">Ironwake · character placeholder</span>
+          <span class="role-label">Ironwake · placeholder</span>
           <h3>Ironwake organizer</h3>
-          <p>
-            An individual member of Ironwake. The organization is separate from
-            Roseguard and is not allied with it.
-          </p>
+          <p>An individual character whose choices do not define the masculine bloc.</p>
         </article>
-
-        <article class="character-card" id="char-matchmaker" data-relevance="2 3">
-          <span class="role-label">DNA infrastructure · placeholder</span>
-          <h3>DNA-match system developer</h3>
-          <p>
-            The person or team behind the matching infrastructure. Which company
-            or bloc developed it remains undecided.
-          </p>
+        <article class="character-card" id="char-noquarter" data-relevance="1 2 3">
+          <span class="role-label">No Quarter · placeholder</span>
+          <h3>No Quarter member</h3>
+          <p>A network member with a personal arc woven into the protection and justice storyline.</p>
         </article>
-
-        <article class="character-card" id="char-innovator" data-relevance="1 2 3">
-          <span class="role-label">Historical thread · placeholder</span>
-          <h3>Debt-era innovator</h3>
-          <p>
-            A historical figure whose financial campaign disrupted the old order
-            of wealth. The story returns to this person through time-jumps.
-          </p>
-        </article>
-
-        <article class="character-card" id="char-cross-bloc" data-relevance="1 2 3">
-          <span class="role-label">No Quarter / cross-bloc · placeholder</span>
-          <h3>Cross-bloc ally</h3>
-          <p>
-            A character whose loyalties or relationships cross the divide, bringing
-            personal stakes into the broader political contest.
-          </p>
-        </article>
-
         <article class="character-card" id="char-aether" data-relevance="2 3">
-          <span class="role-label">Panoramic narrator · reveal in Book Three</span>
+          <span class="role-label">Narrator · reveal in Book Three</span>
           <h3>AETHER</h3>
-          <p>
-            The narrator, ultimately revealed as a future AI that sent the books
-            back through the fictional time-transmission system.
-          </p>
+          <p>The panoramic narrator, ultimately revealed as a future AI.</p>
         </article>
       </div>
     </section>
 
-    <section id="scene-board" aria-labelledby="scene-board-title">
+    <section id="scene-board" aria-labelledby="scenes-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Storyboard scene index</p>
-          <h2 id="scene-board-title">Key moments across all three books</h2>
+          <p class="eyebrow">Master scene board</p>
+          <h2 id="scenes-title">Story beats across all three books</h2>
         </div>
-        <p>Choose a book above or filter scenes below.</p>
+        <p>Use the top bar to focus this board by book.</p>
       </div>
 
-      <div class="scene-tools" role="search">
+      <div class="controls" role="search">
         <label class="visually-hidden" for="scene-search">Search storyboard scenes</label>
-        <input id="scene-search" type="search" placeholder="Search scenes, characters, or storylines…">
+        <input id="scene-search" type="search" placeholder="Search scenes, characters, companies, or apps…">
         <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All books</button>
         <button class="filter-button" type="button" data-filter="1" aria-pressed="false">Book One</button>
         <button class="filter-button" type="button" data-filter="2" aria-pressed="false">Book Two</button>
@@ -1475,147 +1016,61 @@
 
       <div class="scene-grid" id="scene-grid">
         <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>Opening rise</span><span>Charitie</span></div>
+          <div class="scene-meta"><span>Book One</span><span>Opening</span><span>Charitie</span></div>
           <h3>The home-lab pattern</h3>
-          <p>
-            After testing connected to Virelle, Charitie compares the results with
-            records in her home lab. The pattern holds—and changes what she thought
-            the project was about.
-          </p>
+          <p>Charitie compares her Virelle work with her home-lab records and finds an unexpected pattern.</p>
         </article>
-
         <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>First fall</span><span>Virelle</span></div>
+          <div class="scene-meta"><span>Book One</span><span>Corporate conflict</span><span>Virelle</span></div>
           <h3>The ownership claim</h3>
-          <p>
-            Virelle asserts a claim to the discovery. Charitie has to weigh what
-            she can reveal while the company prepares to tell its version first.
-          </p>
+          <p>Virelle’s claim puts Charitie between her work, her family, and the public consequences.</p>
         </article>
-
         <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>Corporate rivalry</span><span>SouthNorthStone</span></div>
-          <h3>The rival answers</h3>
-          <p>
-            SouthNorthStone responds to Virelle’s move. The companies’ competition
-            begins a pattern: a discovery on one side prompts a counter, imitation,
-            or new offer from the other.
-          </p>
+          <div class="scene-meta"><span>Book One</span><span>No Quarter</span><span>Siblings</span></div>
+          <h3>Damien and Bradly organize</h3>
+          <p>The brothers lead No Quarter’s response while Charitie faces the consequences of her discovery.</p>
         </article>
-
         <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>Recovery</span><span>No Quarter</span></div>
-          <h3>The siblings organize</h3>
-          <p>
-            Damien and Bradly coordinate No Quarter’s protection and information
-            work as Charitie seeks to understand what the public has been told.
-          </p>
+          <div class="scene-meta"><span>Book One</span><span>Cliffhanger</span><span>Evidence</span></div>
+          <h3>A record leaves the home lab</h3>
+          <p>Evidence reaches someone outside Charitie’s circle, and the family must decide what to reveal.</p>
         </article>
-
-        <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>Deeper fall</span><span>Roseguard / Ironwake</span></div>
-          <h3>Two groups exploit the crisis</h3>
-          <p>
-            Roseguard and Ironwake independently use the public conflict for their
-            own causes. They are separate organizations, not allied factions.
-          </p>
-        </article>
-
-        <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>Cliffhanger</span><span>Home lab</span></div>
-          <h3>The evidence has a cost</h3>
-          <p>
-            A record from Charitie’s home lab reaches someone outside her circle.
-            The book ends with a choice about whether revealing the evidence will
-            protect people or put them at risk.
-          </p>
-        </article>
-
         <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>Opening rise</span><span>DNA matching</span></div>
-          <h3>The market for a match</h3>
-          <p>
-            DNA-matching infrastructure becomes a new center of influence. A
-            negotiation shows what it means for people whose choices are being
-            matched, marketed, or shaped.
-          </p>
+          <div class="scene-meta"><span>Book Two</span><span>Dating apps</span><span>NORTHLINE / SEXYXY</span></div>
+          <h3>The public-facing platforms</h3>
+          <p>Characters use competing dating apps while the technology race unfolds behind the market’s public image.</p>
         </article>
-
         <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>Corporate rivalry</span><span>Mirrored markets</span></div>
-          <h3>Every discovery gets an answer</h3>
-          <p>
-            Virelle and SouthNorthStone compete across the matched market board.
-            New industries can be added as the rivalry and story expand.
-          </p>
+          <div class="scene-meta"><span>Book Two</span><span>DNA market</span><span>AXIOM MATCH</span></div>
+          <h3>The licensing advantage</h3>
+          <p>AXIOM MATCH’s Virelle-licensed infrastructure becomes a major advantage in the race to market.</p>
         </article>
-
         <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>History thread</span><span>Time-jump</span></div>
-          <h3>A fragment from the debt era</h3>
-          <p>
-            A time-jump returns to the innovator’s campaign and reveals another
-            piece of how the old order of wealth was disrupted.
-          </p>
+          <div class="scene-meta"><span>Book Two</span><span>Criminal thread</span><span>No Quarter</span></div>
+          <h3>No Quarter protects innocent people</h3>
+          <p>Damien and Bradly’s network is called to protect people harmed by criminals and pursue justice.</p>
         </article>
-
         <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>Deeper fall</span><span>No Quarter</span></div>
-          <h3>The leaders disagree</h3>
-          <p>
-            Damien and Bradly face a hard decision about how No Quarter should
-            respond to information that could help the network but harm people
-            close to their family.
-          </p>
+          <div class="scene-meta"><span>Book Two</span><span>Narrator clue</span><span>AETHER</span></div>
+          <h3>The record arrives early</h3>
+          <p>An impossible detail appears in the narrator’s account before the characters can have recorded it.</p>
         </article>
-
-        <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>Cliffhanger</span><span>Narrator clue</span></div>
-          <h3>The record knows too much</h3>
-          <p>
-            An impossible detail appears in the narrator’s account. The reader
-            can suspect a connection to the future, but the identity is withheld.
-          </p>
-        </article>
-
         <article class="scene-card" data-book="3">
           <div class="scene-meta"><span>Book Three</span><span>Convergence</span><span>The siblings</span></div>
           <h3>The family threads meet</h3>
-          <p>
-            Charitie, Damien, and Bradly bring their scientific, civic, and
-            leadership choices into one final conflict.
-          </p>
+          <p>Charitie, Damien, and Bradly bring their scientific and civic choices into the final conflict.</p>
         </article>
-
         <article class="scene-card" data-book="3">
-          <div class="scene-meta"><span>Book Three</span><span>Corporate payoff</span><span>Virelle / SouthNorthStone</span></div>
-          <h3>The market rivalry reaches its limit</h3>
-          <p>
-            The mirrored industries converge around the consequences of the
-            discoveries. Each company’s response has shaped the choices now
-            facing the characters.
-          </p>
-        </article>
-
-        <article class="scene-card" data-book="3">
-          <div class="scene-meta"><span>Book Three</span><span>Final turn</span><span>No Quarter</span></div>
+          <div class="scene-meta"><span>Book Three</span><span>Resolution</span><span>No Quarter</span></div>
           <h3>The network chooses its future</h3>
-          <p>
-            Damien and Bradly lead No Quarter through the final choice while
-            Charitie confronts what the discoveries mean for the people affected.
-          </p>
+          <p>No Quarter’s members decide how to protect people without allowing the blocs to dictate every loyalty.</p>
         </article>
-
         <article class="scene-card" data-book="3">
           <div class="scene-meta"><span>Book Three</span><span>Reveal</span><span>AETHER</span></div>
           <h3>The observer gives its name</h3>
-          <p>
-            The narrator reveals itself as AETHER, the future AI that sent the
-            books back through the series’ fictional time-transmission discovery.
-          </p>
+          <p>The panoramic narrator reveals itself as AETHER, the future AI behind the story.</p>
         </article>
       </div>
-
       <p id="empty-search" class="empty-search" hidden>No matching storyboard scenes.</p>
     </section>
 
@@ -1623,49 +1078,65 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Storyboard image library</p>
-          <h2 id="gallery-title">All supplied images</h2>
+          <h2 id="gallery-title">All supplied images · 10000001–10000020</h2>
         </div>
-        <p>Select an image to open it in a new tab.</p>
+        <p>Select an image to open its full-size URL in a new tab.</p>
       </div>
-      <div class="gallery-grid" id="gallery-grid"></div>
+
+      <div class="gallery-grid">
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" alt="Storyboard image 10000001" loading="lazy"><figcaption>10000001.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" alt="Storyboard image 10000002" loading="lazy"><figcaption>10000002.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" alt="Storyboard image 10000003" loading="lazy"><figcaption>10000003.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000004.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000004.jpeg" alt="Storyboard image 10000004" loading="lazy"><figcaption>10000004.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000005.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000005.jpeg" alt="Storyboard image 10000005" loading="lazy"><figcaption>10000005.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg" alt="Storyboard image 10000006" loading="lazy"><figcaption>10000006.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg" alt="Storyboard image 10000007" loading="lazy"><figcaption>10000007.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg" alt="Storyboard image 10000008" loading="lazy"><figcaption>10000008.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000009.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000009.jpeg" alt="Storyboard image 10000009" loading="lazy"><figcaption>10000009.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000010.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000010.jpeg" alt="Storyboard image 10000010" loading="lazy"><figcaption>10000010.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000011.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000011.jpeg" alt="Storyboard image 10000011" loading="lazy"><figcaption>10000011.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000012.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000012.jpeg" alt="Storyboard image 10000012" loading="lazy"><figcaption>10000012.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000013.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000013.jpeg" alt="Storyboard image 10000013" loading="lazy"><figcaption>10000013.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000014.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000014.jpeg" alt="Storyboard image 10000014" loading="lazy"><figcaption>10000014.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000015.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000015.jpeg" alt="Storyboard image 10000015" loading="lazy"><figcaption>10000015.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000016.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000016.jpeg" alt="Storyboard image 10000016" loading="lazy"><figcaption>10000016.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000017.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000017.jpeg" alt="Storyboard image 10000017" loading="lazy"><figcaption>10000017.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000018.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000018.jpeg" alt="Storyboard image 10000018" loading="lazy"><figcaption>10000018.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000019.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000019.jpeg" alt="Storyboard image 10000019" loading="lazy"><figcaption>10000019.jpeg</figcaption></a></figure>
+        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000020.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000020.jpeg" alt="Storyboard image 10000020" loading="lazy"><figcaption>10000020.jpeg</figcaption></a></figure>
+      </div>
     </section>
 
     <section id="world-notes" class="panel" aria-labelledby="world-notes-title">
       <p class="eyebrow">Continuity notes</p>
       <h2 id="world-notes-title">Open story decisions</h2>
       <p>
-        These remain visible in the master storyboard so the series outline can
-        grow without silently treating undecided details as settled.
+        Keep unresolved details visible in the storyboard rather than silently
+        treating suggestions as established canon.
       </p>
-
-      <div class="open-questions">
+      <div class="question-grid">
         <article class="question-card">
           <strong>XXYX classification</strong>
-          <span>The source notes mention XXYX categories; their exact definitions need confirmation.</span>
+          <span>The precise categories and definitions still need confirmation.</span>
         </article>
         <article class="question-card">
-          <strong>DNA infrastructure developer</strong>
-          <span>The company, bloc, or team that developed the matching system remains undecided.</span>
+          <strong>Matching-app relationships</strong>
+          <span>Clarify how NORTHLINE and SEXYXY connect to AXIOM MATCH and VIRELLE LUMA in each book.</span>
         </article>
         <article class="question-card">
-          <strong>Enzyme and FE[MALE] BC connection</strong>
-          <span>Confirm whether Charitie’s enzyme discovery arose within FE[MALE] BC research or as a separate home-lab discovery.</span>
+          <strong>Additional industries</strong>
+          <span>Add matched Virelle and SouthNorthStone markets as their storylines are established.</span>
         </article>
         <article class="question-card">
-          <strong>SouthNorthStone assets and product names</strong>
-          <span>SouthNorthStone is established as Virelle’s competitor; its brand images and specific counterpart product names are still needed.</span>
-        </article>
-        <article class="question-card">
-          <strong>Additional competing industries</strong>
-          <span>Four expansion slots are provided for industries to add as their storylines are established.</span>
+          <strong>Book-specific scene details</strong>
+          <span>Expand these master beats into separate storyboard pages for each book.</span>
         </article>
       </div>
     </section>
 
     <footer class="footer-note">
       <p><strong>GARDEN OF EVEN · MASTER STORYBOARD</strong></p>
-      <p>By S.M. Winterstein. Names shown as roles are placeholders unless identified as established characters.</p>
-      <p>This is fiction. All in-world companies, technologies, organizations, markets, and events are invented story elements.</p>
+      <p>By S.M. Winterstein. This page and all in-world companies, apps, technologies, and events are fictional.</p>
     </footer>
   </main>
 
@@ -1676,15 +1147,11 @@
       <a class="nav-button" href="#char-damien">Damien</a>
       <a class="nav-button" href="#char-charitie">Charitie</a>
       <a class="nav-button" href="#char-bradly">Bradly</a>
-      <a class="nav-button" href="#char-virelle-lead">Virelle lead</a>
-      <a class="nav-button" href="#char-southnorthstone-lead">SouthNorthStone lead</a>
-      <a class="nav-button" href="#char-feminine-leader">Feminine leader</a>
-      <a class="nav-button" href="#char-masculine-delegate">Masculine delegate</a>
+      <a class="nav-button" href="#char-virelle">Virelle lead</a>
+      <a class="nav-button" href="#char-sns">SouthNorthStone lead</a>
       <a class="nav-button" href="#char-roseguard">Roseguard</a>
       <a class="nav-button" href="#char-ironwake">Ironwake</a>
-      <a class="nav-button" href="#char-matchmaker">DNA developer</a>
-      <a class="nav-button" href="#char-innovator">Innovator</a>
-      <a class="nav-button" href="#char-cross-bloc">Cross-bloc ally</a>
+      <a class="nav-button" href="#char-noquarter">No Quarter</a>
       <a class="nav-button" href="#char-aether">AETHER</a>
     </div>
   </nav>
@@ -1692,105 +1159,48 @@
   <script>
     "use strict";
 
-    const imageFiles = [
-      "/images/10000001.jpeg",
-      "/images/10000002.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000004.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000005.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000009.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000010.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000011.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000012.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000013.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000014.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000015.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000016.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000017.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000018.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000019.jpeg",
-      "https://aisteins.github.io/www/gardenofeven/storyboard/images/10000020.jpeg"
-    ];
-
-    const gallery = document.getElementById("gallery-grid");
-
-    imageFiles.forEach((file) => {
-      const figure = document.createElement("figure");
-      figure.className = "image-card";
-
-      const encodedFile = encodeURIComponent(file);
-      const link = document.createElement("a");
-      link.href = "https://aisteins.github.io/www/gardenofeven/storyboard" + encodedFile;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.setAttribute("aria-label", "Open image " + file);
-
-      const image = document.createElement("img");
-      image.src = "https://aisteins.github.io/www/gardenofeven/storyboard" + encodedFile;
-      image.alt = "Garden of Even storyboard image: " + file;
-      image.loading = "lazy";
-
-      const caption = document.createElement("figcaption");
-      caption.textContent = file;
-
-      image.addEventListener("error", () => {
-        caption.textContent = file + " · check that this file exists in the images folder";
-        image.alt = "Image file not found: " + file;
-      });
-
-      link.append(image, caption);
-      figure.appendChild(link);
-      gallery.appendChild(figure);
-    });
-
-    const focusContent = {
+    const focusCopy = {
       all: {
         title: "Full trilogy focus",
-        copy: "All three book outlines, storylines, and character profiles remain in this master index. Choosing a book focuses the scene board and highlights relevant characters without removing the rest of the series."
+        copy: "All three book outlines, story threads, characters, corporate panels, and images remain on this master index."
       },
       "1": {
         title: "Book One focus · WORLD WAR SEXES",
-        copy: "Focus: Charitie’s Virelle and home-lab discovery, Virelle’s claim, SouthNorthStone’s competing response, the first public clashes, and Damien and Bradly leading No Quarter."
+        copy: "Focus: Charitie’s discoveries, Virelle’s ownership claim, the siblings’ No Quarter work, and the first public clashes."
       },
       "2": {
         title: "Book Two focus · WO[MAN] v WO[MEN]",
-        copy: "Focus: DNA matching, the mirrored corporate markets, the expanding industry rivalry, the debt-era innovator, No Quarter’s character arcs, and the narrator mystery."
+        copy: "Focus: NORTHLINE, SEXYXY, AXIOM MATCH, VIRELLE LUMA, the licensing race, and No Quarter’s protection and justice storyline."
       },
       "3": {
         title: "Book Three focus · AETHER TIME AETHER GARDEN",
-        copy: "Focus: the convergence of Charitie’s discovery, Virelle and SouthNorthStone, the sibling leaders of No Quarter, the factions, and the reveal of AETHER."
+        copy: "Focus: convergence of the family, corporate, political, historical, and narrator threads, ending with the AETHER reveal."
       }
     };
 
     let activeFilter = "all";
 
-    function updateSceneFilter() {
+    function filterScenes() {
       const query = document.getElementById("scene-search").value.trim().toLowerCase();
-      const cards = document.querySelectorAll("#scene-grid .scene-card");
-      let visible = 0;
+      let visibleCount = 0;
 
-      cards.forEach((card) => {
-        const bookMatches = activeFilter === "all" || card.dataset.book === activeFilter;
-        const textMatches = !query || card.textContent.toLowerCase().includes(query);
-        const show = bookMatches && textMatches;
-        card.hidden = !show;
-        if (show) visible += 1;
+      document.querySelectorAll("#scene-grid .scene-card").forEach((card) => {
+        const matchesBook = activeFilter === "all" || card.dataset.book === activeFilter;
+        const matchesText = !query || card.textContent.toLowerCase().includes(query);
+        const visible = matchesBook && matchesText;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
       });
 
-      document.getElementById("empty-search").hidden = visible !== 0;
+      document.getElementById("empty-search").hidden = visibleCount !== 0;
     }
 
-    function setBookFocus(value, shouldScroll) {
+    function setFocus(value) {
       activeFilter = value;
-      const focus = focusContent[value];
+      document.getElementById("focus-title").textContent = focusCopy[value].title;
+      document.getElementById("focus-copy").textContent = focusCopy[value].copy;
 
-      document.getElementById("focus-title").textContent = focus.title;
-      document.getElementById("focus-copy").textContent = focus.copy;
-
-      document.querySelectorAll(".book-focus-button").forEach((button) => {
+      document.querySelectorAll(".book-focus").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.focus === value));
       });
 
@@ -1804,9 +1214,9 @@
         card.classList.toggle("is-relevant", value !== "all" && relevant);
       });
 
-      updateSceneFilter();
+      filterScenes();
 
-      if (shouldScroll && value !== "all") {
+      if (value !== "all") {
         document.getElementById("scene-board").scrollIntoView({
           behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
           block: "start"
@@ -1814,15 +1224,15 @@
       }
     }
 
-    document.querySelectorAll(".book-focus-button").forEach((button) => {
-      button.addEventListener("click", () => setBookFocus(button.dataset.focus, true));
+    document.querySelectorAll(".book-focus").forEach((button) => {
+      button.addEventListener("click", () => setFocus(button.dataset.focus));
     });
 
     document.querySelectorAll(".filter-button").forEach((button) => {
-      button.addEventListener("click", () => setBookFocus(button.dataset.filter, false));
+      button.addEventListener("click", () => setFocus(button.dataset.filter));
     });
 
-    document.getElementById("scene-search").addEventListener("input", updateSceneFilter);
+    document.getElementById("scene-search").addEventListener("input", filterScenes);
   </script>
 </body>
 </html>
