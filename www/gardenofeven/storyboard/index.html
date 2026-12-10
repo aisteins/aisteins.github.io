@@ -11,7 +11,6 @@
   <style>
     :root {
       --night: #111923;
-      --night-soft: #202c38;
       --ink: #1d2a36;
       --muted: #5f6d78;
       --paper: #fffdf7;
@@ -19,14 +18,13 @@
       --rose: #b76673;
       --rose-soft: #f5e7e8;
       --iron: #536b80;
-      --iron-soft: #e8eef2;
       --leaf: #547b5e;
       --leaf-soft: #e7efe7;
       --gold: #edca76;
       --line: rgba(29, 42, 54, .15);
-      --shadow: 0 12px 34px rgba(14, 25, 36, .12);
+      --shadow: 0 10px 28px rgba(14, 25, 36, .10);
       --top-height: 82px;
-      --bottom-height: 72px;
+      --bottom-height: 70px;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
     }
@@ -35,12 +33,12 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--top-height) + 14px);
+      scroll-padding-top: calc(var(--top-height) + 12px);
     }
 
     body {
       margin: 0;
-      padding: calc(var(--top-height) + 14px) 0 calc(var(--bottom-height) + 22px);
+      padding: calc(var(--top-height) + 14px) 0 calc(var(--bottom-height) + 20px);
       color: var(--ink);
       background:
         radial-gradient(circle at 8% 0%, rgba(237, 202, 118, .20), transparent 24rem),
@@ -64,7 +62,7 @@
       right: 0;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       color: #fff;
       background: rgba(17, 25, 35, .97);
       box-shadow: 0 5px 20px rgba(0, 0, 0, .18);
@@ -92,7 +90,7 @@
       gap: 9px;
       color: white;
       text-decoration: none;
-      font-size: .9rem;
+      font-size: .88rem;
       font-weight: 900;
       letter-spacing: .06em;
       white-space: nowrap;
@@ -125,7 +123,7 @@
     .bar-label {
       flex: 0 0 auto;
       color: rgba(255,255,255,.66);
-      font-size: .67rem;
+      font-size: .66rem;
       font-weight: 800;
       letter-spacing: .1em;
       text-transform: uppercase;
@@ -139,7 +137,7 @@
       color: rgba(255,255,255,.9);
       background: rgba(255,255,255,.06);
       cursor: pointer;
-      font-size: .73rem;
+      font-size: .72rem;
       font-weight: 750;
       text-decoration: none;
       white-space: nowrap;
@@ -235,7 +233,7 @@
       border: 1px solid rgba(255,255,255,.28);
       border-radius: 999px;
       color: white;
-      font-size: .73rem;
+      font-size: .72rem;
       font-weight: 750;
     }
 
@@ -434,12 +432,38 @@
       margin: 13px 0 16px;
     }
 
-    .company-assets figure { overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 11px; background: #f1eee6; }
-    .company-assets img { display: block; width: 100%; height: 130px; object-fit: cover; background: #e5e8e8; }
-    .company-assets figcaption { padding: 7px 8px; color: var(--muted); font-size: .67rem; overflow-wrap: anywhere; }
+    .company-assets figure {
+      overflow: hidden;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #f1eee6;
+    }
+
+    .company-assets img {
+      display: block;
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      background: #e5e8e8;
+    }
+
+    .company-assets figcaption {
+      padding: 7px 8px;
+      color: var(--muted);
+      font-size: .67rem;
+      overflow-wrap: anywhere;
+    }
 
     .market-list { display: grid; gap: 9px; margin-top: 10px; }
-    .market-card { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+
+    .market-card {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+    }
+
     .market-card h4 { margin: 0 0 4px; font-size: .9rem; }
     .market-card p { margin: 0; font-size: .78rem; }
 
@@ -509,6 +533,7 @@
     .gallery-grid { margin-top: 14px; }
     .image-card { overflow: hidden; margin: 0; }
     .image-card a { display: block; color: inherit; text-decoration: none; }
+
     .image-card img {
       display: block;
       width: 100%;
@@ -524,7 +549,13 @@
       overflow-wrap: anywhere;
     }
 
-    .question-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
     .question-card { padding: 13px; box-shadow: none; }
     .question-card strong { display: block; margin-bottom: 4px; }
     .question-card span { color: var(--muted); font-size: .81rem; }
@@ -541,14 +572,26 @@
     .empty-search { margin: 12px 0; color: var(--muted); }
 
     @media (max-width: 900px) {
-      .book-grid, .thread-grid, .faction-grid, .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .book-grid, .thread-grid, .faction-grid, .character-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .company-grid { grid-template-columns: 1fr; }
-      .w-grid { grid-template-columns: repeat(5, minmax(145px, 1fr)); overflow-x: auto; padding-bottom: 8px; }
+      .w-grid {
+        grid-template-columns: repeat(5, minmax(145px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
     }
 
     @media (max-width: 640px) {
       :root { --top-height: 104px; --bottom-height: 64px; }
-      .topbar { align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 10px; }
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        padding: 6px 10px;
+      }
       .brand { font-size: .76rem; }
       .brand-mark { width: 28px; height: 28px; }
       .book-nav { width: 100%; margin-left: 0; }
@@ -762,7 +805,7 @@
           <p class="eyebrow">Competing corporations</p>
           <h2 id="companies-title">Virelle and SouthNorthStone</h2>
         </div>
-        <p>Parallel panels show their matched markets and supplied images.</p>
+        <p>Parallel panels show their markets and supplied images.</p>
       </div>
 
       <div class="company-grid">
@@ -772,6 +815,7 @@
             <h3 id="virelle-title">VIRELLE BIOTECH</h3>
             <p>Charitie’s workplace · FE[MALE] BC · VIRELLE LUMA</p>
           </header>
+
           <div class="corporation-content">
             <p>
               Virelle’s story follows Charitie’s research, the company’s
@@ -780,21 +824,21 @@
               and magenta <code>#FF00FF</code>.
             </p>
 
-            <div class="company-assets" aria-label="Virelle image assets">
+            <div class="company-assets" aria-label="Virelle images">
               <figure>
-                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/1000001.jpeg"
-                     alt="Virelle Biotech fictional corporate storyboard image" loading="lazy">
+                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg"
+                     alt="Virelle Biotech corporation headquarters storyboard image" loading="lazy">
                 <figcaption>VIRELLE · Corporation Headquarters</figcaption>
               </figure>
               <figure>
-                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000062.jpeg"
-                     alt="Virelle fictional app storyboard image" loading="lazy">
-                <figcaption>VIRELLE Female/Male Birth Comtrol FE[MALE] BC</figcaption>
+                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg"
+                     alt="Virelle fictional FE[MALE] BC birth-control storyboard image" loading="lazy">
+                <figcaption>VIRELLE · Female/Male Birth Control FE[MALE] BC</figcaption>
               </figure>
               <figure>
-                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/1000003.jpeg"
-                     alt="Virelle FE[MALE] BC storyboard image" loading="lazy">
-                <figcaption>VIRELLE SEXYXY APP</figcaption>
+                <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg"
+                     alt="Virelle fictional SEXYXY dating app storyboard image" loading="lazy">
+                <figcaption>VIRELLE · SEXYXY APP</figcaption>
               </figure>
             </div>
 
@@ -821,6 +865,7 @@
             <h3 id="sns-title">SOUTHNORTHSTONE</h3>
             <p>Virelle competitor · mirrored-market storyline</p>
           </header>
+
           <div class="corporation-content">
             <p>
               SouthNorthStone answers Virelle’s advances across competing
@@ -829,46 +874,46 @@
               AXIOM MATCH uses matching IP licensed through Virelle.
             </p>
 
-            <div class="company-assets" aria-label="SouthNorthStone storyboard images">
+            <div class="company-assets" aria-label="SouthNorthStone images">
               <figure>
                 <img
                   src="https://aisteins.github.io/www/gardenofeven/storyboard/images/1000006.jpeg"
                   alt="SouthNorthStone storyboard image asset 1000006"
                   loading="lazy"
                   onerror="this.onerror=null;this.src='https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg';">
-                <figcaption>SouthNorthStone · Corportate Headquarters</figcaption>
+                <figcaption>SouthNorthStone asset · 1000006</figcaption>
               </figure>
               <figure>
                 <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg"
                      alt="SouthNorthStone storyboard image asset 10000007" loading="lazy">
-                <figcaption>SouthNorthStone · Female/Male Birth Control Dualis</figcaption>
+                <figcaption>SouthNorthStone asset · 10000007</figcaption>
               </figure>
               <figure>
                 <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg"
                      alt="SouthNorthStone storyboard image asset 10000008" loading="lazy">
-                <figcaption>SouthNorthStone · Dating APP Northline</figcaption>
+                <figcaption>SouthNorthStone asset · 10000008</figcaption>
               </figure>
             </div>
 
             <div class="market-list">
               <article class="market-card">
-                <h4>NorthSouthStones Corporate Headquarters</h4>
-                <p>SouthNorthStone’s Corporate Headquarters In The Soryline.</p>
+                <h4>NORTHLINE · public dating app</h4>
+                <p>SouthNorthStone’s fictional dating app and public-facing platform in the AXIOM MATCH storyline.</p>
+              </article>
+              <article class="market-card">
+                <h4>AXIOM MATCH · DNA infrastructure</h4>
+                <p>The separate fictional matching system being tested and debugged as the corporations race toward market dominance.</p>
               </article>
               <article class="market-card">
                 <h4>DUALIS · birth-control project</h4>
-                <p>SouthNorthStone’s male/female birth-control brand; its IP is licensed through Virelle Biotech.</p>
-              </article>
-              <article class="market-card">
-                <h4>NorthLine · birth-control project</h4>
-                <p>SouthNorthStone’s Dating App; its IP is licensed through Virelle Biotech.</p>
+                <p>SouthNorthStone’s fictional male/female birth-control brand; its IP is licensed through Virelle Biotech.</p>
               </article>
             </div>
 
             <p class="license-note">
               <strong>Story licensing note:</strong> AXIOM MATCH and DUALIS are
-              projects. Their Virelle licensing relationship is part
-              of the world.
+              fictional projects. Their Virelle licensing relationship is part
+              of the fictional world.
             </p>
           </div>
         </article>
@@ -884,30 +929,12 @@
       </div>
 
       <div class="thread-grid">
-        <article class="thread-card">
-          <h3>Charitie and Virelle</h3>
-          <p>Charitie’s research, home lab, and ownership conflict set the central plot in motion.</p>
-        </article>
-        <article class="thread-card">
-          <h3>SouthNorthStone and mirrored markets</h3>
-          <p>Competing launches and licensed technologies create reciprocal pressure across several industries.</p>
-        </article>
-        <article class="thread-card">
-          <h3>NORTHLINE, SEXYXY, AXIOM MATCH, and LUMA</h3>
-          <p>Dating apps provide the public-facing setting for the rival matching-infrastructure race.</p>
-        </article>
-        <article class="thread-card">
-          <h3>Damien, Bradly, and No Quarter</h3>
-          <p>The siblings’ civic network protects innocent people and works to bring criminals to justice.</p>
-        </article>
-        <article class="thread-card">
-          <h3>Independent militant groups</h3>
-          <p>Roseguard and Ironwake act separately and claim to defend their respective blocs.</p>
-        </article>
-        <article class="thread-card">
-          <h3>AETHER and the time-spanning narrator</h3>
-          <p>Clues accumulate through the trilogy until Book Three reveals the future narrator.</p>
-        </article>
+        <article class="thread-card"><h3>Charitie and Virelle</h3><p>Charitie’s research, home lab, and ownership conflict set the central plot in motion.</p></article>
+        <article class="thread-card"><h3>SouthNorthStone and mirrored markets</h3><p>Competing launches and licensed technologies create reciprocal pressure across several industries.</p></article>
+        <article class="thread-card"><h3>NORTHLINE, SEXYXY, AXIOM MATCH, and LUMA</h3><p>Dating apps provide the public-facing setting for the rival matching-infrastructure race.</p></article>
+        <article class="thread-card"><h3>Damien, Bradly, and No Quarter</h3><p>The siblings’ civic network protects innocent people and works to bring criminals to justice.</p></article>
+        <article class="thread-card"><h3>Independent militant groups</h3><p>Roseguard and Ironwake act separately and claim to defend their respective blocs.</p></article>
+        <article class="thread-card"><h3>AETHER and the narrator</h3><p>Clues accumulate through the trilogy until Book Three reveals the future narrator.</p></article>
       </div>
     </section>
 
@@ -1015,61 +1042,17 @@
       </div>
 
       <div class="scene-grid" id="scene-grid">
-        <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>Opening</span><span>Charitie</span></div>
-          <h3>The home-lab pattern</h3>
-          <p>Charitie compares her Virelle work with her home-lab records and finds an unexpected pattern.</p>
-        </article>
-        <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>Corporate conflict</span><span>Virelle</span></div>
-          <h3>The ownership claim</h3>
-          <p>Virelle’s claim puts Charitie between her work, her family, and the public consequences.</p>
-        </article>
-        <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>No Quarter</span><span>Siblings</span></div>
-          <h3>Damien and Bradly organize</h3>
-          <p>The brothers lead No Quarter’s response while Charitie faces the consequences of her discovery.</p>
-        </article>
-        <article class="scene-card" data-book="1">
-          <div class="scene-meta"><span>Book One</span><span>Cliffhanger</span><span>Evidence</span></div>
-          <h3>A record leaves the home lab</h3>
-          <p>Evidence reaches someone outside Charitie’s circle, and the family must decide what to reveal.</p>
-        </article>
-        <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>Dating apps</span><span>NORTHLINE / SEXYXY</span></div>
-          <h3>The public-facing platforms</h3>
-          <p>Characters use competing dating apps while the technology race unfolds behind the market’s public image.</p>
-        </article>
-        <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>DNA market</span><span>AXIOM MATCH</span></div>
-          <h3>The licensing advantage</h3>
-          <p>AXIOM MATCH’s Virelle-licensed infrastructure becomes a major advantage in the race to market.</p>
-        </article>
-        <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>Criminal thread</span><span>No Quarter</span></div>
-          <h3>No Quarter protects innocent people</h3>
-          <p>Damien and Bradly’s network is called to protect people harmed by criminals and pursue justice.</p>
-        </article>
-        <article class="scene-card" data-book="2">
-          <div class="scene-meta"><span>Book Two</span><span>Narrator clue</span><span>AETHER</span></div>
-          <h3>The record arrives early</h3>
-          <p>An impossible detail appears in the narrator’s account before the characters can have recorded it.</p>
-        </article>
-        <article class="scene-card" data-book="3">
-          <div class="scene-meta"><span>Book Three</span><span>Convergence</span><span>The siblings</span></div>
-          <h3>The family threads meet</h3>
-          <p>Charitie, Damien, and Bradly bring their scientific and civic choices into the final conflict.</p>
-        </article>
-        <article class="scene-card" data-book="3">
-          <div class="scene-meta"><span>Book Three</span><span>Resolution</span><span>No Quarter</span></div>
-          <h3>The network chooses its future</h3>
-          <p>No Quarter’s members decide how to protect people without allowing the blocs to dictate every loyalty.</p>
-        </article>
-        <article class="scene-card" data-book="3">
-          <div class="scene-meta"><span>Book Three</span><span>Reveal</span><span>AETHER</span></div>
-          <h3>The observer gives its name</h3>
-          <p>The panoramic narrator reveals itself as AETHER, the future AI behind the story.</p>
-        </article>
+        <article class="scene-card" data-book="1"><div class="scene-meta"><span>Book One</span><span>Opening</span><span>Charitie</span></div><h3>The home-lab pattern</h3><p>Charitie compares her Virelle work with home-lab records and finds an unexpected pattern.</p></article>
+        <article class="scene-card" data-book="1"><div class="scene-meta"><span>Book One</span><span>Corporate conflict</span><span>Virelle</span></div><h3>The ownership claim</h3><p>Virelle’s claim puts Charitie between her work, her family, and the public consequences.</p></article>
+        <article class="scene-card" data-book="1"><div class="scene-meta"><span>Book One</span><span>No Quarter</span><span>Siblings</span></div><h3>Damien and Bradly organize</h3><p>The brothers lead No Quarter’s response while Charitie faces the consequences of her discovery.</p></article>
+        <article class="scene-card" data-book="1"><div class="scene-meta"><span>Book One</span><span>Cliffhanger</span><span>Evidence</span></div><h3>A record leaves the home lab</h3><p>Evidence reaches someone outside Charitie’s circle, and the family must decide what to reveal.</p></article>
+        <article class="scene-card" data-book="2"><div class="scene-meta"><span>Book Two</span><span>Dating apps</span><span>NORTHLINE / SEXYXY</span></div><h3>The public-facing platforms</h3><p>Characters use competing dating apps while the technology race unfolds behind the market’s public image.</p></article>
+        <article class="scene-card" data-book="2"><div class="scene-meta"><span>Book Two</span><span>DNA market</span><span>AXIOM MATCH</span></div><h3>The licensing advantage</h3><p>AXIOM MATCH’s Virelle-licensed infrastructure becomes a major advantage in the race to market.</p></article>
+        <article class="scene-card" data-book="2"><div class="scene-meta"><span>Book Two</span><span>Criminal thread</span><span>No Quarter</span></div><h3>No Quarter protects innocent people</h3><p>Damien and Bradly’s network is called to protect people harmed by criminals and pursue justice.</p></article>
+        <article class="scene-card" data-book="2"><div class="scene-meta"><span>Book Two</span><span>Narrator clue</span><span>AETHER</span></div><h3>The record arrives early</h3><p>An impossible detail appears in the narrator’s account before the characters can have recorded it.</p></article>
+        <article class="scene-card" data-book="3"><div class="scene-meta"><span>Book Three</span><span>Convergence</span><span>The siblings</span></div><h3>The family threads meet</h3><p>Charitie, Damien, and Bradly bring their scientific and civic choices into the final conflict.</p></article>
+        <article class="scene-card" data-book="3"><div class="scene-meta"><span>Book Three</span><span>Resolution</span><span>No Quarter</span></div><h3>The network chooses its future</h3><p>No Quarter’s members decide how to protect people while working across the divide.</p></article>
+        <article class="scene-card" data-book="3"><div class="scene-meta"><span>Book Three</span><span>Reveal</span><span>AETHER</span></div><h3>The observer gives its name</h3><p>The panoramic narrator reveals itself as AETHER, a future AI.</p></article>
       </div>
       <p id="empty-search" class="empty-search" hidden>No matching storyboard scenes.</p>
     </section>
@@ -1080,57 +1063,20 @@
           <p class="eyebrow">Storyboard image library</p>
           <h2 id="gallery-title">All supplied images · 10000001–10000020</h2>
         </div>
-        <p>Select an image to open its full-size URL in a new tab.</p>
+        <p>Select an image to open its full-size URL.</p>
       </div>
-
-      <div class="gallery-grid">
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" alt="Storyboard image 10000001" loading="lazy"><figcaption>10000001.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" alt="Storyboard image 10000002" loading="lazy"><figcaption>10000002.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" alt="Storyboard image 10000003" loading="lazy"><figcaption>10000003.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000004.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000004.jpeg" alt="Storyboard image 10000004" loading="lazy"><figcaption>10000004.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000005.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000005.jpeg" alt="Storyboard image 10000005" loading="lazy"><figcaption>10000005.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg" alt="Storyboard image 10000006" loading="lazy"><figcaption>10000006.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg" alt="Storyboard image 10000007" loading="lazy"><figcaption>10000007.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg" alt="Storyboard image 10000008" loading="lazy"><figcaption>10000008.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000009.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000009.jpeg" alt="Storyboard image 10000009" loading="lazy"><figcaption>10000009.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000010.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000010.jpeg" alt="Storyboard image 10000010" loading="lazy"><figcaption>10000010.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000011.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000011.jpeg" alt="Storyboard image 10000011" loading="lazy"><figcaption>10000011.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000012.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000012.jpeg" alt="Storyboard image 10000012" loading="lazy"><figcaption>10000012.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000013.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000013.jpeg" alt="Storyboard image 10000013" loading="lazy"><figcaption>10000013.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000014.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000014.jpeg" alt="Storyboard image 10000014" loading="lazy"><figcaption>10000014.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000015.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000015.jpeg" alt="Storyboard image 10000015" loading="lazy"><figcaption>10000015.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000016.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000016.jpeg" alt="Storyboard image 10000016" loading="lazy"><figcaption>10000016.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000017.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000017.jpeg" alt="Storyboard image 10000017" loading="lazy"><figcaption>10000017.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000018.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000018.jpeg" alt="Storyboard image 10000018" loading="lazy"><figcaption>10000018.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000019.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000019.jpeg" alt="Storyboard image 10000019" loading="lazy"><figcaption>10000019.jpeg</figcaption></a></figure>
-        <figure class="image-card"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000020.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000020.jpeg" alt="Storyboard image 10000020" loading="lazy"><figcaption>10000020.jpeg</figcaption></a></figure>
-      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
     </section>
 
     <section id="world-notes" class="panel" aria-labelledby="world-notes-title">
       <p class="eyebrow">Continuity notes</p>
       <h2 id="world-notes-title">Open story decisions</h2>
-      <p>
-        Keep unresolved details visible in the storyboard rather than silently
-        treating suggestions as established canon.
-      </p>
+      <p>Unresolved details remain visible rather than being silently treated as established canon.</p>
       <div class="question-grid">
-        <article class="question-card">
-          <strong>XXYX classification</strong>
-          <span>The precise categories and definitions still need confirmation.</span>
-        </article>
-        <article class="question-card">
-          <strong>Matching-app relationships</strong>
-          <span>Clarify how NORTHLINE and SEXYXY connect to AXIOM MATCH and VIRELLE LUMA in each book.</span>
-        </article>
-        <article class="question-card">
-          <strong>Additional industries</strong>
-          <span>Add matched Virelle and SouthNorthStone markets as their storylines are established.</span>
-        </article>
-        <article class="question-card">
-          <strong>Book-specific scene details</strong>
-          <span>Expand these master beats into separate storyboard pages for each book.</span>
-        </article>
+        <article class="question-card"><strong>XXYX classification</strong><span>The exact categories and definitions still need confirmation.</span></article>
+        <article class="question-card"><strong>App relationships</strong><span>Continue clarifying how NORTHLINE and SEXYXY connect to AXIOM MATCH and VIRELLE LUMA in each book.</span></article>
+        <article class="question-card"><strong>Additional industries</strong><span>Add matched Virelle and SouthNorthStone markets as their storylines are established.</span></article>
+        <article class="question-card"><strong>Book-specific scenes</strong><span>Expand these master beats into separate storyboard pages for each book.</span></article>
       </div>
     </section>
 
@@ -1158,6 +1104,41 @@
 
   <script>
     "use strict";
+
+    const imageBase =
+      "https://aisteins.github.io/www/gardenofeven/storyboard/images/";
+
+    const gallery = document.getElementById("gallery-grid");
+
+    for (let number = 1; number <= 20; number += 1) {
+      const filename = String(number).padStart(8, "0") + ".jpeg";
+      const url = imageBase + filename;
+
+      const figure = document.createElement("figure");
+      figure.className = "image-card";
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+
+      const image = document.createElement("img");
+      image.src = url;
+      image.alt = "Garden of Even storyboard image " + filename;
+      image.loading = "lazy";
+
+      const caption = document.createElement("figcaption");
+      caption.textContent = filename;
+
+      image.addEventListener("error", () => {
+        image.alt = "Image not found: " + filename;
+        caption.textContent = filename + " · check that the file exists at this URL";
+      });
+
+      link.append(image, caption);
+      figure.appendChild(link);
+      gallery.appendChild(figure);
+    }
 
     const focusCopy = {
       all: {
@@ -1188,6 +1169,7 @@
         const matchesBook = activeFilter === "all" || card.dataset.book === activeFilter;
         const matchesText = !query || card.textContent.toLowerCase().includes(query);
         const visible = matchesBook && matchesText;
+
         card.hidden = !visible;
         if (visible) visibleCount += 1;
       });
