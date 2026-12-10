@@ -3,226 +3,771 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Garden of Even — Storyboard Image Library</title>
+  <meta name="theme-color" content="#101018">
+  <title>Garden of Even — Storyboard Index</title>
   <style>
     :root {
-      color-scheme: dark;
-      font-family: system-ui, sans-serif;
-      background: #101018;
-      color: #f5f3ff;
+      --page: #101018;
+      --panel: #191824;
+      --panel-raised: #211f2d;
+      --ink: #f4f1fb;
+      --muted: #b9b4c8;
+      --line: #393545;
+      --virelle-indigo: #120467;
+      --virelle-magenta: #ff00ff;
+      --south-navy: #142333;
+      --south-steel: #8b9baa;
+      --south-copper: #bd805c;
+      --accent: #d8cbff;
+      --danger: #ffb3b3;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--page);
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-
-    h1 { margin-bottom: .35rem; }
-    .intro { color: #b9b5c9; margin-top: 0; }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    figure {
       margin: 0;
-      overflow: hidden;
-      border: 1px solid #373344;
-      border-radius: 10px;
-      background: #191722;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(54, 30, 135, .22), transparent 42rem),
+        radial-gradient(ellipse at 95% 22%, rgba(35, 56, 76, .20), transparent 36rem),
+        var(--page);
+      line-height: 1.55;
     }
 
-    figure a {
+    a { color: #d6caff; }
+    button, input, select { font: inherit; }
+
+    .wrap {
+      width: min(1200px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(16, 16, 24, .92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: .9rem;
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a:focus-visible { color: white; }
+
+    main { padding-bottom: 4rem; }
+
+    .hero {
+      padding: clamp(3rem, 8vw, 6.5rem) 0 3rem;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: .45rem 0 1rem;
+      font-size: clamp(2.7rem, 8vw, 6rem);
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+
+    .hero p {
+      max-width: 750px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions, .filters, .focus-switch {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    .button, .filter-button, .focus-button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .65rem 1rem;
+      color: var(--ink);
+      background: var(--panel);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover, .filter-button:hover, .focus-button:hover {
+      border-color: #8174a5;
+      background: var(--panel-raised);
+    }
+
+    .filter-button[aria-pressed="true"],
+    .focus-button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: #302943;
+    }
+
+    section { padding: 2.5rem 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      letter-spacing: -.035em;
+    }
+
+    h3 { margin: 0 0 .45rem; }
+
+    .section-heading p, .muted { color: var(--muted); }
+
+    .section-heading p { margin: .3rem 0 0; }
+
+    .notice {
+      padding: 1rem 1.1rem;
+      border: 1px solid #5d507e;
+      border-radius: 12px;
+      color: #e0d8f2;
+      background: rgba(39, 31, 59, .55);
+    }
+
+    .company-grid {
       display: grid;
-      min-height: 180px;
-      place-items: center;
-      background: #23202e;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
     }
 
-    img {
+    .company {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+      transition: opacity .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .company-header { padding: 1.35rem 1.35rem .8rem; }
+
+    .company.virelle { border-top: 4px solid var(--virelle-magenta); }
+    .company.south { border-top: 4px solid var(--south-steel); }
+
+    .company.virelle h3 { color: #f4b8ff; }
+    .company.south h3 { color: #c5d2df; }
+
+    .company-header p { margin: .25rem 0; color: var(--muted); }
+
+    .product-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin: .9rem 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .25rem .6rem;
+      color: #e8e3f2;
+      background: rgba(255,255,255,.035);
+      font-size: .82rem;
+    }
+
+    .company.virelle .tag { border-color: rgba(255,0,255,.38); }
+    .company.south .tag { border-color: rgba(139,155,170,.42); }
+
+    .image-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .5rem;
+      padding: 0 1rem 1rem;
+    }
+
+    .image-link {
+      display: block;
+      overflow: hidden;
+      border-radius: 9px;
+      background: #252330;
+      text-decoration: none;
+    }
+
+    .image-link img {
       display: block;
       width: 100%;
-      height: 220px;
+      height: 145px;
+      object-fit: cover;
+    }
+
+    .image-link span {
+      display: block;
+      padding: .5rem;
+      color: var(--muted);
+      font-size: .77rem;
+    }
+
+    .company-notes {
+      margin: 0 1rem 1rem;
+      padding: .85rem 1rem;
+      border-radius: 10px;
+      color: var(--muted);
+      background: rgba(255,255,255,.035);
+      font-size: .9rem;
+    }
+
+    body[data-focus="virelle"] .company.south,
+    body[data-focus="south"] .company.virelle {
+      opacity: .58;
+      transform: scale(.99);
+    }
+
+    body[data-focus="virelle"] .company.virelle {
+      border-color: var(--virelle-magenta);
+    }
+
+    body[data-focus="south"] .company.south {
+      border-color: var(--south-steel);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .info-card, .scene-card, .unresolved-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+
+    .info-card { padding: 1.1rem; }
+    .info-card p { margin: .4rem 0 0; color: var(--muted); }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .search {
+      width: 100%;
+      min-width: 0;
+      padding: .75rem .9rem;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: var(--panel);
+    }
+
+    .search:focus, select:focus {
+      border-color: var(--accent);
+      outline: 2px solid rgba(216,203,255,.18);
+    }
+
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .85rem;
+    }
+
+    .scene-card {
+      padding: 1rem;
+      transition: border-color .15s ease;
+    }
+
+    .scene-card:hover { border-color: #71678c; }
+
+    .scene-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: .7rem;
+    }
+
+    .scene-card p { margin: .45rem 0 0; color: var(--muted); }
+    .scene-card[hidden] { display: none; }
+
+    .book-label {
+      color: #ded3ff;
+      font-size: .77rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: .85rem;
+    }
+
+    .library-item {
+      overflow: hidden;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--panel);
+    }
+
+    .library-item a {
+      display: grid;
+      min-height: 170px;
+      place-items: center;
+      background: #252330;
+    }
+
+    .library-item img {
+      display: block;
+      width: 100%;
+      height: 190px;
       object-fit: contain;
     }
 
-    figcaption {
-      padding: .7rem .85rem;
-      font-size: .95rem;
+    .library-item figcaption {
+      padding: .65rem .8rem;
+      color: var(--muted);
+      font-size: .85rem;
     }
 
-    .error {
+    .image-error {
       display: none;
       padding: 1rem;
-      color: #ffb6b6;
+      color: var(--danger);
       text-align: center;
     }
 
-    figure.image-error img { display: none; }
-    figure.image-error .error { display: block; }
+    .library-item.is-broken img { display: none; }
+    .library-item.is-broken .image-error { display: block; }
 
-    @media (max-width: 600px) {
-      body { padding: 1rem; }
+    .unresolved-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .85rem;
+    }
+
+    .unresolved-card { padding: 1rem; }
+    .unresolved-card p { margin: .4rem 0 0; color: var(--muted); }
+
+    footer {
+      padding: 1.5rem 0 2.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 850px) {
+      .company-grid, .scene-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .info-grid, .unresolved-grid { grid-template-columns: 1fr; }
+      .controls { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner { align-items: flex-start; flex-direction: column; padding: .8rem 0; }
+      .company-grid, .scene-grid { grid-template-columns: 1fr; }
+      .image-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-heading { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
-<body>
-  <h1>Garden of Even — Storyboard Image Library</h1>
-  <p class="intro">All supplied images · 10000001–10000020</p>
 
-  <main class="gallery">
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" alt="Storyboard image 10000001">
-        <span class="error">Image 10000001 could not be loaded.</span>
-      </a>
-      <figcaption>10000001</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" alt="Storyboard image 10000002">
-        <span class="error">Image 10000002 could not be loaded.</span>
-      </a>
-      <figcaption>10000002</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" alt="Storyboard image 10000003">
-        <span class="error">Image 10000003 could not be loaded.</span>
-      </a>
-      <figcaption>10000003</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000004.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000004.jpeg" alt="Storyboard image 10000004">
-        <span class="error">Image 10000004 could not be loaded.</span>
-      </a>
-      <figcaption>10000004</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000005.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000005.jpeg" alt="Storyboard image 10000005">
-        <span class="error">Image 10000005 could not be loaded.</span>
-      </a>
-      <figcaption>10000005</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg" alt="Storyboard image 10000006">
-        <span class="error">Image 10000006 could not be loaded.</span>
-      </a>
-      <figcaption>10000006</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg" alt="Storyboard image 10000007">
-        <span class="error">Image 10000007 could not be loaded.</span>
-      </a>
-      <figcaption>10000007</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg" alt="Storyboard image 10000008">
-        <span class="error">Image 10000008 could not be loaded.</span>
-      </a>
-      <figcaption>10000008</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000009.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000009.jpeg" alt="Storyboard image 10000009">
-        <span class="error">Image 10000009 could not be loaded.</span>
-      </a>
-      <figcaption>10000009</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000010.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000010.jpeg" alt="Storyboard image 10000010">
-        <span class="error">Image 10000010 could not be loaded.</span>
-      </a>
-      <figcaption>10000010</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000011.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000011.jpeg" alt="Storyboard image 10000011">
-        <span class="error">Image 10000011 could not be loaded.</span>
-      </a>
-      <figcaption>10000011</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000012.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000012.jpeg" alt="Storyboard image 10000012">
-        <span class="error">Image 10000012 could not be loaded.</span>
-      </a>
-      <figcaption>10000012</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000013.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000013.jpeg" alt="Storyboard image 10000013">
-        <span class="error">Image 10000013 could not be loaded.</span>
-      </a>
-      <figcaption>10000013</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000014.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000014.jpeg" alt="Storyboard image 10000014">
-        <span class="error">Image 10000014 could not be loaded.</span>
-      </a>
-      <figcaption>10000014</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000015.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000015.jpeg" alt="Storyboard image 10000015">
-        <span class="error">Image 10000015 could not be loaded.</span>
-      </a>
-      <figcaption>10000015</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000016.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000016.jpeg" alt="Storyboard image 10000016">
-        <span class="error">Image 10000016 could not be loaded.</span>
-      </a>
-      <figcaption>10000016</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000017.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000017.jpeg" alt="Storyboard image 10000017">
-        <span class="error">Image 10000017 could not be loaded.</span>
-      </a>
-      <figcaption>10000017</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000018.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000018.jpeg" alt="Storyboard image 10000018">
-        <span class="error">Image 10000018 could not be loaded.</span>
-      </a>
-      <figcaption>10000018</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000019.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000019.jpeg" alt="Storyboard image 10000019">
-        <span class="error">Image 10000019 could not be loaded.</span>
-      </a>
-      <figcaption>10000019</figcaption>
-    </figure>
-    <figure>
-      <a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000020.jpeg" target="_blank" rel="noopener">
-        <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000020.jpeg" alt="Storyboard image 10000020">
-        <span class="error">Image 10000020 could not be loaded.</span>
-      </a>
-      <figcaption>10000020</figcaption>
-    </figure>
+<body data-focus="all">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">Garden of Even</a>
+      <nav aria-label="Main navigation">
+        <a href="#corporations">Corporations</a>
+        <a href="#story">Storyboard</a>
+        <a href="#library">Image library</a>
+        <a href="#open-questions">Open questions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">Trilogy · Master storyboard index</div>
+      <h1 id="page-title">Garden of Even</h1>
+      <p>
+        A trilogy storyboard organized around two rival biotech corporations,
+        their public-facing platforms, and the civic and militant factions caught
+        in the consequences.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#story">Explore the scene board</a>
+        <a class="button" href="#library">Browse all 20 images</a>
+      </div>
+    </section>
+
+    <section id="corporations" aria-labelledby="corporations-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="corporations-title">The corporations</h2>
+          <p>Switch focus to emphasize one corporation’s panel.</p>
+        </div>
+        <div class="focus-switch" role="group" aria-label="Corporation focus">
+          <button class="focus-button" type="button" data-focus-button="all" aria-pressed="true">Both</button>
+          <button class="focus-button" type="button" data-focus-button="virelle" aria-pressed="false">Virelle</button>
+          <button class="focus-button" type="button" data-focus-button="south" aria-pressed="false">SouthNorthStone</button>
+        </div>
+      </div>
+
+      <div class="company-grid">
+        <article class="company virelle" data-company="virelle">
+          <div class="company-header">
+            <div class="eyebrow">Indigo · Magenta</div>
+            <h3>Virelle Biotech</h3>
+            <p>Brand colors: indigo <code>#120467</code> and magenta <code>#FF00FF</code>.</p>
+            <div class="product-list" aria-label="Virelle projects and public app">
+              <span class="tag">FE[MALE] BC · birth control</span>
+              <span class="tag">VIRELLE LUMA · DNA matching</span>
+              <span class="tag">SEXYXY · public-facing app</span>
+            </div>
+          </div>
+          <div class="image-strip">
+            <a class="image-link" href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" target="_blank" rel="noopener">
+              <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" alt="Virelle Biotech corporation headquarters" loading="lazy">
+              <span>Corporation headquarters · 10000001</span>
+            </a>
+            <a class="image-link" href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" target="_blank" rel="noopener">
+              <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" alt="FE[MALE] BC" loading="lazy">
+              <span>FE[MALE] BC · 10000002</span>
+            </a>
+            <a class="image-link" href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" target="_blank" rel="noopener">
+              <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" alt="SEXYXY app" loading="lazy">
+              <span>SEXYXY app · 10000003</span>
+            </a>
+          </div>
+          <p class="company-notes">
+            Licensing note: AXIOM MATCH and DUALIS IP are licensed through
+            Virelle Biotech, despite their SouthNorthStone associations.
+          </p>
+        </article>
+
+        <article class="company south" data-company="south">
+          <div class="company-header">
+            <div class="eyebrow">Navy · Graphite · Steel</div>
+            <h3>SouthNorthStone</h3>
+            <p>Visual palette: deep navy, graphite, steel, and muted copper.</p>
+            <div class="product-list" aria-label="SouthNorthStone projects and public app">
+              <span class="tag">DUALIS · birth control</span>
+              <span class="tag">AXIOM MATCH · DNA infrastructure</span>
+              <span class="tag">NORTHLINE · public-facing app</span>
+            </div>
+          </div>
+          <div class="image-strip">
+            <a class="image-link" href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg" target="_blank" rel="noopener">
+              <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg" alt="SouthNorthStone image 10000006" loading="lazy">
+              <span>SouthNorthStone · 10000006</span>
+            </a>
+            <a class="image-link" href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg" target="_blank" rel="noopener">
+              <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg" alt="SouthNorthStone image 10000007" loading="lazy">
+              <span>SouthNorthStone · 10000007</span>
+            </a>
+            <a class="image-link" href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg" target="_blank" rel="noopener">
+              <img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg" alt="SouthNorthStone image 10000008" loading="lazy">
+              <span>SouthNorthStone · 10000008</span>
+            </a>
+          </div>
+          <p class="company-notes">
+            DUALIS and AXIOM MATCH are SouthNorthStone projects; their IP is
+            licensed through Virelle Biotech.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="world" aria-labelledby="world-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="world-title">People, factions, and systems</h2>
+          <p>The known story elements gathered in one reference panel.</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>The siblings</h3>
+          <p>Damien, Bradly, and Charitie are siblings whose story spans the trilogy.</p>
+        </article>
+        <article class="info-card">
+          <h3>Factions</h3>
+          <p>No Quarter is a civic network. Roseguard and Ironwake are militant groups.</p>
+        </article>
+        <article class="info-card">
+          <h3>Narrator</h3>
+          <p>AETHER narrates the story; its identity as a future AI is revealed in Book Three.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" aria-labelledby="story-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="story-title">Master scene board</h2>
+          <p>Search titles and story elements, or filter the board by book.</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        The entries below are a navigable storyboard scaffold based on the supplied
+        story elements. Replace or refine beat wording against the source PDFs as needed.
+      </div>
+
+      <div class="controls">
+        <label>
+          <span class="muted">Search scenes</span>
+          <input class="search" id="scene-search" type="search" placeholder="Search characters, factions, products…" autocomplete="off">
+        </label>
+        <div class="filters" role="group" aria-label="Filter scenes by book">
+          <button class="filter-button" type="button" data-book-filter="all" aria-pressed="true">All books</button>
+          <button class="filter-button" type="button" data-book-filter="1" aria-pressed="false">Book One</button>
+          <button class="filter-button" type="button" data-book-filter="2" aria-pressed="false">Book Two</button>
+          <button class="filter-button" type="button" data-book-filter="3" aria-pressed="false">Book Three</button>
+        </div>
+      </div>
+
+      <div class="scene-grid" id="scene-grid">
+        <article class="scene-card" data-book="1">
+          <div class="scene-meta"><span class="book-label">Book One</span><span class="tag">Corporations</span></div>
+          <h3>Two names on the same license</h3>
+          <p>Introduce Virelle Biotech and SouthNorthStone, then establish the unusual licensing arrangement around DUALIS and AXIOM MATCH.</p>
+        </article>
+        <article class="scene-card" data-book="1">
+          <div class="scene-meta"><span class="book-label">Book One</span><span class="tag">Public platforms</span></div>
+          <h3>Two interfaces, one contested field</h3>
+          <p>Place SEXYXY and NORTHLINE in the public-facing landscape. The precise technical and narrative links to VIRELLE LUMA and AXIOM MATCH remain to be confirmed.</p>
+        </article>
+        <article class="scene-card" data-book="1">
+          <div class="scene-meta"><span class="book-label">Book One</span><span class="tag">Characters</span></div>
+          <h3>The siblings enter the frame</h3>
+          <p>Establish Damien, Bradly, and Charitie and their points of contact with the story’s competing biotech systems.</p>
+        </article>
+        <article class="scene-card" data-book="1">
+          <div class="scene-meta"><span class="book-label">Book One</span><span class="tag">Civic network</span></div>
+          <h3>No Quarter’s signal</h3>
+          <p>Introduce No Quarter as a civic network and show how its presence intersects with the corporations’ public reach.</p>
+        </article>
+
+        <article class="scene-card" data-book="2">
+          <div class="scene-meta"><span class="book-label">Book Two</span><span class="tag">Factions</span></div>
+          <h3>Roseguard and Ironwake</h3>
+          <p>Bring the two militant groups into the expanding conflict, keeping their aims and relationships to the other factions distinct.</p>
+        </article>
+        <article class="scene-card" data-book="2">
+          <div class="scene-meta"><span class="book-label">Book Two</span><span class="tag">Licensing</span></div>
+          <h3>The cost of access</h3>
+          <p>Revisit the Virelle licensing of DUALIS and AXIOM MATCH IP as a source of institutional tension.</p>
+        </article>
+        <article class="scene-card" data-book="2">
+          <div class="scene-meta"><span class="book-label">Book Two</span><span class="tag">Characters</span></div>
+          <h3>Three siblings, diverging paths</h3>
+          <p>Track Damien, Bradly, and Charitie as the corporate and factional pressures around them intensify.</p>
+        </article>
+        <article class="scene-card" data-book="2">
+          <div class="scene-meta"><span class="book-label">Book Two</span><span class="tag">Narration</span></div>
+          <h3>A voice beyond the record</h3>
+          <p>Let AETHER’s narration carry clues that become meaningful after the Book Three reveal, without naming its identity here.</p>
+        </article>
+
+        <article class="scene-card" data-book="3">
+          <div class="scene-meta"><span class="book-label">Book Three</span><span class="tag">Reveal</span></div>
+          <h3>AETHER revealed</h3>
+          <p>Reveal that AETHER is a future AI, reframing the trilogy’s narration and the information it has shared.</p>
+        </article>
+        <article class="scene-card" data-book="3">
+          <div class="scene-meta"><span class="book-label">Book Three</span><span class="tag">Infrastructure</span></div>
+          <h3>Systems meet their consequences</h3>
+          <p>Bring VIRELLE LUMA, AXIOM MATCH, SEXYXY, and NORTHLINE into the final account, using the source material to define their exact connections.</p>
+        </article>
+        <article class="scene-card" data-book="3">
+          <div class="scene-meta"><span class="book-label">Book Three</span><span class="tag">Factions</span></div>
+          <h3>The civic and militant fronts</h3>
+          <p>Resolve the roles of No Quarter, Roseguard, and Ironwake in the trilogy’s closing conflict.</p>
+        </article>
+        <article class="scene-card" data-book="3">
+          <div class="scene-meta"><span class="book-label">Book Three</span><span class="tag">Resolution</span></div>
+          <h3>The garden after the reveal</h3>
+          <p>Close the siblings’ arcs and the story’s corporate conflict through the consequences established in the preceding books.</p>
+        </article>
+      </div>
+      <p id="no-scenes" class="muted" hidden>No scenes match those filters.</p>
+    </section>
+
+    <section id="library" aria-labelledby="library-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="library-title">Storyboard image library</h2>
+          <p>All supplied images · 10000001–10000020</p>
+        </div>
+      </div>
+      <div class="library-grid" id="image-library" aria-live="polite"></div>
+    </section>
+
+    <section id="open-questions" aria-labelledby="questions-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="questions-title">Details to confirm</h2>
+          <p>These remain open rather than being filled in with guesses.</p>
+        </div>
+      </div>
+      <div class="unresolved-grid">
+        <article class="unresolved-card">
+          <h3>XXYX classification</h3>
+          <p>Precise categories and definitions have not been specified in the details available here.</p>
+        </article>
+        <article class="unresolved-card">
+          <h3>Apps and infrastructure</h3>
+          <p>Confirm how NORTHLINE and SEXYXY connect to AXIOM MATCH and VIRELLE LUMA in each book.</p>
+        </article>
+        <article class="unresolved-card">
+          <h3>Markets and book pages</h3>
+          <p>Identify additional matched industries or markets, then expand this master board into separate pages for Books One, Two, and Three.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <div class="wrap">Garden of Even · Trilogy storyboard index</div>
+  </footer>
+
   <script>
-    document.querySelectorAll(".gallery img").forEach((img) => {
-      img.addEventListener("error", () => {
-        img.closest("figure").classList.add("image-error");
+    const imageBase =
+      "https://aisteins.github.io/www/gardenofeven/storyboard/images/";
+    const library = document.getElementById("image-library");
+
+    for (let number = 1; number <= 20; number += 1) {
+      const filename = `100000${String(number).padStart(2, "0")}.jpeg`;
+      const url = imageBase + filename;
+
+      const figure = document.createElement("figure");
+      figure.className = "library-item";
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.setAttribute("aria-label", `Open image ${filename} in a new tab`);
+
+      const image = document.createElement("img");
+      image.src = url;
+      image.alt = `Storyboard image ${filename}`;
+      image.loading = "lazy";
+
+      const error = document.createElement("span");
+      error.className = "image-error";
+      error.textContent = `Could not load ${filename}`;
+
+      image.addEventListener("error", () => {
+        figure.classList.add("is-broken");
+      });
+
+      link.append(image, error);
+
+      const caption = document.createElement("figcaption");
+      caption.textContent = filename;
+
+      figure.append(link, caption);
+      library.append(figure);
+    }
+
+    const body = document.body;
+    const focusButtons = document.querySelectorAll("[data-focus-button]");
+
+    focusButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const focus = button.dataset.focusButton;
+        body.dataset.focus = focus;
+
+        focusButtons.forEach((item) => {
+          item.setAttribute(
+            "aria-pressed",
+            String(item === button)
+          );
+        });
+      });
+    });
+
+    const search = document.getElementById("scene-search");
+    const filterButtons = document.querySelectorAll("[data-book-filter]");
+    const sceneCards = [...document.querySelectorAll(".scene-card")];
+    const noScenes = document.getElementById("no-scenes");
+    let activeBook = "all";
+
+    function updateScenes() {
+      const query = search.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      sceneCards.forEach((card) => {
+        const bookMatches =
+          activeBook === "all" || card.dataset.book === activeBook;
+        const textMatches = card.textContent.toLowerCase().includes(query);
+        const visible = bookMatches && textMatches;
+
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      noScenes.hidden = visibleCount !== 0;
+    }
+
+    search.addEventListener("input", updateScenes);
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeBook = button.dataset.bookFilter;
+
+        filterButtons.forEach((item) => {
+          item.setAttribute(
+            "aria-pressed",
+            String(item === button)
+          );
+        });
+
+        updateScenes();
       });
     });
   </script>
