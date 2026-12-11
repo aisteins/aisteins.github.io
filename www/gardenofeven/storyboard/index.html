@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Master storyboard for Garden of Even, a three-book speculative fiction series. Development document; story-world details are fictional.">
+  <meta name="author" content="WINTERSTEIN IP">
+  <meta name="theme-color" content="#101520">
+  <meta property="og:title" content="Garden of Even — Master Storyboard">
+  <meta property="og:description" content="A three-book speculative fiction story world in development.">
+  <meta property="og:type" content="website">
+  <title>Garden of Even — Master Storyboard</title>
+
+  <!-- Bootstrap is loaded before the original custom stylesheet so the
+       storyboard's own CSS continues to control its existing presentation. -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+        crossorigin="anonymous">
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css">
+
+  <style>
+    :root {
+      --night: #101520;
+      --night-2: #171f2c;
+      --ink: #182435;
+      --muted: #607083;
+      --paper: #fffdf7;
+      --cream: #f4f0e6;
+      --leaf: #b8d7bd;
+      --leaf-dark: #426b55;
+      --orchid: #b681d7;
+      --rose: #ed9b91;
+      --gold: #f0cc77;
+      --line: rgba(24, 36, 53, .14);
+      --shadow: 0 16px 42px rgba(12, 22, 35, .13);
+      --radius: 20px;
+      --topbar-height: 68px;
+      --character-bar-height: 72px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--topbar-height) + 18px);
+    }
+
+    body {
+      margin: 0;
+      padding-bottom: calc(var(--character-bar-height) + 22px);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(240, 204, 119, .22), transparent 24rem),
+        radial-gradient(circle at 100% 35%, rgba(182, 129, 215, .13), transparent 25rem),
+        var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.62;
+    }
+
+    a { color: #345b83; }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #8c58ac;
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: var(--topbar-height);
+      padding: 10px clamp(12px, 4vw, 42px);
+      color: #fff;
+      background: rgba(16, 21, 32, .97);
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 850;
+      letter-spacing: .02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 50% 50% 50% 10%;
+      color: var(--night);
+      background: linear-gradient(135deg, var(--gold), var(--leaf));
+      font-weight: 950;
+    }
+
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .topnav a {
+      padding: 7px 9px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, .86);
+      font-size: .8rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .topnav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+    .page {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 26px 0 18px;
+      padding: clamp(28px, 6vw, 68px);
+      border-radius: 28px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 78% 28%, rgba(182, 129, 215, .43), transparent 15rem),
+        radial-gradient(circle at 90% 87%, rgba(237, 155, 145, .27), transparent 17rem),
+        linear-gradient(125deg, #162435, #243b50 55%, #273646);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -50px;
+      bottom: -140px;
+      width: 330px;
+      height: 330px;
+      border: 34px solid rgba(184, 215, 189, .19);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--leaf-dark);
+      font-size: .74rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow { color: var(--gold); }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0;
+      font-size: clamp(2.8rem, 8vw, 6.3rem);
+      line-height: .92;
+      letter-spacing: -.07em;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 22px 0 0;
+      color: rgba(255, 255, 255, .89);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+    }
+
+    .meta-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 999px;
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 750;
+    }
+
+    .notice,
+    .fiction-notice {
+      margin: 16px 0;
+      padding: 13px 16px;
+      border-left: 4px solid var(--orchid);
+      border-radius: 0 13px 13px 0;
+      color: #3a3041;
+      background: #f5eafa;
+      font-size: .9rem;
+    }
+
+    .layout-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .panel,
+    .book-card,
+    .thread-card,
+    .scene-card,
+    .character-card,
+    .faction-card,
+    .pov-card,
+    .image-card,
+    .question-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .94);
+      box-shadow: 0 8px 25px rgba(12, 22, 35, .055);
+    }
+
+    .panel { padding: clamp(20px, 4vw, 30px); }
+
+    .panel h2,
+    .panel h3,
+    .section-heading h2,
+    .book-card h3 {
+      margin-top: 0;
+      letter-spacing: -.035em;
+    }
+
+    .panel p:last-child { margin-bottom: 0; }
+
+    .panel p,
+    .book-card p,
+    .thread-card p,
+    .scene-card p,
+    .character-card p,
+    .faction-card p {
+      color: var(--muted);
+    }
+
+    .virelle-art {
+      position: relative;
+      display: grid;
+      min-height: 230px;
+      overflow: hidden;
+      place-items: center;
+      padding: 24px;
+      border-radius: 16px;
+      color: #fff;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(216, 123, 241, .8), transparent 42%),
+        linear-gradient(145deg, #27133e, #4e2870 55%, #193448);
+    }
+
+    .virelle-art::before,
+    .virelle-art::after {
+      position: absolute;
+      width: 110px;
+      height: 185px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(180deg, rgba(210, 135, 240, .85), rgba(116, 195, 157, .6));
+      content: "";
+      opacity: .8;
+    }
+
+    .virelle-art::before { left: 8%; bottom: -65px; transform: rotate(28deg); }
+    .virelle-art::after { right: 7%; top: -55px; transform: rotate(205deg); }
+
+    .virelle-logo {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: .12em;
+    }
+
+    .virelle-logo small {
+      display: block;
+      margin-top: 4px;
+      font-size: .58em;
+      letter-spacing: .3em;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 42px 0 15px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-size: clamp(1.65rem, 4vw, 2.4rem);
+    }
+
+    .section-heading p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .controls,
+    .scene-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin: 14px 0;
+    }
+
+    .controls input,
+    .scene-toolbar input {
+      flex: 1 1 240px;
+      min-height: 44px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .filter-button,
+    .action-button {
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: #284766;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-button[aria-pressed="true"],
+    .scene-toolbar button[aria-pressed="true"] {
+      background: var(--leaf-dark);
+    }
+
+    .book-grid,
+    .thread-grid,
+    .faction-grid,
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .book-card { overflow: hidden; }
+
+    .book-top {
+      padding: 20px;
+      color: #fff;
+      background: linear-gradient(135deg, #263d54, #39566a);
+    }
+
+    .book-card:nth-child(2) .book-top { background: linear-gradient(135deg, #50335d, #75517d); }
+    .book-card:nth-child(3) .book-top { background: linear-gradient(135deg, #315846, #53765c); }
+    .book-number { margin-bottom: 8px; color: var(--gold); font-size: .7rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .book-top h3 { margin: 0; font-size: 1.35rem; }
+    .book-body { padding: 18px 20px; }
+    .book-body p { margin: 0 0 12px; font-size: .9rem; }
+    .status, .tag { display: inline-block; margin: 0 0 12px; padding: 4px 8px; border-radius: 999px; color: #304052; background: #e9e4d7; font-size: .7rem; font-weight: 850; text-transform: uppercase; }
+    .beat-list { margin: 0; padding-left: 1.15rem; color: var(--muted); font-size: .86rem; }
+    .beat-list li { margin-bottom: 8px; }
+
+    .plot-band {
+      margin: 22px 0;
+      padding: clamp(20px, 4vw, 32px);
+      border-radius: var(--radius);
+      color: #fff;
+      background: linear-gradient(130deg, #172a3d, #25384b);
+    }
+
+    .plot-band h2 { margin-top: 0; }
+    .plot-band p { color: rgba(255, 255, 255, .82); }
+
+    .w-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .w-track li {
+      min-height: 125px;
+      padding: 13px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, .07);
+    }
+
+    .w-track li:nth-child(even) { transform: translateY(12px); background: rgba(237, 155, 145, .12); }
+    .w-track strong { display: block; margin-bottom: 5px; color: var(--gold); font-size: .82rem; }
+    .w-track span { color: rgba(255, 255, 255, .81); font-size: .8rem; }
+
+    .thread-card,
+    .character-card,
+    .faction-card,
+    .pov-card,
+    .question-card { padding: 18px; }
+
+    .thread-card h3,
+    .character-card h3,
+    .faction-card h3,
+    .pov-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+
+    .thread-card p,
+    .character-card p,
+    .faction-card p { margin: 0; font-size: .87rem; }
+
+    .character-card { scroll-margin-top: 90px; }
+    .character-card.is-relevant { outline: 3px solid rgba(240, 204, 119, .8); }
+    .role-label { display: block; margin-bottom: 7px; color: var(--leaf-dark); font-size: .68rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+
+    .faction-card { border-top: 5px solid var(--leaf-dark); }
+    .faction-card.rose { border-top-color: var(--rose); }
+    .faction-card.iron { border-top-color: #536b80; }
+
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .scene-card { padding: 17px; border-top: 4px solid var(--leaf-dark); }
+    .scene-card[data-book="1"] { border-top-color: #52789c; }
+    .scene-card[data-book="2"] { border-top-color: #9b6bb0; }
+    .scene-card[data-book="3"] { border-top-color: #5e8567; }
+    .scene-card[hidden] { display: none; }
+    .scene-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; color: var(--leaf-dark); font-size: .7rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .scene-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .scene-card p { margin: 0; font-size: .86rem; }
+
+    .pov-sampler,
+    .media-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    .pov-card blockquote { margin: 0; color: #435367; font-family: Georgia, "Times New Roman", serif; font-size: .95rem; line-height: 1.6; }
+
+    #storyAccordion { margin-top: 16px; }
+    #storyAccordion h3 { font-size: .98rem; font-weight: 800; }
+    #storyAccordion p { color: var(--muted); }
+
+    .media-panel { grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); align-items: center; }
+    .media-placeholder { display: grid; min-height: 210px; place-items: center; padding: 20px; border-radius: 15px; color: #fff; text-align: center; background: linear-gradient(135deg, #1b2633, #3c3150); }
+    .media-placeholder strong, .media-placeholder span { display: block; }
+    .media-placeholder span { color: rgba(255, 255, 255, .78); font-size: .84rem; }
+    .fictional-clue { margin: 14px 0 0; padding: 13px; border: 1px dashed #9b779f; border-radius: 12px; color: #49394d; background: #f9f0f8; font-size: .86rem; }
+
+    .asset-row,
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+
+    .asset-tile,
+    .image-card { overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
+
+    .asset-tile img,
+    .image-card img { display: block; width: 100%; height: 150px; object-fit: cover; background: #e9e5da; }
+
+    .asset-tile figcaption,
+    .image-card figcaption { padding: 9px 11px; color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+
+    .virelle-panel { border-top: 5px solid #ff00ff; background: linear-gradient(135deg, #fffdf7, #f1edff); }
+    .southnorthstone-panel { border-top: 5px solid #536b80; background: linear-gradient(135deg, #fffdf7, #e8eef2); }
+
+    .open-questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .question-card strong { display: block; margin-bottom: 4px; }
+    .question-card span { color: var(--muted); font-size: .84rem; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    footer {
+      margin-top: 42px;
+      padding: 24px 12px 38px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 12px 0; }
+    .footer-links button { border: 0; padding: 0; color: #345b83; background: transparent; text-decoration: underline; cursor: pointer; }
+
+    .back-top {
+      position: fixed;
+      right: 16px;
+      bottom: calc(var(--character-bar-height) + 14px);
+      z-index: 90;
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      color: #fff;
+      background: #263f57;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .back-top.visible { display: grid; place-items: center; }
+
+    /* Added fixed character navigation; the existing character links remain. */
+    .bottom-bar {
+      position: fixed;
+      z-index: 110;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: var(--character-bar-height);
+      padding: 8px clamp(10px, 2vw, 24px);
+      border-top: 1px solid rgba(255, 255, 255, .14);
+      color: #fff;
+      background: rgba(16, 21, 32, .98);
+      box-shadow: 0 -8px 24px rgba(12, 22, 35, .18);
+    }
+
+    .bar-label { flex: 0 0 auto; color: rgba(255, 255, 255, .68); font-size: .68rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .character-nav { display: flex; flex: 1; gap: 7px; overflow-x: auto; scrollbar-width: thin; }
+    .nav-button { flex: 0 0 auto; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; color: #fff; background: rgba(255, 255, 255, .06); font-size: .75rem; font-weight: 750; text-decoration: none; white-space: nowrap; }
+    .nav-button:hover { color: var(--night); background: var(--gold); }
+
+    .character-directory-menu { position: relative; flex: 0 0 auto; }
+    .character-directory-menu summary { padding: 8px 11px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; cursor: pointer; font-size: .78rem; font-weight: 800; list-style: none; white-space: nowrap; }
+    .character-directory-menu summary::-webkit-details-marker { display: none; }
+    .directory-dropdown { position: absolute; right: 0; bottom: calc(100% + 12px); width: min(410px, calc(100vw - 20px)); max-height: min(65vh, 520px); overflow-y: auto; padding: 12px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); background: var(--paper); box-shadow: var(--shadow); }
+    .directory-dropdown a { display: block; padding: 9px 10px; border-radius: 9px; color: var(--ink); text-decoration: none; }
+    .directory-dropdown a:hover { background: var(--cream); }
+    .directory-dropdown small { display: block; color: var(--muted); font-size: .75rem; }
+
+    .modal-iframe { width: 100%; min-height: 60vh; border: 0; background: #fff; }
+    .modal-placeholder-note { padding: 12px; border-radius: 10px; background: #f5f0e5; color: #596779; }
+
+    @media (max-width: 850px) {
+      .book-grid, .thread-grid, .faction-grid, .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .layout-two, .media-panel { grid-template-columns: 1fr; }
+      .w-track { grid-template-columns: repeat(5, minmax(145px, 1fr)); overflow-x: auto; padding-bottom: 10px; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --topbar-height: 102px; --character-bar-height: 62px; }
+      .topbar { align-items: flex-start; flex-direction: column; gap: 4px; padding: 7px 10px; }
+      .topnav { justify-content: flex-start; width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+      .topnav a { font-size: .72rem; }
+      .page { width: min(100% - 22px, 1160px); }
+      .hero { margin-top: 14px; border-radius: 20px; }
+      .book-grid, .thread-grid, .faction-grid, .character-grid,
+      .scene-grid, .pov-sampler, .open-questions { grid-template-columns: 1fr; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .bottom-bar { gap: 6px; padding: 6px; }
+      .bar-label { display: none; }
+      .character-nav .nav-button { padding: 6px 8px; font-size: .68rem; }
+      .character-directory-menu summary { padding: 7px 8px; font-size: .7rem; }
+      .w-track li:nth-child(even) { transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Garden of Even storyboard home">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span>GARDEN OF EVEN</span>
+    </a>
+    <nav class="topnav" aria-label="Storyboard navigation">
+      <a href="#series">Series</a>
+      <a href="#books">Three books</a>
+      <a href="#threads">Story threads</a>
+      <a href="#scenes">Scene board</a>
+      <a href="#characters">Characters</a>
+      <a href="#world">World notes</a>
+      <a href="#media">Media</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">Master storyboard · three-book series</p>
+      <h1 id="pageTitle">Garden<br>of Even</h1>
+      <p><strong>BY: S.M. WINTERSTEIN</strong></p>
+      <p class="hero-copy">
+        A speculative saga about invention, divided loyalties, and a future that
+        asks whether fierce competition can make a better world—or only a deeper
+        divide. The story is told through people and events, not a textbook about
+        the future.
+      </p>
+      <div class="meta-row" aria-label="Project details">
+        <span class="pill">Book One: World War Sexes</span>
+        <span class="pill">Book Two: WO[MAN] v WO[MEN]</span>
+        <span class="pill">Book Three: AETHER TIME AETHER GARDEN</span>
+        <span class="pill">Panoramic narrator · AETHER reveal</span>
+        <span class="pill">Development draft</span>
+      </div>
+    </section>
+
+    <p class="notice" role="note">
+      <strong>Fiction notice:</strong> Garden of Even, Virelle Biosciences,
+      SouthNorthStone Biotech, FE[MALE] BC, the political blocs, Roseguard,
+      Ironwake, No Quarter, and AETHER are fictional story elements—not real
+      products, organizations, medical developments, or events.
+    </p>
+
+    <section id="series" class="layout-two" aria-label="Series premise and Virelle visual">
+      <article class="panel">
+        <p class="eyebrow">The premise</p>
+        <h2>A future divided—and still connected</h2>
+        <p>
+          Nations and money no longer organize daily life as they once did. An
+          AI-supported public system helps direct resources toward human needs
+          and useful ideas. The world’s central political contest is between two
+          broad social blocs, associated with women and men. Neither bloc is a
+          single personality: people cross loyalties, challenge their own
+          leaders, and form relationships across the divide.
+        </p>
+        <p>
+          At Virelle Biosciences, scientist Charitie’s work on a fictional
+          enzyme becomes the catalyst for a larger struggle over trust,
+          leadership, and the future. A third-force/bridge thread seeks to keep
+          cooperation possible, while the source materials differ on the role
+          of No Quarter; that conflict remains flagged in World Notes.
+        </p>
+        <p class="mb-0">
+          <strong>Series question:</strong> Can a society compete without
+          turning difference into permanent conflict?
+        </p>
+      </article>
+      <aside class="virelle-art" aria-label="Stylized fictional Virelle lobby placeholder">
+        <div class="virelle-logo">
+          VIRELLE
+          <small>BIOSCIENCES · FICTIONAL STORY SETTING</small>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel" aria-labelledby="pitchTitle">
+      <p class="eyebrow">How the story teaches</p>
+      <h2 id="pitchTitle">Let the reader see the system at work</h2>
+      <p>
+        A case, an election, a scientific result, or a learner’s chosen path can
+        show how the society functions. The scene should stay with the people
+        affected: what they wanted, what changed, and what the change cost.
+        Keep explanations short and attach any necessary rule to an event that
+        makes it matter.
+      </p>
+    </section>
+
+    <section id="books" aria-labelledby="booksTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Series architecture</p>
+          <h2 id="booksTitle">Three books, one unfolding reveal</h2>
+        </div>
+        <p>Working plot connections are marked provisional where the sources leave them open.</p>
+      </div>
+
+      <div class="book-grid">
+        <article class="book-card" id="book-one">
+          <div class="book-top">
+            <div class="book-number">Book One · supplied title</div>
+            <h3>WORLD WAR SEXES</h3>
+          </div>
+          <div class="book-body">
+            <span class="status">Charitie · Virelle · first public clashes</span>
+            <p>
+              Charitie compares testing connected to Virelle with records from
+              her home lab. The result becomes a political flashpoint: Virelle
+              asserts an ownership claim, while the masculine bloc fears what
+              the discovery could mean. Roseguard and Ironwake independently
+              exploit the crisis; No Quarter’s role remains a source conflict
+              to resolve.
+            </p>
+            <ol class="beat-list">
+              <li><strong>Opening rise:</strong> Charitie notices the unexpected pattern and sees a chance to understand her research.</li>
+              <li><strong>First fall:</strong> Virelle asserts an ownership claim as political pressure grows.</li>
+              <li><strong>Recovery:</strong> Charitie and allies seek a clearer account of what the evidence supports.</li>
+              <li><strong>Deeper fall:</strong> a leak or manipulated account makes the discovery a public flashpoint.</li>
+              <li><strong>Final turn / cliffhanger:</strong> evidence from Charitie’s home lab reaches someone else, forcing a choice that carries into Book Two.</li>
+            </ol>
+            <p><strong>Original-base story beats retained:</strong> Virelle demonstration; introduction of the scientist, blocs, and bridge movement; an AI-assisted investigation; evidence that the public story may have been engineered; a hidden signal escapes containment.</p>
+          </div>
+        </article>
+
+        <article class="book-card" id="book-two">
+          <div class="book-top">
+            <div class="book-number">Book Two · supplied title</div>
+            <h3>WO[MAN] v WO[MEN]</h3>
+          </div>
+          <div class="book-body">
+            <span class="status">DNA infrastructure · market · narrator mystery</span>
+            <p>
+              DNA matching becomes a new source of influence. People seek
+              compatibility and desired traits; powerful interests negotiate
+              over access, information, and the future children might have.
+              The identity of the system’s developer remains undecided.
+            </p>
+            <ol class="beat-list">
+              <li><strong>Opening rise:</strong> the matching system promises choices people could not previously make.</li>
+              <li><strong>First fall:</strong> the expanding market reveals unequal access and influence.</li>
+              <li><strong>Recovery:</strong> No Quarter helps people compare claims and protect those affected.</li>
+              <li><strong>Deeper fall:</strong> Charitie’s discovery and the matching system become linked in ways that divide allies.</li>
+              <li><strong>Final turn / cliffhanger:</strong> a detail in the narrator’s account appears to come from the future.</li>
+            </ol>
+            <p><strong>Original-base story beats retained:</strong> the Third Party tries to preserve cooperation; characters uncover transition history; cross-bloc relationships face public pressure; an archive contains a future detail.</p>
+          </div>
+        </article>
+
+        <article class="book-card" id="book-three">
+          <div class="book-top">
+            <div class="book-number">Book Three · supplied title</div>
+            <h3>AETHER TIME AETHER GARDEN</h3>
+          </div>
+          <div class="book-body">
+            <span class="status">Convergence · AETHER reveal · series payoff</span>
+            <p>
+              Charitie’s discovery, the DNA market, bloc rivalry, the debt-era
+              innovator, and the central characters’ arcs converge. The people
+              at the center must decide what kind of future they will create
+              together rather than letting either side claim it outright.
+            </p>
+            <ol class="beat-list">
+              <li><strong>Opening rise:</strong> characters bring the separated evidence and storylines together.</li>
+              <li><strong>First fall:</strong> alliances are tested as each bloc presses for control of the outcome.</li>
+              <li><strong>Recovery:</strong> characters act on verified information and protect people caught in the conflict.</li>
+              <li><strong>Deeper fall:</strong> the old-order history and consequences of new technologies converge in a final crisis.</li>
+              <li><strong>Final turn:</strong> the narrator reveals itself as AETHER, a future AI that sent the books back through the fictional time-transmission discovery.</li>
+            </ol>
+            <p><strong>Original-base story beats retained:</strong> bring the Virelle, political, historical, and relationship threads together; confront domination, separation, or shared responsibility; make the final choice change the meaning of “Even.”</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="plot-band" aria-labelledby="wPlotTitle">
+      <p class="eyebrow">Recommended structure</p>
+      <h2 id="wPlotTitle">Use the W-Plot to shape each book’s emotional movement</h2>
+      <p>
+        Treat the five beats as turning points, not a rulebook. Each book can
+        complete its own arc while handing a new question to the next.
+      </p>
+      <ol class="w-track" aria-label="Five-part W-Plot planning map">
+        <li><strong>1 · Opening rise</strong><span>A clear goal appears; the world seems workable.</span></li>
+        <li><strong>2 · First fall</strong><span>The first serious cost changes the plan.</span></li>
+        <li><strong>3 · Recovery</strong><span>Evidence, allies, or a new approach restore hope.</span></li>
+        <li><strong>4 · Deeper fall</strong><span>A reversal threatens the goal and tests loyalties.</span></li>
+        <li><strong>5 · Final turn</strong><span>A decisive choice resolves this book and opens the next.</span></li>
+      </ol>
+    </section>
+
+    <section id="threads" aria-labelledby="threadsTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">Main story threads</p><h2 id="threadsTitle">One world, braided plotlines</h2></div>
+      </div>
+      <div class="thread-grid">
+        <article class="thread-card">
+          <h3>Charitie, Virelle, and FE[MALE] BC</h3>
+          <p>Charitie’s scientific work and home-lab observations set the central conflict in motion. Virelle’s ownership claim and the political stakes press her to decide how the discovery should be handled.</p>
+        </article>
+        <article class="thread-card">
+          <h3>The enzyme and the blocs</h3>
+          <p>The fictional enzyme’s effect becomes a political flashpoint because people fear it could change who is born and who shapes the future. The story follows individual responses rather than treating a whole bloc as one character.</p>
+        </article>
+        <article class="thread-card">
+          <h3>DNA matching and its market</h3>
+          <p>A system for matching people and designing children around traits becomes a market and a new source of power. Its developer remains provisional until established in the project notes.</p>
+        </article>
+        <article class="thread-card">
+          <h3>The blocs and the bridge</h3>
+          <p>Rival leaders, cross-bloc allies, and the provisional Third Party struggle over the meaning of leadership. Individual characters on every side retain their own motives.</p>
+        </article>
+        <article class="thread-card">
+          <h3>No Quarter and the civic story</h3>
+          <p>The merged outline describes No Quarter as a positive cross-bloc civic network that protects people and verifies information. The original base describes a different role; see the continuity notes before treating either account as final canon.</p>
+        </article>
+        <article class="thread-card">
+          <h3>The debt-era innovator and AETHER</h3>
+          <p>Time-jumps reveal how an innovator disrupted the old order of wealth. The panoramic narrator records details no single witness could have seen, then is revealed in Book Three as AETHER.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="factions" aria-labelledby="factionsTitle">
+      <div class="section-heading"><div><p class="eyebrow">Factions</p><h2 id="factionsTitle">Separate groups, distinct purposes</h2></div></div>
+      <div class="faction-grid">
+        <article class="faction-card rose">
+          <span class="role-label">Fictional militant organization</span>
+          <h3>Roseguard</h3>
+          <p>Claims to defend feminine interests. Roseguard is a distinct organization—not the feminine bloc as a whole.</p>
+        </article>
+        <article class="faction-card iron">
+          <span class="role-label">Fictional militant organization</span>
+          <h3>Ironwake</h3>
+          <p>Claims to defend masculine interests. Ironwake is separate from Roseguard and is not allied with it.</p>
+        </article>
+        <article class="faction-card">
+          <span class="role-label">Cross-bloc civic network · merged outline</span>
+          <h3>No Quarter</h3>
+          <p>The merged outline defines No Quarter as protecting people, checking information, and working across the divide. Its conflicting description in the original base remains a continuity question below.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="characters" aria-labelledby="charactersTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">Master cast index</p><h2 id="charactersTitle">Characters and working roles</h2></div>
+        <p>Names shown as roles are placeholders; connections reflect current storyboard notes.</p>
+      </div>
+      <div class="character-grid">
+        <article class="character-card" id="char-charitie" data-relevance="1 2 3">
+          <span class="role-label">Named protagonist · all books</span>
+          <h3>Charitie</h3>
+          <p>Virelle scientist who also works in her home lab. Her fictional enzyme discovery drives the series; she faces Virelle’s claim and the political consequences of her findings.</p>
+        </article>
+        <article class="character-card" id="char-virelle" data-relevance="1 3">
+          <span class="role-label">Corporate role · placeholder</span>
+          <h3>Virelle research lead</h3>
+          <p>A senior figure who argues for the corporation’s claim to Charitie’s work. Their personal motives and relationship with Charitie are open.</p>
+        </article>
+        <article class="character-card" id="char-no-quarter-coordinator" data-relevance="1 2 3">
+          <span class="role-label">No Quarter · placeholder</span>
+          <h3>Cross-bloc coordinator</h3>
+          <p>Organizes protection and information-checking in the merged outline. Their arc tests how the network responds under pressure.</p>
+        </article>
+        <article class="character-card" id="char-no-quarter-investigator" data-relevance="1 2 3">
+          <span class="role-label">No Quarter · placeholder</span>
+          <h3>Evidence verifier</h3>
+          <p>Helps establish which claims are supported and which are being used to inflame the conflict. Loyalties and methods remain open.</p>
+        </article>
+        <article class="character-card" id="char-feminine-leader" data-relevance="1 2 3">
+          <span class="role-label">Political role · placeholder</span>
+          <h3>Feminine-bloc leader</h3>
+          <p>A political figure navigating public expectations and the consequences of Charitie’s discovery. Individual goals and history remain open.</p>
+        </article>
+        <article class="character-card" id="char-masculine-delegate" data-relevance="1 2 3">
+          <span class="role-label">Political role · placeholder</span>
+          <h3>Masculine-bloc delegate</h3>
+          <p>A representative concerned about the future and the effects of the discovery. This character should be more than a spokesperson for a bloc.</p>
+        </article>
+        <article class="character-card" id="char-roseguard" data-relevance="1 2 3">
+          <span class="role-label">Roseguard · placeholder</span>
+          <h3>Roseguard organizer</h3>
+          <p>An individual member of the militant organization. Their choices belong to them, not to the entire feminine bloc.</p>
+        </article>
+        <article class="character-card" id="char-ironwake" data-relevance="1 2 3">
+          <span class="role-label">Ironwake · placeholder</span>
+          <h3>Ironwake organizer</h3>
+          <p>An individual member of the separate militant organization. Ironwake and Roseguard remain non-allied groups.</p>
+        </article>
+        <article class="character-card" id="char-matchmaker" data-relevance="2 3">
+          <span class="role-label">DNA infrastructure · placeholder</span>
+          <h3>DNA-match system developer</h3>
+          <p>The individual or team behind the DNA-matching infrastructure. Which bloc or organization developed it remains undecided.</p>
+        </article>
+        <article class="character-card" id="char-innovator" data-relevance="1 2 3">
+          <span class="role-label">Historical thread · placeholder</span>
+          <h3>Debt-era innovator</h3>
+          <p>A historical figure whose financial campaign disrupts the old order of wealth. The story returns to this person through time-jumps and records.</p>
+        </article>
+        <article class="character-card" id="char-cross-bloc" data-relevance="1 2 3">
+          <span class="role-label">Relationship thread · placeholder</span>
+          <h3>Cross-bloc ally</h3>
+          <p>A character whose loyalties or relationships cross the divide and create personal stakes within the larger political conflict.</p>
+        </article>
+        <article class="character-card" id="char-learner" data-relevance="2">
+          <span class="role-label">Education thread · placeholder</span>
+          <h3>Learner</h3>
+          <p>A young learner follows a real interest, finds a path through information, and changes direction after testing an idea.</p>
+        </article>
+        <article class="character-card" id="char-aether" data-relevance="2 3">
+          <span class="role-label">Narrator · reveal in Book Three</span>
+          <h3>AETHER</h3>
+          <p>The panoramic narrator, ultimately revealed as a future AI that sent the books back in time within the fictional world.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scenes" aria-labelledby="scenesTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">Master scene board</p><h2 id="scenesTitle">Key moments across the trilogy</h2></div>
+        <p>Search or filter scenes by book.</p>
+      </div>
+      <div class="controls" role="search">
+        <label class="visually-hidden" for="sceneSearch">Search scene cards</label>
+        <input id="sceneSearch" type="search" placeholder="Search scenes, roles, or story threads…">
+        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All books</button>
+        <button class="filter-button" type="button" data-filter="1">Book One</button>
+        <button class="filter-button" type="button" data-filter="2">Book Two</button>
+        <button class="filter-button" type="button" data-filter="3">Book Three</button>
+      </div>
+      <div class="scene-grid" id="sceneGrid">
+        <article class="scene-card" data-book="1"><div class="scene-meta"><span>Book One</span><span>Opening image</span><span>Virelle</span></div><h3>The result before the announcement</h3><p>Charitie sees the test result first. Rival delegations wait beyond the lobby glass to claim what it means. She must decide what to disclose.</p></article>
+        <article class="scene-card" data-book="1"><div class="scene-meta"><span>Book One</span><span>Justice thread</span><span>AI in action</span></div><h3>A case reaches its answer</h3><p>A public incident appears to implicate one bloc. An AI-assisted investigation establishes what happened; the human scene focuses on whether people trust the finding.</p></article>
+        <article class="scene-card" data-book="1"><div class="scene-meta"><span>Book One</span><span>Historical thread</span><span>Transition era</span></div><h3>The innovator’s public victory</h3><p>A later character studies a record of the debt-era campaign and sees both its intended transformation and its concentration of power.</p></article>
+        <article class="scene-card" data-book="1"><div class="scene-meta"><span>Book One</span><span>Cliffhanger</span><span>Home lab</span></div><h3>The evidence has a cost</h3><p>A record from Charitie’s home lab reaches someone outside her circle. She must decide whether revealing it will protect people or place them at risk.</p></article>
+        <article class="scene-card" data-book="2"><div class="scene-meta"><span>Book Two</span><span>Opening rise</span><span>DNA matching</span></div><h3>The market for a match</h3><p>The matching infrastructure becomes a new center of influence. A negotiation shows what it means for people whose future choices are being matched or priced.</p></article>
+        <article class="scene-card" data-book="2"><div class="scene-meta"><span>Book Two</span><span>History</span><span>Debt era</span></div><h3>A fragment from the old order</h3><p>A time-jump returns to the innovator’s campaign and reveals another piece of how the old order of wealth was disrupted.</p></article>
+        <article class="scene-card" data-book="2"><div class="scene-meta"><span>Book Two</span><span>Narrator clue</span><span>Archive</span></div><h3>The archive knows too much</h3><p>A detail appears in the account before the characters have recorded it. It is easy to dismiss—and hard to forget.</p></article>
+        <article class="scene-card" data-book="2"><div class="scene-meta"><span>Book Two</span><span>Education thread</span><span>Self-directed</span></div><h3>A learner chooses the next question</h3><p>A young learner follows an interest, tests an idea, and changes direction, with guidance that does not become a policy lecture.</p></article>
+        <article class="scene-card" data-book="3"><div class="scene-meta"><span>Book Three</span><span>Convergence</span><span>Charitie</span></div><h3>The threads meet</h3><p>Charitie, No Quarter, and the other central characters bring the biotech, matching system, and historical story into one conflict.</p></article>
+        <article class="scene-card" data-book="3"><div class="scene-meta"><span>Book Three</span><span>Cross-bloc ties</span><span>Loyalties</span></div><h3>Loyalties are tested</h3><p>The blocs demand clear allegiance. Characters with ties across the divide decide what they will protect and what they are willing to risk.</p></article>
+        <article class="scene-card" data-book="3"><div class="scene-meta"><span>Book Three</span><span>Final crisis</span><span>Shared future</span></div><h3>The future cannot be claimed by one side</h3><p>The central characters face the consequences of Charitie’s discovery and the DNA market. The old debt-era history returns with a final cost.</p></article>
+        <article class="scene-card" data-book="3"><div class="scene-meta"><span>Book Three</span><span>Reveal</span><span>AETHER</span></div><h3>The observer gives its name</h3><p>The narrator reveals itself as AETHER, the future AI that sent the books back through the series’ fictional time-transmission discovery.</p></article>
+        <article class="scene-card" data-book="3"><div class="scene-meta"><span>Book Three</span><span>Resolution</span><span>Garden of Even</span></div><h3>The title becomes an action</h3><p>The ending gives “Even” its story-specific meaning through a visible choice, a changed relationship, or a shared creation—not a final explanatory speech.</p></article>
+      </div>
+      <p id="emptySearch" class="notice" hidden>No matching scene cards.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="povTitle">
+      <div class="section-heading mt-0">
+        <div><p class="eyebrow">Narrative voice</p><h2 id="povTitle">Three POV tests for the same moment</h2></div>
+      </div>
+      <p>Recommended: panoramic, observant narration that can move across time, paired with occasional close focus on a character. These samples use role placeholders and are experiments, not locked prose.</p>
+      <div class="pov-sampler">
+        <article class="pov-card"><h3>Panoramic / future narrator</h3><blockquote>The Virelle lab refused to celebrate. Behind the glass, both delegations waited for the result to belong to them. The scientist read it again. It belonged to neither.</blockquote></article>
+        <article class="pov-card"><h3>Close third / scientist</h3><blockquote>The green light held. She checked the reading again. Beyond the glass, the visitors had stopped whispering. She had the answer; she did not yet know what it would cost to say it aloud.</blockquote></article>
+        <article class="pov-card"><h3>Archive / mystery frame</h3><blockquote>PUBLIC DEMONSTRATION: 09:00. Result recorded: 08:42. Announcement delayed. Reason: withheld. The official archive did not say who made that choice.</blockquote></article>
+      </div>
+    </section>
+
+    <section id="world" class="panel" aria-labelledby="worldTitle">
+      <p class="eyebrow">Continuity notes</p>
+      <h2 id="worldTitle">World rules and open story decisions</h2>
+      <p>These are planning questions, not exposition to put in the novel. Once settled, the story can show the rules through scenes.</p>
+      <div id="storyAccordion">
+        <h3>Political blocs and belonging</h3>
+        <div><p>Define how affiliation works, how people choose or change it, how elections operate, and how characters outside the two dominant blocs have voice and agency. Avoid making either bloc a single moral type.</p></div>
+
+        <h3>FE[MALE] BC and Charitie’s discovery</h3>
+        <div><p>Confirm what the fictional technology does, what Charitie discovers, and what changes for specific characters. Keep medical claims clearly within the fictional setting. The source leaves open whether the enzyme arose within FE[MALE] BC research or as a separate home-lab project.</p></div>
+
+        <h3>No Quarter and the Third Party · source conflict</h3>
+        <div><p>The original base describes a third force trying to preserve cooperation and No Quarter manipulating events toward blame. The merged outline instead describes No Quarter as a positive cross-bloc civic network and separately names Roseguard and Ironwake as militant groups. Both descriptions are retained here; the author must resolve the intended relationship before either version is treated as final canon.</p></div>
+
+        <h3>Roseguard and Ironwake</h3>
+        <div><p>The merged outline identifies them as separate, non-allied fictional militant organizations. Confirm how they relate to the earlier bridge / Third Party material before drafting the final faction map.</p></div>
+
+        <h3>DNA infrastructure developer</h3>
+        <div><p>The bloc, organization, or individual that developed the DNA-matching system has not yet been selected.</p></div>
+
+        <h3>Transition-era debt story</h3>
+        <div><p>Decide what the innovator’s campaign changes, who is affected, and how the later society remembers it. The narrative can depict the mechanism and consequences without turning it into a real-world playbook.</p></div>
+
+        <h3>XXYX classification and book titles</h3>
+        <div><p>The source notes mention XXYX categories, but definitions need confirmation before they become canon. The Matchmakers and AETHER: The Garden Beyond appeared as working titles in one outline; the supplied merged index gives Book Two and Book Three the titles shown above. Confirm title status during story development.</p></div>
+
+        <h3>AETHER, time jumps, and the final reveal</h3>
+        <div><p>Choose what evidence readers can notice before the reveal and what remains mysterious. The backward transmission is a fictional rule of this series, not a real-world claim about data speed or time travel.</p></div>
+      </div>
+    </section>
+
+    <section id="virelle" class="panel virelle-panel" aria-labelledby="virelleTitle">
+      <p class="eyebrow">Virelle Biotech · indigo #120467 · magenta #FF00FF</p>
+      <h2 id="virelleTitle">Virelle Biotech</h2>
+      <p>Supplied storyboard images include the corporation headquarters, FE[MALE] BC project, and SEXYXY public-facing app.</p>
+      <p><strong>Projects:</strong> FE[MALE] BC (birth control) and VIRELLE LUMA (DNA matching). <strong>Public-facing app:</strong> SEXYXY.</p>
+      <div class="asset-row">
+        <figure class="asset-tile"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000001.jpeg" alt="Virelle Biotech corporation headquarters" loading="lazy"></a><figcaption>Corporation headquarters · 10000001.jpeg</figcaption></figure>
+        <figure class="asset-tile"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000002.jpeg" alt="Virelle FE[MALE] BC project" loading="lazy"></a><figcaption>FE[MALE] BC · 10000002.jpeg</figcaption></figure>
+        <figure class="asset-tile"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000003.jpeg" alt="Virelle SEXYXY public-facing app" loading="lazy"></a><figcaption>SEXYXY app · 10000003.jpeg</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="southnorthstone" class="panel southnorthstone-panel" aria-labelledby="southnorthstoneTitle">
+      <p class="eyebrow">SouthNorthStone Biotech · navy · steel · graphite</p>
+      <h2 id="southnorthstoneTitle">SouthNorthStone Biotech</h2>
+      <p>Supplied storyboard images are shown with a dark navy, graphite, and steel visual treatment.</p>
+      <p><strong>Projects:</strong> DUALIS (birth control) and AXIOM MATCH (DNA infrastructure). <strong>Public-facing app:</strong> NORTHLINE. AXIOM MATCH and DUALIS IP are licensed through Virelle Biotech.</p>
+      <div class="asset-row">
+        <figure class="asset-tile"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000006.jpeg" alt="SouthNorthStone Biotech image 10000006" loading="lazy"></a><figcaption>SouthNorthStone · 10000006.jpeg</figcaption></figure>
+        <figure class="asset-tile"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000007.jpeg" alt="SouthNorthStone Biotech image 10000007" loading="lazy"></a><figcaption>SouthNorthStone · 10000007.jpeg</figcaption></figure>
+        <figure class="asset-tile"><a href="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg" target="_blank" rel="noopener"><img src="https://aisteins.github.io/www/gardenofeven/storyboard/images/10000008.jpeg" alt="SouthNorthStone Biotech image 10000008" loading="lazy"></a><figcaption>SouthNorthStone · 10000008.jpeg</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="gallery" aria-labelledby="galleryTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">Storyboard image library</p><h2 id="galleryTitle">All supplied images</h2></div>
+        <p>Select an image to open it in a new tab.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section id="media" class="panel media-panel" aria-labelledby="mediaTitle">
+      <div>
+        <p class="eyebrow">Media shelf</p>
+        <h2 id="mediaTitle">Storyboard image, video, and audio slots</h2>
+        <p>Artwork and video sources can be added when approved assets and stable project-relative paths are available.</p>
+        <p class="fictional-clue"><strong>Clue policy:</strong> Any interactive clue on this page should be identified as part of the fictional work. Do not present invented institutions or events as real.</p>
+        <p><a class="btn btn-outline-primary" href="videos.html">Open the video storyboard page</a></p>
+      </div>
+      <div class="media-placeholder">
+        <div><strong>Artwork / trailer placeholder</strong><span>No video source has been supplied.</span></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="resourcesTitle">
+      <p class="eyebrow">Development resources</p>
+      <h2 id="resourcesTitle">Libraries and references</h2>
+      <p>Bootstrap, jQuery, jQuery UI, Sizzle, and Video.js are linked for front-end development. Bootstrap’s bundle already contains Popper; loading Popper separately would duplicate it.</p>
+      <p><a href="https://w3c.github.io/w3c-api/" target="_blank" rel="noopener">W3C API documentation</a> — documentation link only. It is not a storyboard content feed.</p>
+      <!-- Node.js is optional server-side tooling. It cannot be included as a browser script. -->
+      <!-- Sizzle is linked separately because requested; jQuery also contains selector-engine functionality, so this is redundant by design. -->
+    </section>
+
+    <footer>
+      <p><strong>GARDEN OF EVEN · MASTER STORYBOARD</strong></p>
+      <p>Development document for WINTERSTEIN IP. Names shown as roles are placeholders. This project and its in-world organizations, products, technologies, and events are fictional.</p>
+      <p>Fictional setting and promotional materials should be clearly identified as fiction. Book-specific storyboard pages may be linked here as they are created.</p>
+      <nav class="footer-links" aria-label="Legal and project links">
+        <button type="button" data-bs-toggle="modal" data-bs-target="#tosModal">Terms of Service</button>
+        <button type="button" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy</button>
+        <a href="videos.html">Videos</a>
+      </nav>
+    </footer>
+  </main>
+
+  <!-- Sticky character navigation: original quick links plus master directory dropdown. -->
+  <nav class="bottom-bar" aria-label="Character navigation">
+    <span class="bar-label">Characters</span>
+    <div class="character-nav" aria-label="Main character links">
+      <a class="nav-button" href="#char-charitie">Charitie</a>
+      <a class="nav-button" href="#char-virelle">Virelle lead</a>
+      <a class="nav-button" href="#char-no-quarter-coordinator">No Quarter</a>
+      <a class="nav-button" href="#char-cross-bloc">Cross-bloc ally</a>
+      <a class="nav-button" href="#char-aether">AETHER</a>
+    </div>
+    <details class="character-directory-menu">
+      <summary>All characters ▾</summary>
+      <div class="directory-dropdown" aria-label="Master character list and connections">
+        <a href="#char-charitie">Charitie<small>Virelle scientist · enzyme discovery · all books</small></a>
+        <a href="#char-virelle">Virelle research lead<small>Corporate ownership claim · personal ties open</small></a>
+        <a href="#char-no-quarter-coordinator">Cross-bloc coordinator<small>No Quarter · protection and information-checking in merged outline</small></a>
+        <a href="#char-no-quarter-investigator">Evidence verifier<small>No Quarter · checks competing claims</small></a>
+        <a href="#char-feminine-leader">Feminine-bloc leader<small>Political consequences of the discovery</small></a>
+        <a href="#char-masculine-delegate">Masculine-bloc delegate<small>Political consequences of the discovery</small></a>
+        <a href="#char-roseguard">Roseguard organizer<small>Separate fictional militant organization</small></a>
+        <a href="#char-ironwake">Ironwake organizer<small>Separate, non-allied fictional militant organization</small></a>
+        <a href="#char-matchmaker">DNA-match system developer<small>Developer identity undecided</small></a>
+        <a href="#char-innovator">Debt-era innovator<small>Historical thread · old order of wealth</small></a>
+        <a href="#char-cross-bloc">Cross-bloc ally<small>Relationship thread · ties across the divide</small></a>
+        <a href="#char-learner">Learner<small>Book Two education thread</small></a>
+        <a href="#char-aether">AETHER<small>Panoramic narrator · reveal in Book Three</small></a>
+      </div>
+    </details>
+  </nav>
+
+  <!-- Placeholder content lives in separate files and is displayed in modal frames. -->
+  <div class="modal fade" id="tosModal" tabindex="-1" aria-labelledby="tosModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="tosModalTitle">Terms of Service</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-placeholder-note">Placeholder only. Replace with approved Terms of Service text before publication.</p>
+          <iframe class="modal-iframe" src="tos.html" title="Terms of Service placeholder"></iframe>
+          <p><a href="tos.html">Open the Terms of Service page</a> if the modal content does not load.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="privacyModalTitle">Privacy</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-placeholder-note">Placeholder only. Replace with approved Privacy text before publication.</p>
+          <iframe class="modal-iframe" src="privacy.html" title="Privacy placeholder"></iframe>
+          <p><a href="privacy.html">Open the Privacy page</a> if the modal content does not load.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" class="back-top" type="button" aria-label="Back to top">↑</button>
+
+  <!-- Load dependencies in order: jQuery first, then jQuery UI.
+       jQuery UI 1.14.2 documents compatibility through jQuery 4.0. -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.min.js"></script>
+
+  <!-- Sizzle is included separately at the user's request. This duplicates
+       selector-engine functionality already provided through jQuery. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sizzle/2.3.10/sizzle.min.js"></script>
+
+  <!-- Bootstrap bundle includes Popper; do not add another Popper script. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+          crossorigin="anonymous"></script>
+
+  <!-- Video.js v10 is modular and not the old global videojs() API.
+       This makes the requested version available; videos.html is the player page. -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@videojs/cdn@10.9.0/video.js"></script>
+
+  <script>
+    "use strict";
+
+    $(function () {
+      $("#storyAccordion").accordion({
+        heightStyle: "content",
+        collapsible: true,
+        active: false
+      });
+
+      let activeBookFilter = "all";
+
+      function filterScenes() {
+        const query = ($("#sceneSearch").val() || "").trim().toLowerCase();
+        let visibleCount = 0;
+
+        $("#sceneGrid .scene-card").each(function () {
+          const card = $(this);
+          const matchesBook =
+            activeBookFilter === "all" ||
+            card.attr("data-book") === activeBookFilter;
+          const matchesText =
+            !query || card.text().toLowerCase().includes(query);
+          const show = matchesBook && matchesText;
+
+          card.prop("hidden", !show);
+          if (show) visibleCount += 1;
+        });
+
+        $("#emptySearch").prop("hidden", visibleCount !== 0);
+      }
+
+      $(".filter-button").on("click", function () {
+        activeBookFilter = String($(this).data("filter"));
+        $(".filter-button").attr("aria-pressed", "false");
+        $(this).attr("aria-pressed", "true");
+        filterScenes();
+      });
+
+      $("#sceneSearch").on("input", filterScenes);
+
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", function () {
+        backToTop.classList.toggle("visible", window.scrollY > 500);
+      }, { passive: true });
+
+      backToTop.addEventListener("click", function () {
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth"
+        });
+      });
+
+      document.querySelectorAll('.topnav a[href^="#"], .character-nav a[href^="#"], .directory-dropdown a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function () {
+          const menu = document.querySelector(".character-directory-menu");
+          if (menu) menu.open = false;
+        });
+      });
+
+      const imageBase =
+        "https://aisteins.github.io/www/gardenofeven/storyboard/images/";
+      const imageFiles = [
+        "10000001.jpeg", "10000002.jpeg", "10000003.jpeg", "10000004.jpeg",
+        "10000005.jpeg", "10000006.jpeg", "10000007.jpeg", "10000008.jpeg",
+        "10000009.jpeg", "10000010.jpeg", "10000011.jpeg", "10000012.jpeg",
+        "10000013.jpeg", "10000014.jpeg", "10000015.jpeg", "10000016.jpeg",
+        "10000017.jpeg", "10000018.jpeg", "10000019.jpeg", "10000020.jpeg"
+      ];
+
+      const gallery = document.getElementById("galleryGrid");
+
+      imageFiles.forEach(function (file) {
+        const figure = document.createElement("figure");
+        figure.className = "image-card";
+
+        const link = document.createElement("a");
+        const imageUrl = imageBase + file;
+        link.href = imageUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute("aria-label", "Open image " + file);
+
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = "Garden of Even storyboard image " + file;
+        image.loading = "lazy";
+
+        const caption = document.createElement("figcaption");
+        caption.textContent = file;
+
+        image.addEventListener("error", function () {
+          image.alt = "Image file not found: " + file;
+          caption.textContent =
+            file + " · file not found; check its name and folder";
+        });
+
+        link.append(image, caption);
+        figure.appendChild(link);
+        gallery.appendChild(figure);
+      });
+    });
+  </script>
+</body>
+</html>
