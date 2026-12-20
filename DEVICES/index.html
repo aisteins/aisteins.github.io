@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Personal support dashboard for the Medion Akoya S4216, MX Linux, Windows 11, and XGODY Android devices.">
+  <meta name="author" content="Taxpayer">
+  <title>Device Support Desk — Version 1.0.000</title>
+
+  <!-- Bootstrap 5.3.9 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+        crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+  <!-- jQuery UI -->
+  <link href="https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css"
+        rel="stylesheet">
+
+  <style>
+    :root {
+      --nav-height: 58px;
+      --ink: #1d2939;
+      --muted: #667085;
+      --line: #d8dee8;
+      --paper: #f5f7fb;
+      --card: #fff;
+      --blue: #135bb5;
+      --blue-dark: #0a3e80;
+      --warn-bg: #fff5d6;
+      --warn-border: #e4a700;
+      --green-bg: #eaf7ef;
+      --red-bg: #fff0ef;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--nav-height);
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 1rem;
+      line-height: 1.58;
+    }
+    main { flex: 1 0 auto; }
+    footer { flex-shrink: 0; }
+    .navbar { min-height: var(--nav-height); }
+    .navbar-brand { font-weight: 700; letter-spacing: .02em; }
+    .navbar-nav .nav-link { font-weight: 600; }
+    .page-wrap { max-width: 1180px; }
+    .hero {
+      color: white;
+      background: linear-gradient(120deg, #0b3a70, #1768b6);
+      border-radius: 0 0 1.25rem 1.25rem;
+    }
+    .hero a { color: #fff; }
+    .section-card, .device-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      box-shadow: 0 2px 10px rgba(16, 24, 40, .04);
+    }
+    .section-card { padding: 1.25rem; margin-bottom: 1.25rem; }
+    .device-card { padding: 1rem; height: 100%; }
+    .section-title { border-bottom: 1px solid var(--line); padding-bottom: .65rem; margin-bottom: 1rem; }
+    .eyebrow { color: #c9e3ff; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; }
+    .badge-soft { background: #e8f1ff; color: #104a91; border: 1px solid #c9dcfa; }
+    .badge-risk { background: #ffebeb; color: #8a1c1c; border: 1px solid #f3b6b6; }
+    .badge-good { background: #e4f6eb; color: #17653b; border: 1px solid #b6e1c5; }
+    .callout {
+      border-left: 5px solid var(--warn-border);
+      background: var(--warn-bg);
+      border-radius: .4rem;
+      padding: 1rem 1.1rem;
+    }
+    .callout-danger {
+      border-left-color: #bd2c22;
+      background: var(--red-bg);
+    }
+    .callout-success {
+      border-left-color: #21834b;
+      background: var(--green-bg);
+    }
+    .mono, code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    code { color: #8c2c57; overflow-wrap: anywhere; }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #eff6ff;
+      background: #101828;
+      border-radius: .6rem;
+      padding: 1rem;
+      margin-bottom: .7rem;
+    }
+    .small-muted { color: var(--muted); font-size: .92rem; }
+    .table th { background: #edf3fb; }
+    .source-list li { margin-bottom: .55rem; overflow-wrap: anywhere; }
+    .section-anchor { scroll-margin-top: 82px; }
+    .quick-nav a { margin: .2rem .35rem .2rem 0; }
+    .bios-tab {
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: .45rem;
+      padding: .45rem .75rem;
+      font-weight: 600;
+      color: #174b85;
+      text-decoration: none;
+    }
+    .bios-tab:hover, .bios-tab:focus { background: #e8f1ff; }
+    .check-row { padding: .45rem 0; border-bottom: 1px dashed var(--line); }
+    .check-row:last-child { border-bottom: 0; }
+    .sticky-subnav {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 1010;
+      background: rgba(245,247,251,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .top-button {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 1050;
+      display: none;
+    }
+    .top-button.visible { display: inline-flex; }
+    .footer-link { color: #d7eaff; }
+    .footer-link:hover { color: white; }
+    @media (max-width: 575px) {
+      body { font-size: .97rem; }
+      .hero { border-radius: 0; }
+      .section-card { padding: 1rem; }
+    }
+    @media print {
+      body { padding-top: 0; background: white; }
+      .navbar, .sticky-subnav, .top-button, .no-print, footer { display: none !important; }
+      .section-card, .device-card { box-shadow: none; break-inside: avoid; }
+      a { color: #000; text-decoration: underline; }
+    }
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" aria-label="Main navigation">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#top"><i class="bi bi-tools"></i> Device Support Desk</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mainNav" aria-controls="mainNav"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#priority">Priority</a></li>
+        <li class="nav-item"><a class="nav-link" href="#laptop">Laptop</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bios">BIOS</a></li>
+        <li class="nav-item"><a class="nav-link" href="#windows-linux">Windows &amp; MX</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tablet">Tablet</a></li>
+        <li class="nav-item"><a class="nav-link" href="#phone">Phone</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sources">Sources</a></li>
+      </ul>
+      <form class="d-flex" role="search" onsubmit="return false">
+        <label class="visually-hidden" for="pageSearch">Search this page</label>
+        <input id="pageSearch" class="form-control form-control-sm" type="search"
+               placeholder="Search this page…" aria-label="Search this page">
+      </form>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero py-4 py-lg-5">
+  <div class="container page-wrap">
+    <div class="eyebrow mb-2">Personal equipment reference • Version 1.0.000</div>
+    <h1 class="display-6 fw-bold">Device Support Desk</h1>
+    <p class="lead mb-3">
+      A single-page reference for the Medion Akoya S4216, its two internal drives,
+      Windows 11 Pro, MX Linux 25.3, and the XGODY Android devices.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+      <span class="badge text-bg-light">Last research review: 20 December 2026</span>
+      <span class="badge text-bg-warning text-dark">Firmware guidance is read-only unless explicitly stated</span>
+      <span class="badge text-bg-info text-dark">CDN libraries require internet access</span>
+    </div>
+  </div>
+</header>
+
+<div class="sticky-subnav no-print">
+  <div class="container page-wrap py-2 quick-nav d-flex flex-wrap">
+    <a class="btn btn-sm btn-outline-primary" href="#recovery">Boot &amp; data recovery</a>
+    <a class="btn btn-sm btn-outline-primary" href="#bios-tabs">Six BIOS tabs</a>
+    <a class="btn btn-sm btn-outline-primary" href="#secure-boot">Secure Boot keys</a>
+    <a class="btn btn-sm btn-outline-primary" href="#device-care">Maintenance checklist</a>
+  </div>
+</div>
+
+<main>
+<div class="container page-wrap py-4">
+
+  <section id="priority" class="section-card section-anchor">
+    <h2 class="section-title"><i class="bi bi-exclamation-triangle-fill text-warning"></i> Current priority: recover Windows and protect C:\IDE</h2>
+    <div class="callout callout-danger mb-3">
+      <strong>Do not reset Windows, initialize either drive, format a partition, or change Secure Boot keys yet.</strong>
+      Your `C:\IDE` folder is important, there is no verified backup, and Windows currently does not appear as a firmware boot option. A reset cannot be trusted to preserve that custom folder. First try a non-destructive Windows boot and recovery path.
+    </div>
+    <ol>
+      <li><strong>Record the current firmware settings.</strong> Photograph the Main, Advanced, Security, Boot, and Save &amp; Exit pages before changing anything.</li>
+      <li><strong>Do not change SATA mode.</strong> Keep the current setting (for example, AHCI/RAID/Intel Rapid Start if shown). Changing it can make an existing Windows installation fail to boot.</li>
+      <li><strong>Try the GRUB UEFI chainload commands below.</strong> They locate the Microsoft EFI boot manager instead of assuming it is on the Windows C: partition.</li>
+      <li><strong>If Windows starts, copy the irreplaceable files first.</strong> A partial backup of unique project/source/configuration files is better than repeatedly trying a full-folder copy that freezes.</li>
+      <li><strong>If firmware cannot find the Windows EFI loader, stop before reset.</strong> Use a Windows recovery/installation USB or get help recovering files from the Apacer drive. Do not use repair commands that write to the disk until the important data is recovered or you accept the risk.</li>
+    </ol>
+    <p class="small-muted mb-0">
+      Your reported BIOS setup entry key is <kbd>F2</kbd>. Firmware boot-option names and exact menu behavior vary by firmware version; the generic menu descriptions below are not a substitute for a photograph of each option.
+    </p>
+  </section>
+
+  <section id="laptop" class="section-card section-anchor searchable">
+    <h2 class="section-title"><i class="bi bi-laptop"></i> Laptop: Medion Akoya S4216</h2>
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="device-card">
+          <h3 class="h5">Identity and observed BIOS data</h3>
+          <ul class="mb-0">
+            <li>Model: <strong>Medion Akoya S4216</strong></li>
+            <li>Model/MD: <strong>MD99080</strong></li>
+            <li>MSN: <strong>30014784</strong></li>
+            <li>Firmware interface: Aptio Setup Utility, American Megatrends Inc.</li>
+            <li>BIOS version shown: <strong>507</strong> (recorded exactly as reported; do not reinterpret as 5.07 unless the screen says so).</li>
+            <li>System firmware version shown: <strong>2.151227</strong></li>
+            <li>CPU: Intel Core i3-3217U, 1.80 GHz (BIOS display reportedly shows about 1800 MHz).</li>
+            <li>Installed memory shown by firmware: <strong>8192 MB (8 GB)</strong>.</li>
+            <li>Integrated graphics: Intel HD Graphics 4000, per Intel’s processor specification.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="device-card">
+          <h3 class="h5">Your internal SATA devices</h3>
+          <ul>
+            <li><strong>Serial ATA Port 0:</strong> Apacer AS350, 512 GB — reported as the Windows 11 Pro drive.</li>
+            <li><strong>Serial ATA Port 1:</strong> Samsung MZMPC032HBCD-00000, 32 GB — reported as the MX Linux drive.</li>
+          </ul>
+          <p>
+            The Samsung model number is associated with a 32 GB SATA mSATA SSD. The S4216 manual also describes an optional mSATA drive. Treat the firmware’s port listing as hardware detection, not proof of which disk contains the EFI boot files or which disk GRUB calls `hd0`.
+          </p>
+          <p class="mb-0">
+            “C:” is Windows’ drive-letter name. GRUB’s `hd0,gpt2` is its own disk/partition notation. The Windows EFI boot file normally lives on an EFI System Partition, separate from the Windows C: partition.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-info mt-3 mb-0">
+      <strong>Hardware limits:</strong> Intel lists the i3-3217U as a discontinued, 2012-era processor. It supports 64-bit processing and lists up to 32 GB memory at the CPU level, but that CPU maximum does not establish the laptop’s supported RAM maximum. The laptop currently reports 8 GB; verify the exact S4216 board and memory configuration before buying RAM.
+    </div>
+  </section>
+
+  <section id="recovery" class="section-card section-anchor searchable">
+    <h2 class="section-title"><i class="bi bi-arrow-repeat"></i> Boot and file-recovery procedure</h2>
+    <h3 class="h5">A. Attempt Windows from GRUB (UEFI mode only)</h3>
+    <p>
+      At the GRUB menu press <kbd>c</kbd>, then enter each command separately. This searches the visible filesystems for Microsoft’s EFI loader; it does not assume that the Windows EFI System Partition is `hd0,gpt1`.
+    </p>
+    <pre><code>insmod part_gpt
+insmod fat
+insmod chain
+search --no-floppy --file --set=root /EFI/Microsoft/Boot/bootmgfw.efi
+chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+boot</code></pre>
+    <ul>
+      <li><strong>Boots Windows:</strong> prioritize copying essential IDE projects and other unique files. Do not start with a reset.</li>
+      <li><strong>“File not found”:</strong> GRUB did not locate the Microsoft loader. The EFI partition may be on another disk, the loader may be missing, or GRUB may not see the relevant filesystem.</li>
+      <li><strong>Chainloader/EFI error:</strong> GRUB may have been started in legacy mode or may lack the required module. Do not switch CSM/UEFI modes blindly; that can make both operating systems harder to boot.</li>
+      <li><strong>Windows Boot Manager appears in the F2 firmware boot page:</strong> select it as a one-time override if offered. If you change boot priority, note the original order and restore it later if needed.</li>
+    </ul>
+
+    <h3 class="h5 mt-4">B. If MX reaches a black screen with a blinking cursor</h3>
+    <ol>
+      <li>At the black screen, try <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F2</kbd> or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F3</kbd> to request a text console. Some laptops require <kbd>Fn</kbd> as well.</li>
+      <li>If a text login appears, sign in with the MX user account. Do not run installer, partition, formatting, or boot-repair tools while the Windows data is the priority.</li>
+      <li>Record the exact text shown. A console login is useful for diagnostics, but a black screen by itself does not identify the cause.</li>
+      <li>If the display remains inaccessible, restart and try the GRUB command above. Avoid repeated power interruptions during disk activity.</li>
+    </ol>
+
+    <h3 class="h5 mt-4">C. When a full backup will not fit</h3>
+    <p>
+      A backup destination must have enough free space for the files you choose. If no device can hold all of `C:\IDE`, make a priority list: source/project files, documents, custom configuration, license files, and anything you cannot re-download or recreate. Exclude generated build folders, caches, temporary files, and installers only when you know they can be regenerated or obtained again.
+    </p>
+    <p>
+      If Windows boots, use Windows File Explorer or Windows `robocopy` rather than the live Linux copy that froze. A restartable copy can reduce disruption, but it cannot solve a destination-capacity problem:
+    </p>
+    <pre><code>robocopy "C:\IDE\Projects" "E:\IDE-backup\Projects" /E /Z /R:1 /W:2 /LOG:"%USERPROFILE%\Desktop\IDE-copy.log"</code></pre>
+    <p class="small-muted">
+      Replace `E:` and the source subfolder with the actual destination and most important folder. Check the log and open copied files before relying on the copy. If the Apacer drive clicks, disappears, reports read errors, or repeatedly freezes during reads, minimize further attempts and consider professional recovery.
+    </p>
+  </section>
+
+  <section id="bios" class="section-card section-anchor searchable">
+    <h2 class="section-title"><i class="bi bi-cpu"></i> Aptio Setup Utility: the six tabs you reported</h2>
+    <p>
+      You reported six horizontal tabs: <strong>Main, Advanced, Security, Boot, Save &amp; Exit</strong> and a Secure Boot/key-management area. The exact option names and behavior can vary. The following is a safe orientation guide, not a claim that every listed item exists in your firmware.
+    </p>
+    <nav id="bios-tabs" class="d-flex flex-wrap gap-2 mb-3" aria-label="BIOS tab links">
+      <a class="bios-tab" href="#bios-main">Main</a>
+      <a class="bios-tab" href="#bios-advanced">Advanced</a>
+      <a class="bios-tab" href="#bios-security">Security</a>
+      <a class="bios-tab" href="#bios-boot">Boot</a>
+      <a class="bios-tab" href="#secure-boot">Secure Boot / Key Management</a>
+      <a class="bios-tab" href="#bios-exit">Save &amp; Exit</a>
+    </nav>
+
+    <article id="bios-main" class="mb-4">
+      <h3 class="h5">1. Main</h3>
+      <p>Usually displays date/time, BIOS/EC/ME firmware identifiers, CPU name and speed, memory, and attached storage. Use it to confirm what firmware sees. Photograph values before updates or changes.</p>
+      <p class="mb-0"><strong>Your supplied values:</strong> Aptio Setup Utility / AMI; BIOS 507; VBIOS Intel GOP 3.0.10.1010; EC 530057F20; ME FW 8.1.0.1248; i3-3217U; 8192 MB RAM; Apacer AS350 512 GB and Samsung MZMPC032HBCD-00000 32 GB.</p>
+    </article>
+
+    <article id="bios-advanced" class="mb-4">
+      <h3 class="h5">2. Advanced</h3>
+      <p>Often contains CPU, chipset, SATA, USB, power, network, or device-controller options. These labels are firmware-dependent. Leave unfamiliar settings at their current values.</p>
+      <ul>
+        <li><strong>SATA/Storage mode:</strong> do not switch AHCI/RAID/IDE. A different mode can stop an installed OS from starting.</li>
+        <li><strong>CPU/graphics:</strong> avoid changing voltage, frequency, or power limits. This laptop is an older low-power design, not a system for overclocking.</li>
+        <li><strong>USB:</strong> a USB boot setting can affect bootable recovery media; do not disable USB support while relying on a recovery stick.</li>
+        <li><strong>Virtualization:</strong> only change if you have a specific need. It does not repair a missing Windows Boot Manager entry.</li>
+      </ul>
+    </article>
+
+    <article id="bios-security" class="mb-4">
+      <h3 class="h5">3. Security</h3>
+      <p>May include administrator/user passwords, Secure Boot, or security-device options. A firmware password can lock access to setup; do not set one unless you have a safe, recorded recovery plan. TPM/Security Device settings are separate from Secure Boot keys.</p>
+      <p class="mb-0">Do not clear TPM or security keys as a boot troubleshooting experiment. That may affect encryption recovery, trust state, or bootability.</p>
+    </article>
+
+    <article id="bios-boot" class="mb-4">
+      <h3 class="h5">4. Boot</h3>
+      <p>Usually lists boot priorities, removable devices, UEFI/legacy compatibility, and possibly “Boot Override.” A one-time override is preferable to permanently reordering entries when available.</p>
+      <ul>
+        <li>A detected SATA disk is not the same thing as a valid boot entry.</li>
+        <li>Windows Boot Manager may be absent if its UEFI entry or EFI loader is missing, even while the Apacer drive is detected.</li>
+        <li>Changing UEFI/Legacy/CSM can make an OS installed in the other mode disappear from the boot path. Photograph the original setting and do not toggle it casually.</li>
+        <li>“Fast Boot” can reduce time for key presses or removable-device initialization; it is not a repair tool.</li>
+      </ul>
+    </article>
+
+    <article id="bios-exit">
+      <h3 class="h5">5. Save &amp; Exit</h3>
+      <p><strong>Save Changes and Exit</strong> writes changes. <strong>Discard Changes and Exit</strong> abandons edits. <strong>Load Defaults/Optimized Defaults</strong> may reset storage, boot, or security settings and can stop existing installations from booting. Do not load defaults during file recovery unless you have documented the original values and a clear reason.</p>
+    </article>
+  </section>
+
+  <section id="secure-boot" class="section-card section-anchor searchable">
+    <h2 class="section-title"><i class="bi bi-shield-lock"></i> Secure Boot: Standard, Custom, and key-management options</h2>
+    <div class="callout mb-3">
+      <strong>For your current situation: leave Secure Boot and its keys unchanged until you have recovered `C:\IDE`.</strong>
+      Enabling Secure Boot does not recreate a missing Windows boot entry. It checks signatures of UEFI boot components; a bootloader that is unsigned, untrusted, or revoked may be blocked.
+    </div>
+    <h3 class="h5">What Secure Boot does</h3>
+    <p>
+      UEFI firmware verifies allowed signatures during startup. The trust databases are stored in firmware NVRAM, not “inside the TPM.” The TPM is a separate security component and can support other features such as measured boot and encryption.
+    </p>
+    <ul>
+      <li><strong>PK — Platform Key:</strong> establishes the platform owner/trust authority for Secure Boot policy changes.</li>
+      <li><strong>KEK — Key Exchange Key database:</strong> authorizes updates to signature databases.</li>
+      <li><strong>DB — Allowed signatures database:</strong> lists trusted certificates, keys, or image hashes.</li>
+      <li><strong>DBX — Revoked signatures database:</strong> blocks known-revoked or untrusted signatures/hashes; a DBX match can override an otherwise allowed image.</li>
+      <li><strong>DBT, if shown:</strong> a timestamp-related signature database used by some firmware implementations.</li>
+    </ul>
+
+    <h3 class="h5">Standard versus Custom</h3>
+    <ul>
+      <li><strong>Standard:</strong> normally uses vendor-provisioned/default Secure Boot keys and hides low-level key editing. It is the ordinary end-user configuration on many systems.</li>
+      <li><strong>Custom:</strong> exposes key-management operations. It does not itself mean “Secure Boot off”; behavior depends on whether keys are enrolled and on the firmware’s other Secure Boot controls.</li>
+      <li><strong>Setup Mode:</strong> generally indicates no Platform Key is enrolled. <strong>User Mode</strong> generally indicates a Platform Key is enrolled. Exact labels vary by firmware.</li>
+    </ul>
+
+    <h3 class="h5">What the menu actions generally mean</h3>
+    <ul>
+      <li><strong>Install Default Secure Boot Keys / Restore Factory Keys:</strong> enrolls the firmware vendor’s default key set. Usually the right direction for returning to factory trust, but only do this if you deliberately intend to restore Secure Boot defaults and have checked OS compatibility.</li>
+      <li><strong>Set From File / Enroll From File:</strong> imports a key or certificate file from a readable filesystem, typically a USB drive. Firmware expects particular formats and signed/authenticated data; an arbitrary downloaded file is not suitable.</li>
+      <li><strong>Get From File / Save To File:</strong> often exports or reads existing key material, depending on the vendor’s wording. Check the on-screen help before using it; labels are not standardized.</li>
+      <li><strong>Append:</strong> adds a trust entry to a database instead of replacing the entire database. Appending the wrong item can change what is trusted.</li>
+      <li><strong>Delete / Clear / Reset to Setup Mode:</strong> removes some or all enrolled trust data. This can prevent Windows or Linux boot components from launching. Do not use this as a reset or troubleshooting shortcut.</li>
+    </ul>
+    <p>
+      Do not download or enroll keys from unofficial driver sites. Do not delete PK/KEK/DB/DBX or clear all keys unless you are intentionally managing Secure Boot and have a tested recovery method. Secure Boot guidance from another manufacturer is useful for terminology only; it is not a model-specific procedure for this Medion.
+    </p>
+  </section>
+
+  <section id="windows-linux" class="section-card section-anchor searchable">
+    <h2 class="section-title"><i class="bi bi-windows"></i> Windows 11 Pro and MX Linux 25.3</h2>
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="device-card">
+          <h3 class="h5">Windows 11 Pro: compatibility note</h3>
+          <p>The i3-3217U is a third-generation Intel processor. It is not included in Microsoft’s supported Intel processor list for Windows 11. The reported 8 GB RAM exceeds the 4 GB minimum, but that alone does not make the laptop officially supported.</p>
+          <p>Windows 11 also requires a supported processor, UEFI/Secure Boot capability, TPM 2.0, storage and graphics requirements. This system’s BIOS information does not establish that it has TPM 2.0 or that Windows is installed in UEFI mode. Do not infer those facts from the presence of Secure Boot menus.</p>
+          <p class="mb-0"><strong>Practical implication:</strong> an installation made using a requirements bypass remains an unsupported configuration; Microsoft/OEM support and update guarantees may differ. Do not change firmware security settings merely to make the requirements screen look compliant.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="device-card">
+          <h3 class="h5">MX Linux 25.3: diagnostics and use</h3>
+          <p>MX Linux 25.3 is the Linux version you report using. Use the standard Xfce build first on this older Intel HD Graphics 4000 laptop; the AHS build is intended for newer hardware, not automatically “better” for this model.</p>
+          <p>For the black screen, test a text console with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F2</kbd>/<kbd>F3</kbd>. If you get a login prompt, record the exact display error before altering drivers or reinstalling the desktop.</p>
+          <p class="mb-0">Do not reinstall MX onto the Samsung disk while you are trying to recover Windows files from the Apacer disk. Verify the destination disk carefully before running any installer or boot-repair utility.</p>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-warning mt-3 mb-0">
+      <strong>Drive layout reminder:</strong> the Apacer 512 GB drive is reported as Windows and the Samsung 32 GB mSATA device as MX. GRUB’s disk numbering can change with firmware settings, port detection, or boot mode. Confirm device identity by model/capacity—not by assuming `hd0` always means the Apacer.
+    </div>
+  </section>
+
+  <section id="tablet" class="section-card section-anchor searchable">
+    <h2 class="section-title"><i class="bi bi-tablet"></i> Android tablet: XGODY NO1 / N01</h2>
+    <div class="device-card">
+      <p><strong>User-provided identity:</strong> “Android 14 Tablet — XGODY NO1 EEA HX V1. 20240919.” Treat that as the observed label/build string, not a verified public model or firmware package identifier.</p>
+      <p><strong>Important model-name caution:</strong> XGODY’s public materials use “N01 New”/“NO1 New,” and at least one product listing describes an N01 with a different Android version. A similar product name does not prove the internal hardware, regional firmware, or Android build is the same as yours.</p>
+      <ul>
+        <li>Before asking for help, open <strong>Settings → About tablet</strong> and record the exact model, Android version, build number, security update level, storage/RAM shown, and baseband/kernel details if displayed.</li>
+        <li>Use <strong>Settings → System → System update</strong> (or the equivalent menu) to check for the device’s own offered update.</li>
+        <li>Do not flash a ROM, recovery image, scatter file, or “universal” firmware from a forum or third-party firmware site based only on the XGODY brand or N01 name. A wrong image can make the tablet unusable or erase its data.</li>
+        <li>Use XGODY’s tablet FAQ/manual page and contact support with the complete build string plus a photo of the device label. Ask for confirmation of exact model, chipset, region, and matching firmware before any manual flash.</li>
+      </ul>
+      <p class="mb-0"><strong>Official support contact listed by XGODY:</strong> <a href="mailto:support@xgody.com">support@xgody.com</a>. Keep the purchase record and serial/label details available.</p>
+    </div>
+  </section>
+
+  <section id="phone" class="section-card section-anchor searchable">
+    <h2 class="section-title"><i class="bi bi-phone"></i> Mobile phone: XGODY Mate 70</h2>
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <div class="device-card">
+          <p><strong>User-provided model:</strong> XGODY Mate 70.</p>
+          <p>Independent device data associates the Mate 70 with Android 14, a Tiger T606 chipset, 4 GB RAM, and 128 GB internal storage. Treat these as model-level reference values, not a guarantee for every sales region or unit; verify on the phone at <strong>Settings → About phone</strong>.</p>
+          <p>The Mate 70 manual describes power-on/off, Quick Settings, SIM/TF card handling, language settings, and factory reset. A factory reset erases user data; do not use it as a routine troubleshooting step without backup.</p>
+          <ul class="mb-0">
+            <li>For frozen-phone restart, the manual says to hold Power for about 10 seconds.</li>
+            <li>For mobile-data issues, verify the SIM, carrier bands, mobile-data SIM selection, and APN with the carrier before resetting.</li>
+            <li>For firmware, XGODY’s phone FAQ says to consult its support staff for the matching package and instructions. Do not use firmware for another Mate-series model.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="device-card">
+          <h3 class="h5">Phone safety &amp; data</h3>
+          <ul>
+            <li>Keep Android and Google Play system updates current when offered.</li>
+            <li>Use a screen lock and enable account recovery options.</li>
+            <li>Do not expose firmware tools, IMEI, serial numbers, or account recovery codes in public issue posts.</li>
+            <li>Only use a charger and cable meeting the phone’s rating; stop charging if the phone or battery becomes unusually hot or swollen.</li>
+          </ul>
+          <p class="mb-0">The manual lists USB-C, SIM/TF card support, and the physical power/volume buttons. Confirm your exact unit’s SIM and network compatibility with the mobile carrier before relying on it for service.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="device-care" class="section-card section-anchor">
+    <h2 class="section-title"><i class="bi bi-check2-square"></i> Personal maintenance checklist</h2>
+    <p class="small-muted">Check boxes are stored locally in this browser on this device. They do not sync to GitHub or another device.</p>
+    <div class="check-row">
+      <label><input type="checkbox" class="saved-check" data-id="photo-bios"> Photograph current BIOS pages before changing firmware settings.</label>
+    </div>
+    <div class="check-row">
+      <label><input type="checkbox" class="saved-check" data-id="ide-priority"> List the smallest, most irreplaceable `C:\IDE` folders for prioritized recovery.</label>
+    </div>
+    <div class="check-row">
+      <label><input type="checkbox" class="saved-check" data-id="confirm-disk"> Confirm each disk by model and capacity before any repair/install operation.</label>
+    </div>
+    <div class="check-row">
+      <label><input type="checkbox" class="saved-check" data-id="android-builds"> Record the exact Android build strings and device labels for both XGODY devices.</label>
+    </div>
+    <div class="check-row">
+      <label><input type="checkbox" class="saved-check" data-id="firmware-match"> Obtain written confirmation that any firmware file matches the exact model and region.</label>
+    </div>
+    <button id="clearChecks" class="btn btn-sm btn-outline-secondary mt-3 no-print" type="button">Clear checklist</button>
+  </section>
+
+  <section class="section-card searchable">
+    <h2 class="section-title"><i class="bi bi-play-btn"></i> Video.js area for future device videos</h2>
+    <p>
+      Video.js is included for a future tutorial clip you host or link. No video URL has been supplied, so this placeholder is deliberately not connected to a random external video.
+    </p>
+    <details>
+      <summary class="fw-semibold">Show example markup to add a video later</summary>
+      <pre><code>&lt;video-player&gt;
+  &lt;video-skin style="display:block;width:100%;aspect-ratio:16/9"&gt;
+    &lt;video controls playsinline preload="metadata"&gt;
+      &lt;source src="media/your-tutorial.mp4" type="video/mp4"&gt;
+      Your browser does not support embedded video.
+    &lt;/video&gt;
+  &lt;/video-skin&gt;
+&lt;/video-player&gt;</code></pre>
+      <p class="small-muted mb-0">Use media you own or are authorized to embed. A GitHub Pages site has a repository-size/bandwidth context; large videos are usually better hosted separately.</p>
+    </details>
+  </section>
+
+  <section id="sources" class="section-card section-anchor searchable">
+    <h2 class="section-title"><i class="bi bi-link-45deg"></i> Support links and research references</h2>
+    <p>These links are the starting points for verification and support. For BIOS or firmware, prefer the exact MSN/model lookup and the device maker’s instructions over a search result for a similar product.</p>
+    <ul class="source-list">
+      <li><a href="https://service.medion.com/en/downloads" target="_blank" rel="noopener">MEDION official downloads — search by MSN 30014784 or MD99080</a></li>
+      <li><a href="https://service.medion.com/en" target="_blank" rel="noopener">MEDION service portal</a></li>
+      <li><a href="https://www.manualslib.com/manual/824163/Medion-Akoya-S4216.html" target="_blank" rel="noopener">Medion Akoya S4216 instruction manual</a> — useful S4216 reference; verify model variant before applying variant-specific instructions.</li>
+      <li><a href="https://ark.intel.com/content/www/us/en/ark/products/65697/intel-core-i3-3217u-processor-3m-cache-1-80-ghz.html" target="_blank" rel="noopener">Intel Core i3-3217U specifications</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors" target="_blank" rel="noopener">Microsoft supported Intel processors for Windows 11</a></li>
+      <li><a href="https://www.microsoft.com/en-us/windows/windows-11-specifications" target="_blank" rel="noopener">Microsoft Windows 11 specifications and requirements</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-secure-boot-key-creation-and-management-guidance?view=windows-11" target="_blank" rel="noopener">Microsoft Secure Boot key-management guidance</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot" target="_blank" rel="noopener">Microsoft Secure Boot overview</a></li>
+      <li><a href="https://xgody.com/pages/tablet-faq" target="_blank" rel="noopener">XGODY tablet FAQ and manual links</a></li>
+      <li><a href="https://xgody.com/pages/manuals" target="_blank" rel="noopener">XGODY product e-manuals</a></li>
+      <li><a href="https://xgody.com/pages/cellphone-faq" target="_blank" rel="noopener">XGODY cellphone FAQ</a></li>
+      <li><a href="https://manuals.plus/xgody/mate-70-mobile-phone-manual" target="_blank" rel="noopener">XGODY Mate 70 manual copy</a> — third-party manual host; use XGODY support to confirm the exact unit/firmware.</li>
+      <li><a href="https://benchmarks.ul.com/hardware/phone/Xgody+Mate+70+review" target="_blank" rel="noopener">UL Benchmarks XGODY Mate 70 device data</a> — third-party device record, not a manufacturer support page.</li>
+      <li><a href="https://mxlinux.org/download-links/" target="_blank" rel="noopener">MX Linux download links</a></li>
+      <li><a href="https://getbootstrap.com/docs/5.3/examples/sticky-footer-navbar/" target="_blank" rel="noopener">Bootstrap sticky-footer-navbar example</a></li>
+      <li><a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noopener">Bootstrap documentation</a></li>
+      <li><a href="https://releases.jquery.com/" target="_blank" rel="noopener">jQuery CDN releases</a> · <a href="https://jqueryui.com/" target="_blank" rel="noopener">jQuery UI</a></li>
+      <li><a href="https://videojs.org/docs/guides/installation/cdn" target="_blank" rel="noopener">Video.js CDN installation guide</a></li>
+      <li><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages documentation</a></li>
+    </ul>
+    <div class="alert alert-secondary mb-0">
+      <strong>Unverified items deliberately left unresolved:</strong> an exact MEDION BIOS update newer than BIOS 507 for MSN 30014784; the complete S4216 Aptio option list and each setting’s current value; whether the installed Windows 11 is UEFI or legacy; whether TPM 2.0 is present; and the exact chipset/firmware package for the tablet’s “HX V1. 20240919” build. Do not guess these before changing firmware or flashing software.
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="bg-dark text-light py-3 mt-4">
+  <div class="container page-wrap d-flex flex-wrap justify-content-between gap-2">
+    <span><strong>Device Support Desk</strong> · Version 1.0.000</span>
+    <span>Personal reference page · Review firmware guidance against the exact device before acting.</span>
+    <a class="footer-link" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<button id="backToTop" class="btn btn-primary rounded-circle top-button no-print"
+        type="button" aria-label="Back to top" title="Back to top">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap bundle includes Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+
+<!-- jQuery 4.1.0 and jQuery UI 1.14.2 -->
+<script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.14.2/jquery-ui.min.js"></script>
+
+<!-- Video.js HTML CDN, version-pinned -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/@videojs/cdn@10.10.0/video.js"></script>
+
+<script>
+  (function () {
+    "use strict";
+
+    const checkboxes = document.querySelectorAll(".saved-check");
+    checkboxes.forEach(function (box) {
+      const key = "device-support-check-" + box.dataset.id;
+      box.checked = localStorage.getItem(key) === "true";
+      box.addEventListener("change", function () {
+        localStorage.setItem(key, String(box.checked));
+      });
+    });
+
+    document.getElementById("clearChecks").addEventListener("click", function () {
+      checkboxes.forEach(function (box) {
+        localStorage.removeItem("device-support-check-" + box.dataset.id);
+        box.checked = false;
+      });
+    });
+
+    const searchBox = document.getElementById("pageSearch");
+    const searchable = Array.from(document.querySelectorAll(".searchable"));
+    function filterPage(query) {
+      const q = query.trim().toLowerCase();
+      searchable.forEach(function (section) {
+        section.hidden = q !== "" && !section.innerText.toLowerCase().includes(q);
+      });
+    }
+
+    if (window.jQuery && window.jQuery.ui) {
+      const terms = [
+        "Apacer AS350", "Samsung mSATA", "C:\\IDE", "GRUB", "Windows Boot Manager",
+        "Secure Boot", "Platform Key", "KEK", "DB", "DBX", "Aptio", "F2",
+        "MX Linux black screen", "XGODY NO1", "XGODY Mate 70", "BIOS update"
+      ];
+      window.jQuery("#pageSearch").autocomplete({
+        source: terms,
+        minLength: 1,
+        select: function (_event, ui) {
+          this.value = ui.item.value;
+          filterPage(this.value);
+          return false;
+        }
+      });
+    }
+
+    searchBox.addEventListener("input", function () {
+      filterPage(searchBox.value);
+    });
+
+    const topButton = document.getElementById("backToTop");
+    window.addEventListener("scroll", function () {
+      topButton.classList.toggle("visible", window.scrollY > 500);
+    });
+    topButton.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  })();
+</script>
+</body>
+</html>
